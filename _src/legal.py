@@ -79,7 +79,7 @@ CGV = "".join([
         f"avoir suivi au moins 80{NB}% des séances, en direct ou en replay ;",
         f"avoir fait vos 20{NB}minutes d'entraînement au moins 5 jours sur 7 ;",
         "avoir passé les 4 examens blancs ;",
-        f"avoir passé l'examen dans les 14 jours suivant l'obtention de 75{NB}% à l'examen blanc.",
+        f"avoir passé l'examen dans les 14 jours suivant l'obtention de 80{NB}% à l'examen blanc.",
     ]),
     p(f"La demande se fait par écrit, accompagnée du rapport de résultat remis par le PMI. {T('Délai pour faire la demande à préciser')}"),
     p("Par ailleurs, pendant les 7 jours qui suivent le démarrage de votre promo, vous pouvez renoncer à la formation et être remboursé, sans condition."),
