@@ -1,0 +1,147 @@
+"""Contenu des pages légales (projets à faire valider)."""
+NB = " "
+T = lambda s: f'<span class="todo">{s}</span>'
+
+H2 = 'style="font-family: Newsreader, serif; font-size: 28px; line-height: 1.2; color: #0E1A2F; margin: 48px 0 0;"'
+P = 'style="margin: 14px 0 0; font-size: 16px; line-height: 1.75; color: #3D4659;"'
+LI = 'style="margin: 8px 0 0;"'
+
+
+def h2(t):
+    return f"<h2 {H2}>{t}</h2>"
+
+
+def p(t):
+    return f"<p {P}>{t}</p>"
+
+
+def ul(items):
+    return f'<ul style="margin: 14px 0 0; padding-left: 22px; font-size: 16px; line-height: 1.7; color: #3D4659;">' + "".join(f"<li {LI}>{i}</li>" for i in items) + "</ul>"
+
+
+MENTIONS = "".join([
+    h2("Éditeur du site"),
+    p(f"DM Consulting, société par actions simplifiée à associé unique (SASU), au capital de {T('montant à compléter')}.<br>"
+      f"Siège social : 26 avenue de Paris, 94380 Bonneuil-sur-Marne, France.<br>"
+      f"SIREN : 977{NB}651{NB}793 · RCS {T('ville du greffe à compléter')}.<br>"
+      f"TVA intracommunautaire : FR50{NB}977651793.<br>"
+      f"Téléphone : 06{NB}61{NB}85{NB}58{NB}28 · E-mail : <a href=\"mailto:martial@dm-consulting.io\">martial@dm-consulting.io</a>"),
+    h2("Directeur de la publication"),
+    p("Martial K. Djomatin, président de DM Consulting."),
+    h2("Organisme de formation"),
+    p(f"Déclaration d'activité enregistrée sous le numéro 11941242194 auprès du préfet de région {T('région à confirmer')}. Cet enregistrement ne vaut pas agrément de l'État."),
+    p("Certification qualité Qualiopi délivrée au titre de la catégorie d'action suivante : actions de formation. Certificat n° 1000211-1, délivré par Certifopac."),
+    h2("Hébergement"),
+    p("Le site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis · <a href=\"https://vercel.com\">vercel.com</a>."),
+    h2("Propriété intellectuelle"),
+    p("Les textes, illustrations, supports et éléments graphiques de ce site appartiennent à DM Consulting, sauf mention contraire. Toute reproduction sans accord écrit préalable est interdite."),
+    p("PMP®, PMBOK® et PMI® sont des marques déposées du Project Management Institute, Inc. DM Consulting est Authorized Training Partner du PMI®."),
+    h2("Données personnelles"),
+    p("Le traitement de vos données est décrit dans notre <a href=\"/confidentialite\">politique de confidentialité</a>."),
+    h2("Contact"),
+    p("Pour toute question sur le site ou son contenu : <a href=\"mailto:martial@dm-consulting.io\">martial@dm-consulting.io</a>."),
+])
+
+CGV = "".join([
+    h2("1. Objet"),
+    p("Les présentes conditions générales de vente s'appliquent à toutes les formations et à tous les accès vendus par DM Consulting sur le site dm-consulting.io, à des particuliers comme à des professionnels. Passer commande vaut acceptation de ces conditions."),
+    h2("2. Nos formules"),
+    ul([
+        "<strong>Fast PMP Essentiel</strong> : accès à la plateforme d'entraînement pendant 3 mois et séances collectives.",
+        "<strong>Fast PMP</strong> : bootcamp de 4 semaines en groupe de 6 participants maximum, pour les personnes qui ont déjà suivi leurs 35 heures de formation.",
+        "<strong>Fast PMP Intégral</strong> : parcours de 8 semaines incluant la formation de 35 heures, l'adhésion au PMI et les frais d'examen.",
+        "<strong>Formations pour les entreprises</strong> : sur devis.",
+    ]),
+    p("Le contenu, la durée, les dates et le prix de chaque formule sont ceux affichés sur sa page au jour de la commande."),
+    h2("3. Inscription"),
+    p("L'inscription se fait en ligne, par paiement sur la page sécurisée de notre prestataire Stripe, ou après un échange avec DM Consulting. Vous recevez une confirmation par e-mail."),
+    p("Pour un particulier qui finance lui-même sa formation, un contrat de formation professionnelle est établi avant le démarrage. Pour une entreprise ou un financeur, une convention de formation est signée."),
+    p("L'inscription à Fast PMP et à Fast PMP Intégral suppose de remplir les conditions d'éligibilité fixées par le PMI. DM Consulting les vérifie avec vous. Si vous n'êtes pas éligible, les sommes versées vous sont remboursées."),
+    h2("4. Prix et paiement"),
+    p(f"Les prix sont indiqués en euros, toutes taxes comprises, TVA à 20{NB}% incluse. Pour les entreprises, le montant hors taxes figure sur le devis."),
+    ul([
+        f"<strong>Fast PMP Essentiel</strong> : 350{NB}€ TTC, payables à la commande.",
+        f"<strong>Fast PMP</strong> : 1{NB}199{NB}€ TTC. Un acompte de 199{NB}€ réserve votre place ; il est déduit du prix. Le solde est dû avant le démarrage de la promo.",
+        f"<strong>Fast PMP Intégral</strong> : 4{NB}999{NB}€ TTC, selon les modalités convenues à l'inscription.",
+    ]),
+    p("Un paiement en plusieurs fois peut être accordé au cas par cas ; ses modalités vous sont alors communiquées par écrit avant tout engagement."),
+    p("Fast PMP ne comprend ni l'adhésion au PMI ni les frais d'examen, qui restent à votre charge."),
+    h2("5. Droit de rétractation"),
+    p("Si vous êtes un particulier et que vous commandez à distance, vous disposez de 14 jours à compter de votre commande pour vous rétracter, sans avoir à donner de motif. Il suffit de nous écrire à <a href=\"mailto:martial@dm-consulting.io\">martial@dm-consulting.io</a>. Nous vous remboursons dans les 14 jours suivant votre demande, par le moyen de paiement utilisé."),
+    p("Si vous avez demandé que la prestation commence avant la fin de ce délai, le montant correspondant à ce qui a déjà été fourni reste dû."),
+    h2("6. Annulation et report"),
+    p("Passé le délai de rétractation, toute demande d'annulation ou de report se fait par écrit. DM Consulting propose en priorité un report sur une promo ultérieure."),
+    p("Si DM Consulting doit annuler ou reporter une promo, vous avez le choix entre le report sur la promo suivante et le remboursement intégral des sommes versées."),
+    h2("7. Garantie « Certifié ou remboursé »"),
+    p("Cette garantie s'applique à Fast PMP et à Fast PMP Intégral. Elle ne s'applique pas à Fast PMP Essentiel."),
+    p("Si vous échouez à l'examen PMP® alors que vous avez respecté les quatre règles ci-dessous, DM Consulting vous rembourse le prix de la formule, prend en charge les frais de votre nouveau passage et continue de vous accompagner jusqu'à la certification :"),
+    ul([
+        f"avoir suivi au moins 80{NB}% des séances, en direct ou en replay ;",
+        f"avoir fait vos 20{NB}minutes d'entraînement au moins 5 jours sur 7 ;",
+        "avoir passé les 4 examens blancs ;",
+        f"avoir passé l'examen dans les 14 jours suivant l'obtention de 75{NB}% à l'examen blanc.",
+    ]),
+    p(f"La demande se fait par écrit, accompagnée du rapport de résultat remis par le PMI. {T('Délai pour faire la demande à préciser')}"),
+    p("Par ailleurs, pendant les 7 jours qui suivent le démarrage de votre promo, vous pouvez renoncer à la formation et être remboursé, sans condition."),
+    h2("8. Passage de l'Essentiel à Fast PMP"),
+    p(f"Si vous vous inscrivez à Fast PMP dans les 30 jours suivant votre inscription à Fast PMP Essentiel, les 350{NB}€ déjà réglés sont déduits du prix de Fast PMP."),
+    h2("9. Accès à la plateforme"),
+    p("L'accès à la plateforme et aux replays est personnel et ne peut être ni cédé ni partagé. Sa durée est celle indiquée sur la page de votre formule. DM Consulting peut suspendre un accès en cas d'utilisation contraire aux présentes conditions."),
+    h2("10. Examen et rôle du PMI"),
+    p("La certification PMP® est délivrée par le Project Management Institute, organisme indépendant de DM Consulting. Le PMI décide seul de l'éligibilité des candidats, des audits de dossier et des résultats d'examen."),
+    h2("11. Propriété intellectuelle"),
+    p("Les supports, questions, examens blancs, vidéos et replays restent la propriété de DM Consulting. Ils sont réservés à votre usage personnel pour votre préparation. Toute copie, diffusion ou revente est interdite."),
+    h2("12. Accessibilité"),
+    p("Nos parcours peuvent être adaptés aux personnes en situation de handicap. Contactez notre référent handicap, Martial K. Djomatin, avant votre inscription."),
+    h2("13. Réclamations"),
+    p(f"Toute réclamation peut être adressée à <a href=\"mailto:martial@dm-consulting.io\">martial@dm-consulting.io</a>. Nous en accusons réception et y répondons {T('délai de réponse à préciser')}."),
+    h2("14. Médiation de la consommation"),
+    p(f"Si vous êtes un particulier et qu'une réclamation écrite n'a pas abouti, vous pouvez saisir gratuitement le médiateur de la consommation dont relève DM Consulting : {T('nom et coordonnées du médiateur à compléter')}."),
+    h2("15. Données personnelles"),
+    p("Les données collectées lors de votre inscription sont traitées conformément à notre <a href=\"/confidentialite\">politique de confidentialité</a>."),
+    h2("16. Droit applicable"),
+    p("Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable est recherchée en priorité. À défaut, les tribunaux français sont compétents."),
+])
+
+CONF = "".join([
+    h2("Qui traite vos données"),
+    p("Le responsable du traitement est DM Consulting, 26 avenue de Paris, 94380 Bonneuil-sur-Marne. Contact : <a href=\"mailto:martial@dm-consulting.io\">martial@dm-consulting.io</a>."),
+    h2("Quelles données, et pourquoi"),
+    ul([
+        "<strong>Prise de rendez-vous</strong> : nom, e-mail, téléphone et réponses que vous donnez en réservant un appel. Ces données servent à préparer et tenir l'échange.",
+        "<strong>Inscription et paiement</strong> : nom, e-mail et informations de paiement. Le paiement est traité par Stripe : DM Consulting n'a jamais accès à votre numéro de carte.",
+        "<strong>Formation</strong> : votre compte sur la plateforme, vos réponses aux questions, vos résultats aux examens blancs et votre assiduité. Ces données servent à suivre votre progression, à adapter les séances et à appliquer la garantie.",
+        "<strong>Diagnostic gratuit</strong> : votre e-mail et vos réponses, pour vous envoyer votre résultat.",
+        "<strong>Obligations légales</strong> : factures, contrats, attestations et preuves exigées d'un organisme de formation.",
+    ]),
+    h2("Sur quelle base"),
+    p("Ces traitements reposent sur l'exécution du contrat ou des démarches que vous engagez avant de vous inscrire, sur nos obligations légales, et sur notre intérêt légitime à répondre à vos demandes."),
+    h2("Qui y a accès"),
+    p("Vos données sont accessibles à DM Consulting et à ses prestataires, pour les seuls besoins décrits ci-dessus :"),
+    ul([
+        "Vercel, pour l'hébergement du site ;",
+        "Supabase, pour la plateforme d'entraînement, dont les données sont hébergées dans l'Union européenne ;",
+        "Stripe, pour le paiement ;",
+        "Calendly, pour la prise de rendez-vous ;",
+        "Billetweb, pour l'inscription aux Apéros PMP.",
+    ]),
+    p("Certains de ces prestataires sont établis hors de l'Union européenne. Les transferts sont alors encadrés par les garanties prévues par la réglementation. Vos données ne sont jamais vendues."),
+    p("Si votre formation est financée par votre employeur ou un organisme financeur, les informations d'assiduité et de résultat qu'ils sont en droit d'exiger leur sont transmises."),
+    h2("Combien de temps"),
+    ul([
+        f"Données de prospects : {T('durée à confirmer, 3 ans maximum après le dernier contact')}.",
+        f"Données de formation : pendant la durée de votre accès, puis {T('durée à confirmer')}.",
+        "Factures et pièces comptables : 10 ans.",
+    ]),
+    h2("Cookies"),
+    p("Ce site ne dépose aucun cookie publicitaire ni outil de mesure d'audience. Les pages de Stripe, Calendly et Billetweb, vers lesquelles certains boutons vous dirigent, appliquent leurs propres règles."),
+    h2("Vos droits"),
+    p("Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur portabilité, ou vous opposer à leur traitement, en écrivant à <a href=\"mailto:martial@dm-consulting.io\">martial@dm-consulting.io</a>. Nous répondons dans un délai d'un mois."),
+    p("Vous pouvez aussi adresser une réclamation à la CNIL : <a href=\"https://www.cnil.fr\">cnil.fr</a>."),
+])
+
+PAGES = {
+    "mentions-legales": ("Mentions légales", "Mentions légales du site dm-consulting.io, édité par DM Consulting.", MENTIONS),
+    "cgv": ("Conditions générales de vente", "Conditions générales de vente des formations Fast PMP de DM Consulting.", CGV),
+    "confidentialite": ("Politique de confidentialité", "Comment DM Consulting collecte et protège vos données personnelles.", CONF),
+}
