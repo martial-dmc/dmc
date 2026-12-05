@@ -21,7 +21,7 @@ def ul(items):
 
 MENTIONS = "".join([
     h2("Éditeur du site"),
-    p(f"DM Consulting, société par actions simplifiée à associé unique (SASU), au capital de {T('montant à compléter')}.<br>"
+    p(f"DM Consulting, société par actions simplifiée à associé unique (SASU), au capital de 1{NB}000{NB}€.<br>"
       f"Siège social : 26 avenue de Paris, 94380 Bonneuil-sur-Marne, France.<br>"
       f"SIREN : 977{NB}651{NB}793 · RCS {T('ville du greffe à compléter')}.<br>"
       f"TVA intracommunautaire : FR50{NB}977651793.<br>"
