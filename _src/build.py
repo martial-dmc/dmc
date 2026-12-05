@@ -49,6 +49,14 @@ LEGAL_LINKS = ('<p style="margin: 32px 0 0; font-size: 14px; display: flex; flex
                '<a href="/confidentialite" style="color: #5B6475;">Politique de confidentialité</a></p>\n')
 
 
+def typo(html):
+    """Espaces insécables avant ? ! : ; » et après « (texte uniquement)."""
+    def t(x):
+        x = re.sub(r"(?<=[^\s<>]) (?=[?!:;»])", "\u00a0", x)
+        return re.sub(r"« ", "«\u00a0", x)
+    return "".join(s if s.startswith("<") else t(s) for s in re.split(r"(<[^>]+>)", html))
+
+
 def fix_links(html, home=False):
     for k, v in LINKS.items():
         html = html.replace(f'href="{k}#', f'href="{v if v != "/" else "/"}#').replace(f'href="{k}"', f'href="{v}"')
@@ -121,7 +129,7 @@ def main():
         body = body[:i] + LEGAL_LINKS + body[i:].replace("margin: 48px 0 0;", "margin: 24px 0 0;", 1)
         # mention CGV près des paiements
         if name == "Formules":
-            a = '>Une question ? Réserver un appel</a>'
+            a = '>Une question\u00a0? Réserver un appel</a>'
             assert body.count(a) == 1
             body = body.replace(a, a + '\n<p style="margin: 12px 0 0; text-align: center; font-size: 12px; color: #636B7D;">En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.</p>')
         if name == "Essentiel":
@@ -151,7 +159,7 @@ def main():
 <h1 style="font-family: Newsreader, serif; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -1px; color: #0E1A2F; margin-top: 16px;">{title}</h1>
 <p style="margin: 18px 0 0; font-size: 14px; color: #636B7D;">Version du {today}</p>
 <p style="margin: 24px 0 0; padding: 16px 20px; background: #FBF3EA; color: #6B3E12; border-radius: 12px; font-size: 15px; line-height: 1.6;">Projet de texte. Les passages surlignés sont à compléter, et l'ensemble est à faire valider par un juriste avant la mise en production.</p>
-{content}
+{typo(content)}
 </div>
 </main>
 """
