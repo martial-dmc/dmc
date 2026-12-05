@@ -16,11 +16,13 @@ PAGES = {
                  "Formation de 35 h, dossier PMI, préparation et examen PMP® dans un seul parcours de 8 semaines. Adhésion PMI et frais d'examen inclus. Certifié ou remboursé."),
     "Bootcamp": ("fast-pmp", "/fast-pmp", "Fast PMP : bootcamp de 4 semaines pour réussir le PMP® | DM Consulting",
                  "Vous avez vos 35 heures de formation ? Le bootcamp Fast PMP vous prépare à l'examen PMP® en 4 semaines, en groupe de 6. Certifié ou remboursé."),
+    "Essentiel": ("fast-pmp-essentiel", "/fast-pmp-essentiel", "Fast PMP Essentiel : 3 mois d'entraînement au PMP® | DM Consulting",
+                  "Entraînez-vous au PMP® à votre rythme : 3 mois d'accès à la plateforme Fast PMP, radar de diagnostic, 4 examens blancs et 2 séances collectives par mois. 350 € TTC."),
     "Entreprises": ("entreprises", "/entreprises", "Certification PMP® de vos chefs de projet | DM Consulting Entreprises",
                     "Faites certifier vos chefs de projet PMP® : formation, adhésion PMI, dossier et examen pris en charge de bout en bout. Organisme certifié Qualiopi."),
 }
 LINKS = {"Accueil.dc.html": "/", "Formules.dc.html": "/formules", "Integral.dc.html": "/fast-pmp-integral",
-         "Bootcamp.dc.html": "/fast-pmp", "Entreprises.dc.html": "/entreprises"}
+         "Bootcamp.dc.html": "/fast-pmp", "Entreprises.dc.html": "/entreprises", "Essentiel.dc.html": "/fast-pmp-essentiel"}
 IMGS = {"8109155e43b7f8d869cd27391596a110": ("logo-dm-consulting.png", "d974a3c7", 720, 160),
         "767699e90ee6177a5be9b70dbfc41189": ("qualiopi.png", "1bbdc094", 523, 232),
         "09122a52ba7631c0283e5065a076584c": ("pmi-atp.png", "d5e868fe", 339, 341),
@@ -122,6 +124,10 @@ def main():
             a = '>Une question ? Réserver un appel</a>'
             assert body.count(a) == 1
             body = body.replace(a, a + '\n<p style="margin: 12px 0 0; text-align: center; font-size: 12px; color: #636B7D;">En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.</p>')
+        if name == "Essentiel":
+            a = "vous acceptez nos conditions générales de vente."
+            assert body.count(a) == 1
+            body = body.replace(a, 'vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.')
         if name == "Bootcamp":
             a = '>Réserver un appel de 20 minutes</a></p>'
             assert body.count(a) == 1
