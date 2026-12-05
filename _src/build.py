@@ -62,6 +62,7 @@ def fix_links(html, home=False):
         html = html.replace(f'href="{k}#', f'href="{v if v != "/" else "/"}#').replace(f'href="{k}"', f'href="{v}"')
     for bid, (name, _, w, h) in IMGS.items():
         html = html.replace(f'src="/_blob/{bid}"', f'src="/img/{name}" width="{w}" height="{h}"')
+    html = html.replace('href="docs/', 'href="/docs/')
     assert "/_blob/" not in html and ".dc.html" not in html
     return html
 
@@ -113,6 +114,9 @@ def main():
               "newsreader/files/newsreader-latin-400-normal.woff2", "newsreader/files/newsreader-latin-500-normal.woff2", "newsreader/files/newsreader-latin-400-italic.woff2"]:
         shutil.copy(nm / f, OUT / "fonts" / f.split("/")[-1])
     (OUT / "favicon.svg").write_text(FAVICON)
+    (OUT / "docs").mkdir()
+    for f in pathlib.Path("/home/claude/fiches/out").glob("*.pdf"):
+        shutil.copy(f, OUT / "docs" / f.name)
 
     shared = {}
     for name, (slug, path, title, desc) in PAGES.items():
