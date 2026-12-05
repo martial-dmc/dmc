@@ -33,10 +33,11 @@ a{color:#0E1A2F}a:hover{color:#9A5208}
 h1,h2,h3{margin:0;font-weight:400}
 .btn-ink:hover{background:#25355A !important}
 .btn-line:hover{background:#F4F5F7 !important}
-.todo{background:#FBF3EA;color:#6B3E12;border-radius:4px;padding:1px 6px}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
 .nav-toggle{display:none}.nav-toggle summary{list-style:none;cursor:pointer}.nav-toggle summary::-webkit-details-marker{display:none}
 @media (max-width: 960px){.nav-links{display:none !important}.nav-toggle{display:block}}
-@media (max-width: 560px){.nav-cta{display:none !important}.sticky-cta{display:flex !important}footer{padding-bottom:104px !important}}
+@media (max-width: 560px){.nav-cta{display:none !important}.sticky-cta{display:flex !important}footer{padding-bottom:104px !important}.radar text{font-size:21px}}
 [id]{scroll-margin-top:76px}.anchor-links::-webkit-scrollbar{display:none}.anchor-nav a:hover{color:#9A5208 !important}.anchor-nav .btn-ink:hover{color:#FFFFFF !important}@media (max-width: 720px){.anchor-cta{display:none !important}}
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::selection{background:#F3E3CF;color:#0E1A2F}:focus-visible{outline:2px solid #9A5208;outline-offset:3px;border-radius:6px}.btn-ink,.btn-line{transition:background-color .15s ease,transform .15s ease,box-shadow .15s ease}.btn-ink:hover{box-shadow:0 8px 20px -10px rgba(14,26,47,.55)}.btn-ink:active,.btn-line:active{transform:translateY(1px)}.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-3px);box-shadow:0 30px 60px -34px rgba(14,26,47,.35)}@media (min-width: 961px){.hdr-sticky{position:sticky !important;top:0;z-index:45}.hdr-sticky~* [id],.has-sticky [id]{scroll-margin-top:104px}}@media (prefers-reduced-motion: reduce){.btn-ink,.btn-line,.lift{transition:none}.lift:hover{transform:none}}
 </style>
@@ -69,133 +70,216 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 </nav>
 </header>
 
-<section style="padding: clamp(40px, 5vw, 56px) 24px clamp(48px, 6vw, 72px); border-bottom: 1px solid #E6E8EC;">
+<section style="padding: clamp(40px, 5vw, 56px) 24px clamp(56px, 7vw, 88px);">
 <div style="max-width: 1240px; margin: 0 auto;">
 <p style="margin: 0; font-size: 14px; color: #636B7D;"><a href="/formules" style="color: #5B6475;">Candidats PMP</a> · Fast PMP Intégral</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;">
-<span style="color: #9A5208;">La certification PMP® clé en main</span><span style="color: #636B7D;">Session du 15 février au 9 avril 2027</span>
-</div>
-<h1 style="font-family: Newsreader, serif; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -1.2px; color: #0E1A2F; margin-top: 18px; max-width: 920px;">Fast PMP Intégral : de la formation à l'examen PMP®, en <em style="font-style: italic;">8 semaines</em>.</h1>
-<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.65; color: #5B6475; max-width: 760px;">Les 35 heures de formation exigées par le PMI, votre dossier, la préparation et l'examen, dans un seul parcours. Adhésion PMI et frais d'examen inclus. Certifié ou remboursé.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px;">
+<div style="display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center; margin-top: 40px;">
+<div style="flex: 1 1 600px; min-width: 0;">
+<p style="margin: 0 0 24px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9A5208;">Fast PMP Intégral · La certification PMP® clé en main</p>
+<h1 style="font-family: Newsreader, serif; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.08; letter-spacing: -1px; color: #0E1A2F;">De la formation à l'examen PMP®, en <em style="font-style: italic;">8 semaines</em>. Nous nous occupons de tout.</h1>
+<p style="margin: 28px 0 0; font-size: 19px; line-height: 1.65; color: #5B6475; max-width: 600px;">Les 35 heures de formation exigées par le PMI, votre adhésion, votre dossier, la préparation et l'examen, dans un seul parcours. Vous n'avez qu'une chose à faire : vous rendre disponible.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px;">
 <a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 17px 28px; border-radius: 999px; font-weight: 500; font-size: 16px;">Réserver un appel</a>
 <a class="btn-line" href="#inclus" style="color: #0E1A2F; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 500; font-size: 16px; border: 1px solid #C9CED8;">Voir ce qui est inclus</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-top: 48px; border-top: 1px solid #0E1A2F;">
-<div style="padding: 20px 20px 0 0;"><div style="font-size: 13px; color: #636B7D;">Durée</div><div style="font-size: 17px; margin-top: 6px;">45 h sur 8 semaines</div></div>
-<div style="padding: 20px 20px 0 0;"><div style="font-size: 13px; color: #636B7D;">Format</div><div style="font-size: 17px; margin-top: 6px;">5 journées à distance, puis des séances le soir</div></div>
-<div style="padding: 20px 20px 0 0;"><div style="font-size: 13px; color: #636B7D;">Groupe</div><div style="font-size: 17px; margin-top: 6px;">6 participants maximum</div></div>
-<div style="padding: 20px 0 0 0;"><div style="font-size: 13px; color: #636B7D;">Tarif</div><div style="font-size: 17px; margin-top: 6px;">4 999 € TTC</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; margin-top: 44px; font-size: 14px; color: #5B6475;">
+<span style="display: flex; align-items: center; gap: 10px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E1A2F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span style="color: #0E1A2F; font-weight: 600;">Certifié ou remboursé</span></span>
+<span style="display: flex; align-items: center; gap: 10px;"><img src="/img/pmi-atp.png" width="339" height="341" alt="PMI Authorized Training Partner" style="width: 36px; height: 36px;"><span>Partenaire agréé du PMI®</span></span>
+<span style="display: flex; align-items: center; gap: 10px;"><img src="/img/qualiopi.png" width="523" height="232" alt="Qualiopi, processus certifié, République française" style="height: 34px; width: auto;"></span>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0;">
+<div style="border: 1px solid #E6E8EC; border-radius: 24px; padding: 36px; box-shadow: 0 30px 60px -30px rgba(14,26,47,.18);">
+<p style="margin: 0; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Prochaine session</p>
+<div style="font-family: Newsreader, serif; font-size: 36px; color: #0E1A2F; margin-top: 10px;">Lundi 15 février 2027</div>
+<div style="margin-top: 24px; font-size: 15px;">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid #EEF0F3;"><span style="color: #5B6475;">Durée</span><span style="text-align: right;">8 semaines, jusqu'au 9 avril</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid #EEF0F3;"><span style="color: #5B6475;">Format</span><span style="text-align: right;">5 journées à distance, puis le soir</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid #EEF0F3;"><span style="color: #5B6475;">Volume</span><span style="text-align: right;">45 h de formation en direct</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid #EEF0F3;"><span style="color: #5B6475;">Groupe</span><span style="text-align: right;">6 participants maximum</span></div>
+</div>
+<div style="background: #FBF3EA; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.5; color: #6B3E12; margin-top: 8px;">Adhésion au PMI et frais d'examen inclus dans le prix.</div>
+<div style="margin-top: 24px;"><span style="font-family: Newsreader, serif; font-size: 44px; color: #0E1A2F;">4 999 €</span><span style="font-size: 15px; color: #5B6475;"> TTC</span></div>
+<div style="font-size: 14px; color: #5B6475; margin-top: 4px;">Tout compris · employeur, OPCO, France Travail (AIF) ou vous-même</div>
+<a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="display: block; text-align: center; margin-top: 20px; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 16px; border-radius: 999px; font-weight: 500;">Réserver un appel</a>
+</div>
+</div>
 </div>
 </div>
 </section>
 
 <nav class="anchor-nav" aria-label="Sommaire de la page" style="position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid #E6E8EC; padding: 0 24px;">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
-<div class="anchor-links" style="display: flex; gap: 28px; font-size: 14px; font-weight: 500; overflow-x: auto; white-space: nowrap; scrollbar-width: none;"><a href="#parcours" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Parcours</a><a href="#objectifs" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Objectifs</a><a href="#programme" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Programme</a><a href="#inclus" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Inclus</a><a href="#infos" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Tarif et financement</a><a href="#sessions" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Session</a><a href="#faq" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">FAQ</a></div>
+<div class="anchor-links" style="display: flex; gap: 28px; font-size: 14px; font-weight: 500; overflow-x: auto; white-space: nowrap; scrollbar-width: none;"><a href="#cle-en-main" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Clé en main</a><a href="#parcours" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Parcours</a><a href="#inclus" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Inclus</a><a href="#garantie" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Garantie</a><a href="#programme" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Programme</a><a href="#sessions" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Session</a><a href="#infos" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Infos pratiques</a><a href="#faq" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">FAQ</a></div>
 <a class="btn-ink anchor-cta" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="flex: none; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 14px;">Réserver un appel</a>
 </div>
 </nav>
 
+<section id="cle-en-main" style="padding: clamp(56px, 7.5vw, 104px) 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 72px;">
+<div style="flex: 1 1 400px; min-width: 0;">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">Clé en main</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.8px; color: #0E1A2F;">Chaque obstacle du PMP®, et ce qui le règle.</h2>
+<p style="margin: 22px 0 0; font-size: 17px; line-height: 1.7; color: #5B6475;">Le PMP® ne se joue pas seulement à l'examen. Il faut d'abord justifier de 35 heures de formation, adhérer au PMI et faire accepter son dossier. L'Intégral prend tout cela en charge.</p>
+</div>
+<div style="flex: 1 1 560px; min-width: 0; border-bottom: 1px solid #E6E8EC;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #E6E8EC;"><span style="font-size: 16px; color: #5B6475;">« Il me faut 35 heures de formation. »</span><span style="font-size: 16px; font-weight: 500; color: #0E1A2F;">Formation de 35 h en direct, attestation remise</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #E6E8EC;"><span style="font-size: 16px; color: #5B6475;">« L'adhésion au PMI, je ne sais pas faire. »</span><span style="font-size: 16px; font-weight: 500; color: #0E1A2F;">Adhésion faite avec vous, incluse pour 1 an</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #E6E8EC;"><span style="font-size: 16px; color: #5B6475;">« Le dossier me fait peur, l'audit encore plus. »</span><span style="font-size: 16px; font-weight: 500; color: #0E1A2F;">Dossier rédigé pour vous, soutien en cas d'audit</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #E6E8EC;"><span style="font-size: 16px; color: #5B6475;">« Comment réviser avec mon agenda ? »</span><span style="font-size: 16px; font-weight: 500; color: #0E1A2F;">20 min par jour, 2 séances d'1 h le soir par semaine</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #E6E8EC;"><span style="font-size: 16px; color: #5B6475;">« Qui réserve et paie l'examen ? »</span><span style="font-size: 16px; font-weight: 500; color: #0E1A2F;">Frais d'examen réglés, date réservée pour vous</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 32px; padding: 20px 0; border-top: 1px solid #E6E8EC;"><span style="font-size: 16px; color: #5B6475;">« Et si j'échoue ? »</span><span style="font-size: 16px; font-weight: 500; color: #0E1A2F;">Remboursement et repassage payé, si vous suivez le plan</span></div>
+</div>
+</div>
+</section>
 
-<section id="parcours" style="padding: clamp(56px, 7vw, 88px) 24px; background: #F4F5F7;">
+<section id="parcours" style="padding: clamp(56px, 7.5vw, 104px) 24px; background: #F4F5F7;">
 <div style="max-width: 1240px; margin: 0 auto;">
-<h2 style="font-family: Newsreader, serif; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; color: #0E1A2F;">Votre parcours, semaine par semaine</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 48px; border-top: 1px solid #C9CED8;">
-<div style="padding: 28px 24px 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaine 1</div><h3 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F; margin-top: 12px;">Formation 35 h</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">5 journées à distance sur Teams, du 15 au 19 février. Attestation remise.</p></div>
-<div style="padding: 28px 24px 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaine 2</div><h3 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F; margin-top: 12px;">Démarches PMI</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Adhésion faite avec vous, dossier rédigé pour vous. 20 min d'entraînement par jour.</p></div>
-<div style="padding: 28px 24px 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaines 3 à 6</div><h3 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F; margin-top: 12px;">Fast PMP</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">2 séances d'1 h en direct par semaine, un examen blanc par semaine.</p></div>
-<div style="padding: 28px 0 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaines 7 et 8</div><h3 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F; margin-top: 12px;">Examen</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Vous passez l'examen dès 80 % à l'examen blanc. Nous réservons la date et vous suivons jusqu'au jour J.</p></div>
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">Votre parcours</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.8px; color: #0E1A2F;">8 semaines, quatre étapes.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); margin-top: clamp(36px, 4.5vw, 56px); border-top: 1px solid #C9CED8;">
+<div style="padding: 28px 24px 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaine 1</div><h3 style="font-family: Newsreader, serif; font-size: 24px; color: #0E1A2F; margin-top: 12px;">Formation de 35 h</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">5 journées à distance sur Teams, du 15 au 19 février. Vous recevez votre attestation.</p></div>
+<div style="padding: 28px 24px 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaine 2</div><h3 style="font-family: Newsreader, serif; font-size: 24px; color: #0E1A2F; margin-top: 12px;">Démarches PMI</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Adhésion faite avec vous, dossier rédigé pour vous. Vous démarrez les 20 min d'entraînement par jour.</p></div>
+<div style="padding: 28px 24px 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaines 3 à 6</div><h3 style="font-family: Newsreader, serif; font-size: 24px; color: #0E1A2F; margin-top: 12px;">Le bootcamp Fast PMP</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">2 séances d'1 h en direct par semaine, un examen blanc par semaine, en groupe de 6.</p></div>
+<div style="padding: 28px 0 0 0;"><div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Semaines 7 et 8</div><h3 style="font-family: Newsreader, serif; font-size: 24px; color: #0E1A2F; margin-top: 12px;">L'examen</h3><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Vous passez l'examen dès 80 % à l'examen blanc. Nous réservons la date et vous suivons jusqu'au jour J.</p></div>
 </div>
 </div>
 </section>
 
-<section style="padding: clamp(56px, 7vw, 88px) 24px clamp(56px, 7.5vw, 104px);">
-<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px; align-items: flex-start;">
-<div style="flex: 1 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 56px;">
+<section id="radar" style="padding: clamp(56px, 7.5vw, 104px) 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: center;">
+<div style="flex: 1 1 440px; min-width: 0;">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">Votre radar de diagnostic</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.8px; color: #0E1A2F;">Vous y allez quand les chiffres disent que vous êtes prêt.</h2>
+<div style="margin-top: 32px; font-size: 16px; line-height: 1.6;">
+<div style="padding: 16px 0; border-top: 1px solid #C9CED8;"><strong style="font-weight: 600; color: #0E1A2F;">8 axes, ceux de l'examen 2026.</strong> <span style="color: #5B6475;">Chaque examen blanc et chaque entraînement met votre radar à jour.</span></div>
+<div style="padding: 16px 0; border-top: 1px solid #C9CED8;"><strong style="font-weight: 600; color: #0E1A2F;">Comparé au seuil de 80 % et à la moyenne de votre promo.</strong> <span style="color: #5B6475;">Un code couleur indique ce qui est acquis, fragile ou à retravailler.</span></div>
+<div style="padding: 16px 0; border-top: 1px solid #C9CED8; border-bottom: 1px solid #C9CED8;"><strong style="font-weight: 600; color: #0E1A2F;">Un clic sur un axe affiche vos questions ratées.</strong> <span style="color: #5B6475;">Vous pouvez les refaire aussitôt, et les séances en direct portent sur vos points faibles.</span></div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E6E8EC; border-radius: 24px; padding: 28px 28px 22px; box-shadow: 0 40px 80px -40px rgba(14,26,47,.25);">
+<svg class="radar" viewBox="-92 -10 584 345" width="100%" role="img" aria-label="Exemple de radar de diagnostic sur les 8 axes de l'examen : score du stagiaire, seuil cible de 80 % et moyenne de la promo" style="display: block;"><polygon points="200.0,142.0 219.8,150.2 228.0,170.0 219.8,189.8 200.0,198.0 180.2,189.8 172.0,170.0 180.2,150.2" fill="none" stroke="#E6E8EC" stroke-width="1"/><polygon points="200.0,114.0 239.6,130.4 256.0,170.0 239.6,209.6 200.0,226.0 160.4,209.6 144.0,170.0 160.4,130.4" fill="none" stroke="#E6E8EC" stroke-width="1"/><polygon points="200.0,86.0 259.4,110.6 284.0,170.0 259.4,229.4 200.0,254.0 140.6,229.4 116.0,170.0 140.6,110.6" fill="none" stroke="#E6E8EC" stroke-width="1"/><polygon points="200.0,58.0 279.2,90.8 312.0,170.0 279.2,249.2 200.0,282.0 120.8,249.2 88.0,170.0 120.8,90.8" fill="none" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="200.0" y2="58.0" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="279.2" y2="90.8" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="312.0" y2="170.0" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="279.2" y2="249.2" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="200.0" y2="282.0" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="120.8" y2="249.2" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="88.0" y2="170.0" stroke="#E6E8EC" stroke-width="1"/><line x1="200" y1="170" x2="120.8" y2="90.8" stroke="#E6E8EC" stroke-width="1"/><polygon points="200.0,80.4 263.4,106.6 289.6,170.0 263.4,233.4 200.0,259.6 136.6,233.4 110.4,170.0 136.6,106.6" fill="none" stroke="#0E1A2F" stroke-width="1.4" stroke-dasharray="6 4"/><polygon points="200.0,89.4 255.4,114.6 277.3,170.0 252.3,222.3 200.0,249.5 150.9,219.1 118.2,170.0 150.1,120.1" fill="none" stroke="#636B7D" stroke-width="1.4" stroke-dasharray="2 3"/><polygon points="200.0,75.9 261.8,108.2 285.1,170.0 255.4,225.4 200.0,258.5 154.9,215.1 109.3,170.0 147.7,117.7" fill="rgba(14,26,47,.12)" stroke="#0E1A2F" stroke-width="2"/><circle cx="200.0" cy="75.9" r="4.5" fill="#2F8F5B" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="261.8" cy="108.2" r="4.5" fill="#C98A1B" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="285.1" cy="170.0" r="4.5" fill="#C98A1B" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="255.4" cy="225.4" r="4.5" fill="#C98A1B" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="200.0" cy="258.5" r="4.5" fill="#C98A1B" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="154.9" cy="215.1" r="4.5" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="109.3" cy="170.0" r="4.5" fill="#2F8F5B" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="147.7" cy="117.7" r="4.5" fill="#C98A1B" stroke="#FFFFFF" stroke-width="1.5"/><text x="200.0" y="27.1" text-anchor="middle" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Leadership</text><text x="298.2" y="67.8" text-anchor="start" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Parties prenantes</text><text x="338.9" y="174.0" text-anchor="start" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Intégration</text><text x="298.2" y="280.2" text-anchor="start" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Périmètre & coûts</text><text x="200.0" y="320.9" text-anchor="middle" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Qualité & ressources</text><text x="101.8" y="280.2" text-anchor="end" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Risques</text><text x="61.1" y="174.0" text-anchor="end" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Valeur</text><text x="101.8" y="67.8" text-anchor="end" font-size="14" fill="#3D4659" font-family="Inter, sans-serif">Gouvernance</text></svg>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: #3D4659; margin-top: 4px;">
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 18px; height: 3px; background: #0E1A2F;"></span>Vous</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 18px; border-top: 2px dashed #0E1A2F;"></span>Seuil 80 %</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 18px; border-top: 2px dotted #636B7D;"></span>Moyenne de la promo</span>
+<span style="display: flex; align-items: center; gap: 6px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #C2410C;"></span>À retravailler</span>
+</div>
+<p style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #EEF0F3; font-size: 12.5px; color: #636B7D;">Illustration de la plateforme Fast PMP.</p>
+</div>
+</div>
+</section>
 
-<div>
-<h2 style="font-family: Newsreader, serif; font-size: 32px; color: #0E1A2F;">Pour qui</h2>
-<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.7; color: #3D4659;">Chefs de projet, PMO et managers qui visent le PMP® et n'ont pas encore leurs 35 heures de formation.</p>
+<section id="inclus" style="padding: clamp(56px, 7.5vw, 104px) 24px; background: #0E1A2F; color: #FFFFFF;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px 72px;">
+<div style="flex: 1 1 560px; min-width: 0;">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9AA5BC;">Tout ce qui est inclus</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.8px;">Un seul prix, rien à ajouter.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 40px; margin-top: 40px; font-size: 16px; line-height: 1.45;">
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Formation de 35 h, attestation remise</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Adhésion au PMI, 1 an</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Frais d'examen réglés, date réservée</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Dossier PMI rédigé pour vous : vous le relisez et le validez</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Soutien en cas d'audit du dossier</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">8 séances d'1 h en direct, avec replays</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Suivi individuel : 2 × 1 h, réponse sous 24 h</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Plateforme : plus de 10 000 questions</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">Radar de diagnostic sur les 8 axes de l'examen</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14);">20 min d'entraînement guidé par jour</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14);">4 examens blancs, de 1 h à 4 h</div>
+<div style="padding: 15px 0; border-top: 1px solid rgba(255,255,255,.14); border-bottom: 1px solid rgba(255,255,255,.14);">Certifié ou remboursé</div>
 </div>
-
-<div>
-<h2 id="objectifs" style="font-family: Newsreader, serif; font-size: 32px; color: #0E1A2F;">Objectifs pédagogiques</h2>
-<p style="margin: 14px 0 0; font-size: 16px; color: #5B6475;">À l'issue de la formation, vous serez capable de :</p>
-<div style="margin-top: 20px; border-top: 1px solid #E6E8EC;">
-<div style="display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #E6E8EC; font-size: 17px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208; min-width: 24px;">1</span>valider les 35 h de formation exigées par le PMI</div>
-<div style="display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #E6E8EC; font-size: 17px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208; min-width: 24px;">2</span>constituer et faire valider votre dossier d'éligibilité PMI</div>
-<div style="display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #E6E8EC; font-size: 17px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208; min-width: 24px;">3</span>maîtriser les 3 domaines de l'examen : Personnes, Processus, Environnement commercial</div>
-<div style="display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #E6E8EC; font-size: 17px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208; min-width: 24px;">4</span>répondre aux questions situationnelles en approche prédictive, agile et hybride</div>
-<div style="display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid #E6E8EC; font-size: 17px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208; min-width: 24px;">5</span>atteindre 80 % aux examens blancs et réussir l'examen au premier passage</div>
+<p style="margin: 28px 0 0; font-size: 15px; line-height: 1.7; color: #C5CDDD;"><strong style="font-weight: 600; color: #FFFFFF;">4 bonus offerts :</strong> anti-stress et timing du jour J, Programme PMP en entreprise (18 PDU), profil LinkedIn réécrit, carte cadeau de 100 €.</p>
 </div>
-</div>
-
-<div>
-<h2 id="programme" style="font-family: Newsreader, serif; font-size: 32px; color: #0E1A2F;">Programme</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 20px;">
-<div style="background: #F4F5F7; border-radius: 16px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Démarches PMI</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Adhésion, dossier d'éligibilité, inscription et réservation de l'examen.</p></div>
-<div style="background: #F4F5F7; border-radius: 16px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Personnes <span style="color: #9A5208; font-weight: 500;">· 33 %</span></div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Vision commune, leadership de l'équipe, conflits, parties prenantes, communication, transfert de connaissances.</p></div>
-<div style="background: #F4F5F7; border-radius: 16px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Processus <span style="color: #9A5208; font-weight: 500;">· 41 %</span></div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Plan intégré, périmètre, valeur, ressources, achats, finances, qualité, planning, avancement, clôture.</p></div>
-<div style="background: #F4F5F7; border-radius: 16px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Environnement commercial <span style="color: #9A5208; font-weight: 500;">· 26 %</span></div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;">Gouvernance, conformité, changements, risques, obstacles, amélioration continue.</p></div>
-</div>
-</div>
-
-<div>
-<h2 id="inclus" style="font-family: Newsreader, serif; font-size: 32px; color: #0E1A2F; scroll-margin-top: 24px;">Tout ce qui est inclus</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 32px; margin-top: 18px; font-size: 15px;">
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Formation de 35 h, attestation remise</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">8 séances d'1 h en direct, avec replays</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Adhésion au PMI, 1 an</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Frais d'examen réglés, date réservée</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Dossier PMI rédigé pour vous : vous le relisez et le validez</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Soutien en cas d'audit du dossier</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Suivi individuel : 2 × 1 h, réponse sous 24 h</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Plateforme : 10 000+ questions</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">Radar de diagnostic sur les 8 axes de l'examen</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">20 min d'entraînement guidé par jour</div>
-<div style="padding: 13px 0; border-top: 1px solid #EEF0F3;">4 examens blancs, de 1 h à 4 h</div>
-</div>
-<p style="margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: #5B6475;"><span style="color: #0E1A2F; font-weight: 600;">4 bonus offerts :</span> anti-stress et timing du jour J, Programme PMP en entreprise (18 PDU), profil LinkedIn réécrit, carte cadeau de 100 €.</p>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px;">
-<div>
-<h2 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F;">Méthodes mobilisées</h2>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #3D4659;">Formation en direct, révisions, 10 000+ questions, fiches et vidéos, suivi individuel.</p>
-</div>
-<div>
-<h2 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F;">Modalités d'évaluation</h2>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.7; color: #3D4659;">Diagnostic de départ, entraînement quotidien, 4 examens blancs, examen officiel PMI.</p>
-</div>
-</div>
-</div>
-
-<aside id="infos" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
-<div style="border: 1px solid #E6E8EC; border-radius: 24px; padding: 36px; box-shadow: 0 30px 60px -30px rgba(14,26,47,.16);">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: center;">
+<div style="background: #FFFFFF; color: #1D2433; border-radius: 24px; padding: 44px 40px;">
 <div style="font-size: 14px; color: #5B6475;">Prix tout compris</div>
-<div style="font-family: Newsreader, serif; font-size: 56px; line-height: 1; color: #0E1A2F; margin-top: 8px;">4 999 € <span style="font-size: 22px;">TTC</span></div>
-<div style="font-size: 14px; color: #5B6475; margin-top: 8px;">35 h de formation, préparation, adhésion PMI (1 an) et examen</div>
-<div style="margin-top: 20px; font-size: 15px; line-height: 1.55;">
-<div style="padding: 14px 0; border-top: 1px solid #EEF0F3;"><div style="font-size: 13px; color: #636B7D;">Prérequis</div><div style="margin-top: 4px;">Conditions d'expérience du PMI, vérifiées ensemble avant l'inscription.</div></div>
-<div style="padding: 14px 0; border-top: 1px solid #EEF0F3;"><div style="font-size: 13px; color: #636B7D;">Délai d'accès</div><div style="margin-top: 4px;">Session du 15 février au 9 avril 2027, 6 places.</div></div>
-<div style="padding: 14px 0; border-top: 1px solid #EEF0F3;"><div style="font-size: 13px; color: #636B7D;">Financement</div><div style="margin-top: 4px;">Par votre employeur, son OPCO, France Travail (AIF), ou par vous-même. Paiement en plusieurs fois possible : parlons-en. Non éligible au CPF.</div></div>
-<div style="padding: 14px 0; border-top: 1px solid #EEF0F3;"><div style="font-size: 13px; color: #636B7D;">Accessibilité</div><div style="margin-top: 4px;">Le parcours peut être adapté : contactez notre référent handicap, Martial K. Djomatin.</div></div>
-<div style="padding: 14px 0; border-top: 1px solid #EEF0F3;"><div style="font-size: 13px; color: #636B7D;">Résultats</div><div style="margin-top: 4px;">Nouvelle formation : premiers résultats publiés après la session de février 2027. Pour référence, Fast PMP : 98 % de réussite au premier passage (2024-2026).</div></div>
-<div style="padding: 14px 0; border-top: 1px solid #EEF0F3;"><div style="font-size: 13px; color: #636B7D;">Contact</div><div style="margin-top: 4px;">martial@dm-consulting.io · 06 61 85 58 28</div></div>
+<div style="font-family: Newsreader, serif; font-size: 72px; line-height: 1; color: #0E1A2F; margin-top: 8px;">4 999 €</div>
+<div style="font-size: 14px; color: #5B6475; margin-top: 8px;">TTC · 35 h de formation, préparation, adhésion PMI (1 an) et examen</div>
+<div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5;">
+<span style="padding-top: 12px; border-top: 1px solid #EEF0F3;">Financement : employeur, OPCO ou France Travail (AIF)</span>
+<span style="padding-top: 12px; border-top: 1px solid #EEF0F3;">Ou par vous-même : paiement en plusieurs fois possible, parlons-en</span>
+<span style="padding-top: 12px; border-top: 1px solid #EEF0F3;">Non éligible au CPF</span>
+<a href="/fast-pmp" style="padding-top: 12px; border-top: 1px solid #EEF0F3; color: #1D2433; text-decoration: none;">Vous avez déjà vos 35 heures ? <strong style="font-weight: 600;">Fast PMP</strong> suffit, à 1 199 €. <span style="color: #9A5208; font-weight: 600;">Voir Fast PMP →</span></a>
 </div>
-<a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="display: block; text-align: center; margin-top: 8px; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 16px; border-radius: 999px; font-weight: 500;">Réserver un appel</a>
+<a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="display: block; text-align: center; margin-top: 28px; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 17px; border-radius: 999px; font-weight: 500;">Réserver un appel</a>
+<p style="margin: 14px 0 0; text-align: center; font-size: 14px; line-height: 1.5; color: #5B6475;">20 minutes pour vérifier votre éligibilité et votre financement.</p>
 </div>
-<div style="background: #F4F5F7; border-radius: 24px; padding: 32px;">
-<h3 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F;">Certifié ou remboursé</h3>
-<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: #3D4659;">Vous respectez les 4 règles ci-dessous et vous n'êtes pas certifié ? Nous remboursons les 4 999 €, nous payons votre repassage et nous vous accompagnons jusqu'à la certification. Et pendant les 7 jours qui suivent le démarrage, vous pouvez changer d'avis : nous vous remboursons sans condition.</p>
-<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: #5B6475;">80 % des séances suivies · 20 min d'entraînement 5 jours sur 7 · 4 examens blancs · examen sous 14 jours dès 80 %.</p>
 </div>
-</aside>
 </div>
 </section>
 
-<section id="sessions" style="padding: clamp(56px, 7.5vw, 104px) 24px; border-top: 1px solid #E6E8EC;">
+<section id="garantie" style="padding: clamp(56px, 7.5vw, 104px) 24px;">
+<div style="max-width: 900px; margin: 0 auto; text-align: center;">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0E1A2F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.8px; color: #0E1A2F; margin-top: 20px;">Certifié ou remboursé.</h2>
+<p style="margin: 22px auto 0; font-size: 18px; line-height: 1.7; color: #5B6475; max-width: 680px;">Vous suivez le plan et vous échouez à l'examen ? Nous vous remboursons les 4 999 €, nous payons votre repassage et nous vous accompagnons jusqu'à votre certification. Et pendant les 7 jours qui suivent le démarrage, vous pouvez changer d'avis : nous vous remboursons sans condition.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin-top: 48px; text-align: left; border-top: 1px solid #E6E8EC;">
+<div style="padding: 20px 16px 0 0; font-size: 14px; line-height: 1.55; color: #5B6475;"><span style="display: block; font-family: Newsreader, serif; font-size: 22px; color: #0E1A2F;">80 %</span>des séances suivies, en direct ou en replay</div>
+<div style="padding: 20px 16px 0 0; font-size: 14px; line-height: 1.55; color: #5B6475;"><span style="display: block; font-family: Newsreader, serif; font-size: 22px; color: #0E1A2F;">5 jours sur 7</span>vos 20 min d'entraînement</div>
+<div style="padding: 20px 16px 0 0; font-size: 14px; line-height: 1.55; color: #5B6475;"><span style="display: block; font-family: Newsreader, serif; font-size: 22px; color: #0E1A2F;">4 sur 4</span>examens blancs faits</div>
+<div style="padding: 20px 0 0 0; font-size: 14px; line-height: 1.55; color: #5B6475;"><span style="display: block; font-family: Newsreader, serif; font-size: 22px; color: #0E1A2F;">14 jours</span>pour passer l'examen, dès 80 % à l'examen blanc</div>
+</div>
+</div>
+</section>
+
+<section id="programme" style="padding: clamp(56px, 7.5vw, 104px) 24px; border-top: 1px solid #E6E8EC;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 72px;">
+<div style="flex: 1 1 420px; min-width: 0;">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">Programme</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.8px; color: #0E1A2F;">Les trois domaines de l'examen 2026, et vos démarches.</h2>
+<h3 style="font-family: Newsreader, serif; font-size: 26px; color: #0E1A2F; margin-top: 40px;">Objectifs pédagogiques</h3>
+<p style="margin: 12px 0 14px; font-size: 15px; color: #5B6475;">À l'issue de la formation, vous serez capable de :</p>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #E6E8EC; font-size: 16px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208;">1</span><span>valider les 35 h de formation exigées par le PMI</span></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #E6E8EC; font-size: 16px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208;">2</span><span>constituer et faire valider votre dossier d'éligibilité PMI</span></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #E6E8EC; font-size: 16px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208;">3</span><span>maîtriser les 3 domaines de l'examen : Personnes, Processus, Environnement commercial</span></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #E6E8EC; font-size: 16px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208;">4</span><span>répondre aux questions situationnelles en approche prédictive, agile et hybride</span></div>
+<div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #E6E8EC; font-size: 16px; line-height: 1.5;"><span style="font-family: Newsreader, serif; color: #9A5208;">5</span><span>atteindre 80 % aux examens blancs et réussir l'examen au premier passage</span></div>
+<div style="border-top: 1px solid #E6E8EC;"></div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; align-content: start;">
+<div style="background: #F4F5F7; border-radius: 18px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Démarches PMI</div><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: #5B6475;">Adhésion, dossier d'éligibilité, inscription et réservation de l'examen.</p></div>
+<div style="background: #F4F5F7; border-radius: 18px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Personnes <span style="color: #9A5208;">· 33 %</span></div><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: #5B6475;">Vision commune, leadership de l'équipe, conflits, parties prenantes, communication, transfert de connaissances.</p></div>
+<div style="background: #F4F5F7; border-radius: 18px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Processus <span style="color: #9A5208;">· 41 %</span></div><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: #5B6475;">Plan intégré, périmètre, valeur, ressources, achats, finances, qualité, planning, avancement, clôture.</p></div>
+<div style="background: #F4F5F7; border-radius: 18px; padding: 24px;"><div style="font-weight: 600; color: #0E1A2F;">Environnement commercial <span style="color: #9A5208;">· 26 %</span></div><p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65; color: #5B6475;">Gouvernance, conformité, changements, risques, obstacles, amélioration continue.</p></div>
+</div>
+</div>
+</section>
+
+<section id="formateur" style="padding: clamp(56px, 7.5vw, 104px) 24px; background: #0E1A2F; color: #FFFFFF;">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center;">
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; margin: 0 auto;">
+<img src="/img/martial-djomatin.png" width="512" height="512" alt="Martial K. Djomatin, PMP®" style="width: 180px; height: 180px; max-width: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 6px rgba(255,255,255,.08);">
+<div style="margin-top: 18px; font-family: Newsreader, serif; font-size: 20px;">Martial K. Djomatin</div>
+<div style="margin-top: 4px; font-size: 14px; color: #9AA5BC;">PMP® · Fondateur de DM Consulting</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0;">
+<p style="margin: 0 0 16px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9AA5BC;">Votre formateur</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; letter-spacing: -0.4px;">« J'ai vu trop de chefs de projet brillants échouer au PMP® par manque de méthode, pas de compétence. »</h2>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.7; color: #C5CDDD; max-width: 640px;">Ex-responsable opérationnel du Groupe SII, 95 consultants pilotés pour Bouygues Telecom, formateur PMP® pour de grands organismes.</p>
+<a href="/#fondateur" style="display: inline-block; margin-top: 20px; color: #FFFFFF; font-weight: 600; font-size: 15px;">En savoir plus sur Martial →</a>
+</div>
+</div>
+</section>
+
+<section id="resultats" style="padding: clamp(56px, 7.5vw, 104px) 24px; background: #F4F5F7;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 72px; align-items: flex-end;">
+<div style="flex: 1 1 520px; min-width: 0;">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">Résultats</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1; letter-spacing: -0.8px; color: #0E1A2F;">Une nouvelle formule, sur une méthode qui a fait ses preuves.</h2>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 16px; line-height: 1.7; color: #5B6475;">L'Intégral ouvre en février 2027 : ses premiers résultats seront publiés après cette session. Ses semaines 3 à 6 sont le bootcamp Fast PMP, dont <strong style="font-weight: 600; color: #0E1A2F;">98 % des participants ont réussi l'examen au premier passage</strong> entre 2024 et 2026.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; margin-top: clamp(36px, 4.5vw, 56px);">
+<figure style="margin: 0; border-top: 1px solid #C9CED8; padding-top: 24px;"><blockquote style="margin: 0; font-family: Newsreader, serif; font-size: 21px; line-height: 1.45; color: #0E1A2F;">« Passed above target. Au-delà de ça, je me suis passionné pour le sujet. »</blockquote><figcaption style="margin-top: 16px; font-size: 14px; color: #5B6475; display: flex; align-items: center; gap: 12px;"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #0E1A2F; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; letter-spacing: .5px;">JD</span><span><span style="color: #0E1A2F; font-weight: 600;">Johnny D.</span><br><span style="font-size: 13px;">Fast PMP · PMP® Above Target</span></span></figcaption></figure>
+<figure style="margin: 0; border-top: 1px solid #C9CED8; padding-top: 24px;"><blockquote style="margin: 0; font-family: Newsreader, serif; font-size: 21px; line-height: 1.45; color: #0E1A2F;">« J'ai passé l'examen PMP ce matin, et je l'ai eu ! »</blockquote><figcaption style="margin-top: 16px; font-size: 14px; color: #5B6475; display: flex; align-items: center; gap: 12px;"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #0E1A2F; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; letter-spacing: .5px;">PC</span><span><span style="color: #0E1A2F; font-weight: 600;">Pauline C.</span><br><span style="font-size: 13px;">Fast PMP · PMP® Above Target dans les 3 domaines</span></span></figcaption></figure>
+<figure style="margin: 0; border-top: 1px solid #C9CED8; padding-top: 24px;"><blockquote style="margin: 0; font-family: Newsreader, serif; font-size: 21px; line-height: 1.45; color: #0E1A2F;">« Son expertise, sa pédagogie et sa disponibilité m'ont beaucoup apporté. »</blockquote><figcaption style="margin-top: 16px; font-size: 14px; color: #5B6475; display: flex; align-items: center; gap: 12px;"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #0E1A2F; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; letter-spacing: .5px;">OD</span><span><span style="color: #0E1A2F; font-weight: 600;">Ousmane D.</span><br><span style="font-size: 13px;">PMP®, décembre 2026</span></span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="sessions" style="padding: clamp(56px, 7.5vw, 104px) 24px; ">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 72px;">
 <div style="flex: 1 1 440px; min-width: 0;">
 <p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">Prochaine session</p>
@@ -208,6 +292,29 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 999px; font-weight: 500;">Réserver un appel</a>
 </div>
 <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5B6475;">Ces dates ne vous conviennent pas ? Dites-le-nous pendant l'appel : nous vous prévenons dès l'ouverture de la session suivante.</p>
+</div>
+</div>
+</section>
+
+<section id="infos" style="padding: 0 24px clamp(56px, 7.5vw, 104px);">
+<div style="max-width: 1240px; margin: 0 auto;">
+<p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">Informations pratiques</p>
+<h2 style="font-family: Newsreader, serif; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; color: #0E1A2F;">Tout ce qu'il faut savoir avant de vous inscrire.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-top: 48px;">
+<div style="background: #F4F5F7; border-radius: 22px; padding: 14px 32px 20px; align-self: start;">
+<div style="padding: 18px 0;"><div style="font-size: 13px; color: #636B7D;">Pour qui</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Chefs de projet, PMO et managers qui visent le PMP® et n'ont pas encore leurs 35 heures de formation.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Prérequis</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Conditions d'expérience du PMI, vérifiées ensemble avant l'inscription.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Durée et format</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">45 h sur 8 semaines : 5 journées à distance, puis 8 séances d'1 h en direct le soir.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Délai d'accès</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Session du 15 février au 9 avril 2027, 6 places.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Méthodes mobilisées</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Formation en direct, révisions, plateforme d'entraînement, fiches et vidéos, suivi individuel.</div></div>
+</div>
+<div style="background: #F4F5F7; border-radius: 22px; padding: 14px 32px 20px; align-self: start;">
+<div style="padding: 18px 0;"><div style="font-size: 13px; color: #636B7D;">Modalités d'évaluation</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Diagnostic de départ, entraînement quotidien, 4 examens blancs, examen officiel PMI.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Tarif et financement</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">4 999 € TTC tout compris. Par votre employeur, son OPCO, France Travail (AIF), ou par vous-même. Paiement en plusieurs fois possible : parlons-en. Non éligible au CPF.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Accessibilité</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Le parcours peut être adapté : contactez notre référent handicap, Martial K. Djomatin.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Résultats</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Nouvelle formation : premiers résultats publiés après la session de février 2027. Pour référence, Fast PMP : 98 % de réussite au premier passage (2024-2026).</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Contact</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">martial@dm-consulting.io · 06 61 85 58 28</div></div>
+</div>
 </div>
 </div>
 </section>
