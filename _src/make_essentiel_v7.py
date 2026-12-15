@@ -16,7 +16,7 @@ for a, b in {"77fd9a17bb6f9c6ed0970dcfdd603ae6": "8109155e43b7f8d869cd27391596a1
              "4a51a963a5e3eb7340dae6e1eefd3377": "767699e90ee6177a5be9b70dbfc41189",
              "80e0e4382716fc3f8f5b18b1db218c4a": "09122a52ba7631c0283e5065a076584c",
              "0491928aa79360e925c5d2961557a0b5": "d3d073bda654044a3c19b7685332e615",
-             "368148b3d9b35023ac82e00cc9c267ff": "f566cc11a3fed7e5083d61e9ab319b56",
+             "368148b3d9b35023ac82e00cc9c267ff": "db28f751fe1867b595502f01b2b06ef1",  # capture recadrée sur la question et le graphique
              "bc78b385ec1fc83b05a2d1be78641f41": "0c5cbad47e64e7b8a09c72cd9da72f3c"}.items():
     assert a in p, a; p = p.replace(a, b)
 # liens du site
@@ -49,5 +49,7 @@ m = re.search(r"<!-- HERO -->\n<(section|div)( id=\"[^\"]*\")?", p); assert m, "
 if 'id="contenu"' not in p:
     p = p[:m.end()] + (' id="contenu"' if not m.group(2) else "") + p[m.end():] if not m.group(2) else p.replace(m.group(0), m.group(0)) 
 assert 'id="contenu"' in p or m.group(2), "contenu"
+# les attributs width/height ajoutés à la construction ne doivent pas écraser le cadrage 4:3 des captures
+one("</style>\n</helmet>", ".gallery img{height:auto}\n</style>\n</helmet>")
 OUT.write_text(p)
 print("ok", OUT, len(p), "lien:", STRIPE)

@@ -29,7 +29,7 @@ IMGS = {"8109155e43b7f8d869cd27391596a110": ("logo-dm-consulting.png", "d974a3c7
         "23221906ec52bce3c20609f3a6798a90": ("martial-djomatin.png", "6ddf610d", 512, 512)}
 # images de la page Essentiel (copiées depuis le canevas de la page de vente)
 JPGS = {"d3d073bda654044a3c19b7685332e615": ("plateforme-examen-calculatrice.jpg", "33dd4fa4", 760, 570),
-        "f566cc11a3fed7e5083d61e9ab319b56": ("plateforme-glisser-deposer.jpg", "aed2ed3e", 1044, 783),
+        "db28f751fe1867b595502f01b2b06ef1": ("plateforme-glisser-deposer.jpg", "c9a1e0f2", 696, 522),
         "0c5cbad47e64e7b8a09c72cd9da72f3c": ("martial-djomatin-portrait.jpg", "7479e024", 600, 600)}
 
 FONT_CSS = """@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
