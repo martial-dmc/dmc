@@ -16,8 +16,8 @@ PAGES = {
                  "Formation de 35 h, dossier PMI, préparation et examen PMP® dans un seul parcours de 8 semaines. Adhésion PMI et frais d'examen inclus. Certifié ou remboursé."),
     "Bootcamp": ("fast-pmp", "/fast-pmp", "Fast PMP : bootcamp de 4 semaines pour réussir le PMP® | DM Consulting",
                  "Vous avez vos 35 heures de formation ? Le bootcamp Fast PMP vous prépare à l'examen PMP® en 4 semaines, en groupe de 6. Certifié ou remboursé."),
-    "Essentiel": ("fast-pmp-essentiel", "/fast-pmp-essentiel", "Fast PMP Essentiel : 3 mois d'entraînement au PMP® | DM Consulting",
-                  "Entraînez-vous au PMP® à votre rythme : 3 mois d'accès à la plateforme Fast PMP, radar de diagnostic, 4 examens blancs et 2 séances collectives par mois. 350 € TTC."),
+    "Essentiel": ("fast-pmp-essentiel", "/fast-pmp-essentiel", "Fast PMP Essentiel : sachez quand vous êtes prêt pour le PMP® | DM Consulting",
+                  "Révisez le PMP® seul, avec un cadre : radar de vos points faibles, 20 minutes guidées par jour et 2 séances en direct par mois. 7 jours gratuits, puis 69 € TTC tous les 3 mois."),
     "Entreprises": ("entreprises", "/entreprises", "Certification PMP® de vos chefs de projet | DM Consulting Entreprises",
                     "Faites certifier vos chefs de projet PMP® : formation, adhésion PMI, dossier et examen pris en charge de bout en bout. Organisme certifié Qualiopi."),
 }
@@ -27,6 +27,10 @@ IMGS = {"8109155e43b7f8d869cd27391596a110": ("logo-dm-consulting.png", "d974a3c7
         "767699e90ee6177a5be9b70dbfc41189": ("qualiopi.png", "1bbdc094", 523, 232),
         "09122a52ba7631c0283e5065a076584c": ("pmi-atp.png", "d5e868fe", 339, 341),
         "23221906ec52bce3c20609f3a6798a90": ("martial-djomatin.png", "6ddf610d", 512, 512)}
+# images de la page Essentiel (copiées depuis le canevas de la page de vente)
+JPGS = {"d3d073bda654044a3c19b7685332e615": ("plateforme-examen-calculatrice.jpg", "33dd4fa4", 760, 570),
+        "f566cc11a3fed7e5083d61e9ab319b56": ("plateforme-glisser-deposer.jpg", "aed2ed3e", 1044, 783),
+        "0c5cbad47e64e7b8a09c72cd9da72f3c": ("martial-djomatin-portrait.jpg", "7479e024", 600, 600)}
 
 FONT_CSS = """@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format("woff2")}
@@ -61,6 +65,8 @@ def fix_links(html, home=False):
     for k, v in LINKS.items():
         html = html.replace(f'href="{k}#', f'href="{v if v != "/" else "/"}#').replace(f'href="{k}"', f'href="{v}"')
     for bid, (name, _, w, h) in IMGS.items():
+        html = html.replace(f'src="/_blob/{bid}"', f'src="/img/{name}" width="{w}" height="{h}"')
+    for bid, (name, _, w, h) in JPGS.items():
         html = html.replace(f'src="/_blob/{bid}"', f'src="/img/{name}" width="{w}" height="{h}"')
     html = html.replace('href="docs/', 'href="/docs/')
     assert "/_blob/" not in html and ".dc.html" not in html
@@ -109,6 +115,8 @@ def main():
     for bid, (name, tag, w, h) in IMGS.items():
         src = next(BLOBS.glob(f"*{tag}.png"))
         shutil.copy(src, OUT / "img" / name)
+    for bid, (name, tag, w, h) in JPGS.items():
+        shutil.copy(next(BLOBS.glob(f"*{tag}.jpg")), OUT / "img" / name)
     nm = pathlib.Path("/home/claude/dm-site/node_modules/@fontsource")
     for f in ["inter/files/inter-latin-400-normal.woff2", "inter/files/inter-latin-500-normal.woff2", "inter/files/inter-latin-600-normal.woff2",
               "newsreader/files/newsreader-latin-400-normal.woff2", "newsreader/files/newsreader-latin-500-normal.woff2", "newsreader/files/newsreader-latin-400-italic.woff2"]:
@@ -127,19 +135,27 @@ def main():
         # lien mort : fiche PDF
         body = re.sub(r'\n?<a class="btn-line" href="#"[^>]*>Télécharger la fiche \(PDF\)</a>', "", body)
         assert 'href="#"' not in body, name
-        # liens légaux dans le pied de page
-        i = body.rfind('<p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #E6E8EC;')
+        # liens légaux dans le pied de page (la page Essentiel a les siens)
+        i = 1 if name == "Essentiel" else body.rfind('<p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #E6E8EC;')
         assert i > 0, name
-        body = body[:i] + LEGAL_LINKS + body[i:].replace("margin: 48px 0 0;", "margin: 24px 0 0;", 1)
+        if name != "Essentiel":
+            body = body[:i] + LEGAL_LINKS + body[i:].replace("margin: 48px 0 0;", "margin: 24px 0 0;", 1)
         # mention CGV près des paiements
         if name == "Formules":
             a = '>Une question\u00a0? Réserver un appel</a>'
             assert body.count(a) == 1
             body = body.replace(a, a + '\n<p style="margin: 12px 0 0; text-align: center; font-size: 12px; color: #636B7D;">En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.</p>')
         if name == "Essentiel":
-            a = "vous acceptez nos conditions générales de vente."
-            assert body.count(a) == 1
-            body = body.replace(a, 'vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.')
+            assert 'href="/cgv"' in body and "STRIPE_ESSENTIEL" not in body.replace("STRIPE_ESSENTIEL_A_RENSEIGNER", "") 
+            # bouton collant sur mobile : visible quand ni le bouton du haut ni l'offre ne sont à l'écran
+            assert body.count("{{stickyClass}}") == 1
+            body = body.replace(" {{stickyClass}}", "")
+            body += """
+<script>
+(function(){var s=document.querySelector('.sticky-cta');if(!s||!('IntersectionObserver' in window))return;var v={'hero-cta':true,'offre-card':false};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.id]=e.isIntersecting});s.classList.toggle('is-on',!v['hero-cta']&&!v['offre-card'])});
+['hero-cta','offre-card'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});})();
+</script>"""
         if name == "Bootcamp":
             a = '>Réserver un appel de 20 minutes</a></p>'
             assert body.count(a) == 1

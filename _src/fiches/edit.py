@@ -97,5 +97,6 @@ for n,eds in E.items():
     for bad in ["75"+NB+"%","75 %"," HT<","10 fois","12 h","masterclass","À CONFIRMER","tout compris."," ton "," ta "," tu "]:
         body=re.sub(r"<[^>]+>|«[^»]*»","",p[p.find("</helmet>"):p.find("</x-dc>")])
         if bad in body: print("RESTE",n,repr(bad))
+    p = re.sub(r"(plus de |Plus de )10(?:[ \u00a0\u202f]|&nbsp;)000", lambda m: m.group(1) + "3\u00a0500", p)
     pathlib.Path(f"new/{n}.dc.html").write_text(p)
 print("ok")
