@@ -1,6 +1,18 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/fast-pmp",
+      "destination": "/fast-pmp-coaching",
+      "permanent": true
+    },
+    {
+      "source": "/docs/Fiche-formation-Fast-PMP.pdf",
+      "destination": "/fast-pmp-coaching",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/fonts/(.*)",

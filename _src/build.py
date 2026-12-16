@@ -9,27 +9,29 @@ SITE = "https://www.dm-consulting.io"
 
 PAGES = {
     "Accueil": ("index", "/", "Formation PMP® : spécialiste de la certification PMP en France | DM Consulting",
-                "Préparez et réussissez la certification PMP® du premier coup : bootcamp Fast PMP en 4 semaines ou parcours Intégral en 8 semaines, en groupes de 6. Certifié ou remboursé."),
-    "Formules": ("formules", "/formules", "Nos formules PMP® : Fast PMP, Fast PMP Intégral, Essentiel | DM Consulting",
-                 "Comparez nos formules de préparation au PMP® : Fast PMP Intégral (35 h et examen inclus), Fast PMP (bootcamp de 4 semaines) et Fast PMP Essentiel."),
+                "Préparez et réussissez la certification PMP® du premier coup : Fast PMP Coaching en 4 semaines ou parcours Intégral en 8 semaines, en groupes de 6. Certifié ou remboursé."),
+    "Formules": ("formules", "/formules", "Nos formules PMP® : Fast PMP Intégral, Coaching, Essentiel | DM Consulting",
+                 "Comparez nos formules de préparation au PMP® : Fast PMP Intégral (35 h et examen inclus), Fast PMP Coaching (4 semaines en groupe de 6) et Fast PMP Essentiel."),
     "Integral": ("fast-pmp-integral", "/fast-pmp-integral", "Fast PMP Intégral : de la formation de 35 h à l'examen PMP® en 8 semaines | DM Consulting",
                  "Formation de 35 h, dossier PMI, préparation et examen PMP® dans un seul parcours de 8 semaines. Adhésion PMI et frais d'examen inclus. Certifié ou remboursé."),
-    "Bootcamp": ("fast-pmp", "/fast-pmp", "Fast PMP : bootcamp de 4 semaines pour réussir le PMP® | DM Consulting",
-                 "Vous avez vos 35 heures de formation ? Le bootcamp Fast PMP vous prépare à l'examen PMP® en 4 semaines, en groupe de 6. Certifié ou remboursé."),
+    "Bootcamp": ("fast-pmp-coaching", "/fast-pmp-coaching", "Fast PMP Coaching : 4 semaines pour arriver prêt à l'examen PMP® | DM Consulting",
+                 "Un formateur qui suit vos progrès, 8 séances en groupe de 6, 3 entretiens individuels et votre dossier PMI rédigé avec vous. 699 € TTC, certifié ou remboursé."),
+    "CoachingConfirmation": ("fast-pmp-coaching-confirmation", "/fast-pmp-coaching-confirmation", "Réservation confirmée | DM Consulting",
+                 "Votre place en Fast PMP Coaching est réservée : les prochaines étapes."),
     "Essentiel": ("fast-pmp-essentiel", "/fast-pmp-essentiel", "Fast PMP Essentiel : sachez quand vous êtes prêt pour le PMP® | DM Consulting",
                   "Révisez le PMP® seul, avec un cadre : radar de vos points faibles, 20 minutes guidées par jour et 2 séances en direct par mois. 7 jours gratuits, puis 69 € TTC tous les 3 mois."),
     "Entreprises": ("entreprises", "/entreprises", "Certification PMP® de vos chefs de projet | DM Consulting Entreprises",
                     "Faites certifier vos chefs de projet PMP® : formation, adhésion PMI, dossier et examen pris en charge de bout en bout. Organisme certifié Qualiopi."),
 }
 LINKS = {"Accueil.dc.html": "/", "Formules.dc.html": "/formules", "Integral.dc.html": "/fast-pmp-integral",
-         "Bootcamp.dc.html": "/fast-pmp", "Entreprises.dc.html": "/entreprises", "Essentiel.dc.html": "/fast-pmp-essentiel"}
+         "Bootcamp.dc.html": "/fast-pmp-coaching", "CoachingConfirmation.dc.html": "/fast-pmp-coaching-confirmation", "Entreprises.dc.html": "/entreprises", "Essentiel.dc.html": "/fast-pmp-essentiel"}
 IMGS = {"8109155e43b7f8d869cd27391596a110": ("logo-dm-consulting.png", "d974a3c7", 720, 160),
         "767699e90ee6177a5be9b70dbfc41189": ("qualiopi.png", "1bbdc094", 523, 232),
         "09122a52ba7631c0283e5065a076584c": ("pmi-atp.png", "d5e868fe", 339, 341),
         "23221906ec52bce3c20609f3a6798a90": ("martial-djomatin.png", "6ddf610d", 512, 512)}
 # images de la page Essentiel (copiées depuis le canevas de la page de vente)
 JPGS = {"d3d073bda654044a3c19b7685332e615": ("plateforme-examen-calculatrice.jpg", "33dd4fa4", 760, 570),
-        "db28f751fe1867b595502f01b2b06ef1": ("plateforme-glisser-deposer.jpg", "c9a1e0f2", 696, 522),
+        "db28f751fe1867b595502f01b2b06ef1": ("plateforme-glisser-deposer-v2.jpg", "c9a1e0f2", 696, 522),
         "0c5cbad47e64e7b8a09c72cd9da72f3c": ("martial-djomatin-portrait.jpg", "7479e024", 600, 600)}
 
 FONT_CSS = """@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
@@ -80,7 +82,7 @@ def head(title, desc, path, style):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{desc}">{'<meta name="robots" content="noindex">' if path in NOINDEX else ''}
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DM Consulting">
@@ -106,6 +108,42 @@ def parse(name):
     body = p[p.find("</helmet>") + 9:p.find("</x-dc>")].strip()
     return style, body
 
+NOINDEX = {"/fast-pmp-coaching-confirmation"}
+LANDING = {"Essentiel", "Bootcamp", "CoachingConfirmation"}   # pages avec leur propre en-tête et pied de page
+
+
+def static_sessions(body, name):
+    """Choix de session de la page Coaching : rendu statique des <sc-for>/<sc-if> et petit script qui met à jour le bouton."""
+    src = (SRC / f"{name}.dc.html").read_text()
+    unesc = lambda v: re.sub(r"\\u([0-9a-fA-F]{4})", lambda u: chr(int(u.group(1), 16)), v)
+    sess = [{k: unesc(v) for k, v in re.findall(r"(\w+): '([^']*)'", m)} for m in re.findall(r"\{ (id: '[^}]*)\}", src)]
+    assert len(sess) >= 1 and all("href" in s for s in sess), sess
+    m = re.search(r'<sc-for list="\{\{sessions\}\}"[^>]*>(.*?)</sc-for>', body, re.S); assert m
+    on = re.search(r'<sc-if value="\{\{s\.checked\}\}"[^>]*>(.*?)</sc-if>', m.group(1), re.S).group(1).strip()
+    off = re.search(r'<sc-if value="\{\{s\.notChecked\}\}"[^>]*>(.*?)</sc-if>', m.group(1), re.S).group(1).strip()
+    st = lambda t: re.search(r'<label style="([^"]*)"', t).group(1)
+    cl = lambda t: re.findall(r'<span style="([^"]*)">\{\{s\.close\}\}', t)[0]
+    out = []
+    for i, s in enumerate(sess):
+        t = on if i == 0 else off
+        t = t.replace('checked="{{s.checked}}"', "checked" if i == 0 else "")
+        t = t.replace('onChange="{{s.pick}}"', f'data-href="{s["href"]}" data-short="{s["short"]}"')
+        t = t.replace("<label ", '<label class="sess" ', 1).replace('<span style="' + cl(t) + '">{{s.close}}', '<span class="sess-close" style="' + cl(t) + '">{{s.close}}')
+        for k in ("label", "dates", "close", "id"):
+            t = t.replace("{{s.%s}}" % k, s[k])
+        assert "{{" not in t, t
+        out.append(t)
+    body = body.replace(m.group(0), "\n".join(out))
+    body = body.replace("{{ctaHref}}", sess[0]["href"]).replace("{{ctaLabel}}", "Réserver la session du " + sess[0]["short"])
+    js = json.dumps({"on": st(on), "off": st(off), "con": cl(on), "coff": cl(off)})
+    body += """
+<script>
+(function(){var S=%s,c=document.getElementById('cta-session');document.querySelectorAll('.sess input').forEach(function(r){r.addEventListener('change',function(){
+document.querySelectorAll('.sess').forEach(function(l){var x=l.querySelector('input').checked;l.setAttribute('style',x?S.on:S.off);var k=l.querySelector('.sess-close');if(k)k.setAttribute('style',x?S.con:S.coff)});
+if(c&&r.checked){c.href=r.dataset.href;c.textContent='Réserver la session du '+r.dataset.short}})})})();
+</script>""" % js
+    return body
+
 
 def main():
     if OUT.exists():
@@ -124,7 +162,8 @@ def main():
     (OUT / "favicon.svg").write_text(FAVICON)
     (OUT / "docs").mkdir()
     for f in pathlib.Path("/home/claude/fiches/out").glob("*.pdf"):
-        shutil.copy(f, OUT / "docs" / f.name)
+        if f.name != "Fiche-formation-Fast-PMP.pdf":   # Fast PMP remplacé par le Coaching
+            shutil.copy(f, OUT / "docs" / f.name)
 
     shared = {}
     for name, (slug, path, title, desc) in PAGES.items():
@@ -136,16 +175,19 @@ def main():
         body = re.sub(r'\n?<a class="btn-line" href="#"[^>]*>Télécharger la fiche \(PDF\)</a>', "", body)
         assert 'href="#"' not in body, name
         # liens légaux dans le pied de page (la page Essentiel a les siens)
-        i = 1 if name == "Essentiel" else body.rfind('<p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #E6E8EC;')
+        i = 1 if name in LANDING else body.rfind('<p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #E6E8EC;')
         assert i > 0, name
-        if name != "Essentiel":
+        if name not in LANDING:
             body = body[:i] + LEGAL_LINKS + body[i:].replace("margin: 48px 0 0;", "margin: 24px 0 0;", 1)
         # mention CGV près des paiements
         if name == "Formules":
             a = '>Une question\u00a0? Réserver un appel</a>'
             assert body.count(a) == 1
             body = body.replace(a, a + '\n<p style="margin: 12px 0 0; text-align: center; font-size: 12px; color: #636B7D;">En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.</p>')
-        if name == "Essentiel":
+        if name == "Bootcamp":
+            body = static_sessions(body, name)
+            assert 'href="/cgv"' in body
+        if name in ("Essentiel", "Bootcamp"):
             assert 'href="/cgv"' in body and "STRIPE_ESSENTIEL" not in body.replace("STRIPE_ESSENTIEL_A_RENSEIGNER", "") 
             # bouton collant sur mobile : visible quand ni le bouton du haut ni l'offre ne sont à l'écran
             assert body.count("{{stickyClass}}") == 1
@@ -156,10 +198,6 @@ def main():
 var io=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.id]=e.isIntersecting});s.classList.toggle('is-on',!v['hero-cta']&&!v['offre-card'])});
 ['hero-cta','offre-card'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});})();
 </script>"""
-        if name == "Bootcamp":
-            a = '>Réserver un appel de 20 minutes</a></p>'
-            assert body.count(a) == 1
-            body = body.replace(a, a + '\n<p style="margin: 12px 0 0; font-size: 13px; color: #636B7D;">En réservant, vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.</p>')
         html = head(title, desc, path, style) + body + "\n</body>\n</html>\n"
         (OUT / f"{slug}.html").write_text(html)
         if name == "Formules":
@@ -196,12 +234,14 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.i
 </main>
 """ + shared["footer"] + "\n</div>\n</body>\n</html>\n")
 
-    urls = [p[1] for p in PAGES.values()] + [f"/{s}" for s in legal.PAGES]
+    urls = [p[1] for p in PAGES.values() if p[1] not in NOINDEX] + [f"/{s}" for s in legal.PAGES]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / "vercel.json").write_text(json.dumps({
         "cleanUrls": True, "trailingSlash": False,
+        "redirects": [{"source": "/fast-pmp", "destination": "/fast-pmp-coaching", "permanent": True},
+                      {"source": "/docs/Fiche-formation-Fast-PMP.pdf", "destination": "/fast-pmp-coaching", "permanent": False}],
         "headers": [{"source": "/fonts/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
                     {"source": "/img/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}],
     }, indent=2))
