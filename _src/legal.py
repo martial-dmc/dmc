@@ -62,7 +62,7 @@ CGV = "".join([
     ul([
         f"<strong>Fast PMP Essentiel</strong> : 69{NB}€ TTC par période de 3{NB}mois, prélevés par carte à la fin de l'essai gratuit, puis au début de chaque nouvelle période (voir l'article 8).",
         f"<strong>Fast PMP Coaching</strong> : 699{NB}€ TTC, payables en une fois, en ligne, à la réservation de la session. Les inscriptions ferment 14{NB}jours avant le démarrage.",
-        f"<strong>Fast PMP Clé en main</strong> : 2{NB}990{NB}€ TTC, adhésion au PMI et frais d'examen inclus, selon les modalités convenues à l'inscription.",
+        f"<strong>Fast PMP Clé en main</strong> : 2{NB}990{NB}€ TTC, adhésion au PMI et frais d'examen inclus, payables en une fois, en ligne, à la réservation de la session, ou selon les modalités convenues avec votre employeur ou votre financeur. Les inscriptions ferment 14{NB}jours avant le démarrage.",
     ]),
     p("Un paiement en plusieurs fois peut être accordé au cas par cas ; ses modalités vous sont alors communiquées par écrit avant tout engagement."),
     p("Fast PMP Coaching ne comprend ni la formation de 35 heures, ni l'adhésion au PMI, ni les frais d'examen, qui restent à votre charge."),

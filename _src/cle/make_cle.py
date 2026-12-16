@@ -105,3 +105,72 @@ k = p.find('<section', p.find('<section id="contenu"') + 10); p = p[:k] + nav + 
 p = one(p, "</style>\n</helmet>", ".duo img,.gallery img{height:auto}\n#objectifs h2,#objectifs h3,#infos h2{font-weight:400;margin:0}\n</style>\n</helmet>")
 (S / "Integral.dc.html").write_text(p)
 print("ok", len(p))
+
+# ======== réservation en ligne (comme le Coaching) : un lien Stripe par session
+p = (S / "Integral.dc.html").read_text()
+STRIPE = {"2027-02-15": "https://buy.stripe.com/5kQ4gA9aRb4l707b5W9fW05", "2027-03-22": "https://buy.stripe.com/aFa3cwevb4FX98f8XO9fW06"}
+old_sessions = sessions + cta
+picker = ('<fieldset style="border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">\n'
+  '<legend style="padding: 0; margin: 0 0 10px; font-weight: 600; color: #0E1A2F">Choisissez votre session</legend>\n'
+  '<sc-for list="{{sessions}}" as="s" hint-placeholder-count="2">\n'
+  '<sc-if value="{{s.checked}}" hint-placeholder-val="{{ false }}">\n'
+  '<label style="display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 14px 16px; cursor: pointer; border: 2px solid #0E1A2F; background: #F7F8FA">\n'
+  '<input type="radio" name="session" value="{{s.id}}" checked="{{s.checked}}" onChange="{{s.pick}}" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #0E1A2F">\n'
+  '<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; color: #0E1A2F">{{s.label}}</span><span style="font-size: 14px; color: #5B6475">{{s.dates}}</span><span style="font-size: 14px; font-weight: 500; color: #9A5208">{{s.close}}</span></span>\n'
+  '</label>\n</sc-if>\n'
+  '<sc-if value="{{s.notChecked}}" hint-placeholder-val="{{ true }}">\n'
+  '<label style="display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 14px 16px; cursor: pointer; border: 1px solid #E6E8EC; background: #FFFFFF">\n'
+  '<input type="radio" name="session" value="{{s.id}}" checked="{{s.checked}}" onChange="{{s.pick}}" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #0E1A2F">\n'
+  '<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; color: #0E1A2F">{{s.label}}</span><span style="font-size: 14px; color: #5B6475">{{s.dates}}</span><span style="font-size: 14px; font-weight: 500; color: #5B6475">{{s.close}}</span></span>\n'
+  '</label>\n</sc-if>\n</sc-for>\n'
+  '<p style="margin: 0; font-size: 13px; color: #5B6475">Ces dates ne vous conviennent pas&nbsp;? Une session ouvre chaque mois&nbsp;: dites-le-nous pendant l\'appel.</p>\n'
+  '</fieldset>\n')
+newcta = ('<a class="btn" id="cta-session" href="{{ctaHref}}" style="text-decoration: none; text-align: center; background: #0E1A2F; color: #FFFFFF; padding: 17px 24px; border-radius: 999px; font-size: 16px; font-weight: 500">{{ctaLabel}}</a>')
+# le choix de session au-dessus de la liste, le bouton de paiement à la place de l'appel
+k = p.find("</ul>\n" + old_sessions); assert k > 0
+ul = p.rfind('<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px">', 0, k); assert ul > 0
+p = p[:k] + "</ul>\n" + newcta + p[k + len("</ul>\n" + old_sessions):]
+p = p[:ul] + picker + p[ul:]
+p = one(p, 'On fait le point sur votre éligibilité, vos dates et votre financement. En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: inherit">conditions générales de vente</a>.</p>',
+        'Paiement sécurisé. Les inscriptions ferment 14&nbsp;jours avant le démarrage. Nous vérifions votre éligibilité au PMI après la réservation&nbsp;: si vous n\'êtes pas éligible, vous êtes remboursé. En réservant, vous acceptez nos <a href="/cgv" style="color: inherit">conditions générales de vente</a>.</p>\n'
+        '<p style="margin: 0; font-size: 15px; text-align: center"><a href="https://calendly.com/komlan-djomatin/appel-pmp-20-min">Une question&nbsp;? Réserver un appel de 20&nbsp;minutes</a></p>')
+# script : sessions et bouton
+p = one(p, "renderVals() {\nreturn { stickyClass: this.state.showSticky ? 'is-on' : '' };\n",
+        "renderVals() {\nconst raw = [\n"
+        f"{{ id: '2027-02-15', href: '{STRIPE['2027-02-15']}', label: 'Lundi 15 février 2027', dates: '35\\u00a0h de formation du 15 au 19 février, puis 4\\u00a0semaines de coaching · 6 places', short: '15 février', close: 'Inscriptions jusqu\\u2019au 1er février' }},\n"
+        f"{{ id: '2027-03-22', href: '{STRIPE['2027-03-22']}', label: 'Lundi 22 mars 2027', dates: '35\\u00a0h de formation du 22 au 26 mars, puis 4\\u00a0semaines de coaching · 6 places', short: '22 mars', close: 'Inscriptions jusqu\\u2019au 8 mars' }}\n"
+        "];\nconst sel = this.state.session || raw[0].id;\n"
+        "const sessions = raw.map((x) => ({ ...x, checked: x.id === sel, notChecked: x.id !== sel, pick: () => this.setState({ session: x.id }) }));\n"
+        "const current = sessions.find((x) => x.checked) || sessions[0];\n"
+        "return { stickyClass: this.state.showSticky ? 'is-on' : '', sessions: sessions, ctaLabel: 'Réserver la session du ' + current.short, ctaHref: current.href };\n")
+p = one(p, "this.state = { showSticky: false };", "this.state = { showSticky: false, session: null };")
+# autres boutons : réserver sa place
+p = one(p, "Découvrir l'offre · 2&nbsp;990&nbsp;€</a>", "Réserver ma place · 2&nbsp;990&nbsp;€</a>")
+p = one(p, 'href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="flex: none; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 14px;">Réserver un appel</a>',
+        'href="#offre" style="flex: none; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 14px;">Réserver ma place</a>')
+p = one(p, '<a class="btn btn-light" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="text-decoration: none; background: #FFFFFF; color: #0E1A2F; padding: 17px 28px; border-radius: 999px; font-size: 16px; font-weight: 500">Réserver un appel de 20&nbsp;minutes</a>',
+        '<a class="btn btn-light" href="#offre" style="text-decoration: none; background: #FFFFFF; color: #0E1A2F; padding: 17px 28px; border-radius: 999px; font-size: 16px; font-weight: 500">Réserver ma place</a>')
+p = one(p, "Sessions du 15 février et du 22 mars 2027, 6 places chacune.", "Sessions du 15 février et du 22 mars 2027, 6 places chacune. Inscriptions jusqu'à 14 jours avant le démarrage.")
+(S / "Integral.dc.html").write_text(p)
+
+# ======== page de confirmation après paiement
+c = (S / "CoachingConfirmation.dc.html").read_text()
+c = one(c, "<title>DM Consulting — Réservation confirmée</title>", "<title>DM Consulting — Fast PMP Clé en main, réservation confirmée</title>")
+c = one(c, ">Fast PMP Coaching</p>", ">Fast PMP Clé en main</p>")
+c = one(c, "Votre session commence bientôt, en direct le soir, en visio. Un e-mail de confirmation vient de vous être envoyé, avec votre facture et vos accès.",
+        "Vos 35&nbsp;heures de formation ouvrent votre session, à distance. Un e-mail de confirmation vient de vous être envoyé, avec votre facture.")
+steps_old = re.findall(r'<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">[^<]*</span><span style="color: #5B6475">[^<]*</span></div>', c)
+assert len(steps_old) == 4
+steps_new = [("Vérifions votre éligibilité", "Le formateur vous écrit sous 24&nbsp;h ouvrées pour faire le point sur votre expérience projet et fixer votre premier entretien."),
+             ("Bloquez vos 5 jours de formation", "Les 35&nbsp;heures ont lieu à distance, du lundi au vendredi de votre session. Les invitations et vos accès à la plateforme arrivent par e-mail."),
+             ("Rassemblez vos expériences projet", "Nous rédigerons ensemble votre dossier PMI à partir de vos projets des 8 dernières années."),
+             ("Nous nous occupons du reste", "Adhésion au PMI, frais d'examen et réservation de votre date&nbsp;: nous les réglons pour vous, au feu vert.")]
+for i, o in enumerate(steps_old):
+    c = c.replace(o, f"@@ETAPE{i}@@", 1)
+for i, (t, d) in enumerate(steps_new):
+    c = c.replace(f"@@ETAPE{i}@@", f'<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">{t}</span><span style="color: #5B6475">{d}</span></div>')
+assert "@@ETAPE" not in c
+c = one(c, '<a href="Bootcamp.dc.html" style="font-size: 16px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Revenir à la page Fast PMP Coaching</a>',
+        '<a href="Integral.dc.html" style="font-size: 16px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center">Revenir à la page Fast PMP Clé en main</a>')
+(S / "CleConfirmation.dc.html").write_text(c)
+print("ok réservation")

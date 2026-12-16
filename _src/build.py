@@ -18,12 +18,14 @@ PAGES = {
                  "Un formateur qui suit vos progrès, 8 séances en groupe de 6, 3 entretiens individuels et votre dossier PMI rédigé avec vous. 699 € TTC, certifié ou remboursé."),
     "CoachingConfirmation": ("fast-pmp-coaching-confirmation", "/fast-pmp-coaching-confirmation", "Réservation confirmée | DM Consulting",
                  "Votre place en Fast PMP Coaching est réservée : les prochaines étapes."),
+    "CleConfirmation": ("fast-pmp-cle-en-main-confirmation", "/fast-pmp-cle-en-main-confirmation", "Réservation confirmée | DM Consulting",
+                 "Votre place en Fast PMP Clé en main est réservée : les prochaines étapes."),
     "Essentiel": ("fast-pmp-essentiel", "/fast-pmp-essentiel", "Fast PMP Essentiel : sachez quand vous êtes prêt pour le PMP® | DM Consulting",
                   "Révisez le PMP® seul, avec un cadre : radar de vos points faibles, 20 minutes guidées par jour et 2 séances en direct par mois. 7 jours gratuits, puis 69 € TTC tous les 3 mois."),
     "Entreprises": ("entreprises", "/entreprises", "Certification PMP® de vos chefs de projet | DM Consulting Entreprises",
                     "Faites certifier vos chefs de projet PMP® : formation, adhésion PMI, dossier et examen pris en charge de bout en bout. Organisme certifié Qualiopi."),
 }
-LINKS = {"Accueil.dc.html": "/", "Formules.dc.html": "/formules", "Integral.dc.html": "/fast-pmp-cle-en-main",
+LINKS = {"Accueil.dc.html": "/", "Formules.dc.html": "/formules", "Integral.dc.html": "/fast-pmp-cle-en-main", "CleConfirmation.dc.html": "/fast-pmp-cle-en-main-confirmation",
          "Bootcamp.dc.html": "/fast-pmp-coaching", "CoachingConfirmation.dc.html": "/fast-pmp-coaching-confirmation", "Entreprises.dc.html": "/entreprises", "Essentiel.dc.html": "/fast-pmp-essentiel"}
 IMGS = {"8109155e43b7f8d869cd27391596a110": ("logo-dm-consulting.png", "d974a3c7", 720, 160),
         "767699e90ee6177a5be9b70dbfc41189": ("qualiopi.png", "1bbdc094", 523, 232),
@@ -108,8 +110,8 @@ def parse(name):
     body = p[p.find("</helmet>") + 9:p.find("</x-dc>")].strip()
     return style, body
 
-NOINDEX = {"/fast-pmp-coaching-confirmation"}
-LANDING = {"Essentiel", "Bootcamp", "CoachingConfirmation", "Integral"}   # pages avec leur propre en-tête et pied de page
+NOINDEX = {"/fast-pmp-coaching-confirmation", "/fast-pmp-cle-en-main-confirmation"}
+LANDING = {"Essentiel", "Bootcamp", "CoachingConfirmation", "Integral", "CleConfirmation"}   # pages avec leur propre en-tête et pied de page
 
 
 def static_sessions(body, name):
@@ -184,10 +186,10 @@ def main():
             a = '>Une question\u00a0? Réserver un appel</a>'
             assert body.count(a) == 1
             body = body.replace(a, a + '\n<p style="margin: 12px 0 0; text-align: center; font-size: 12px; color: #636B7D;">En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: #636B7D;">conditions générales de vente</a>.</p>')
-        if name == "Bootcamp":
+        if name in ("Bootcamp", "Integral"):
             body = static_sessions(body, name)
             assert 'href="/cgv"' in body
-        if name in ("Essentiel", "Bootcamp"):
+        if name in ("Essentiel", "Bootcamp", "Integral"):
             assert 'href="/cgv"' in body and "STRIPE_ESSENTIEL" not in body.replace("STRIPE_ESSENTIEL_A_RENSEIGNER", "") 
             # bouton collant sur mobile : visible quand ni le bouton du haut ni l'offre ne sont à l'écran
             assert body.count("{{stickyClass}}") == 1

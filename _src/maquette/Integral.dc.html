@@ -119,7 +119,7 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
 <nav class="anchor-nav" aria-label="Sommaire de la page" style="position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid #E6E8EC; padding: 0 24px;">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
 <div class="anchor-links" style="display: flex; gap: 28px; font-size: 14px; font-weight: 500; overflow-x: auto; white-space: nowrap; scrollbar-width: none;"><a href="#programme" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Parcours</a><a href="#plateforme" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Plateforme</a><a href="#formateur" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Formateur</a><a href="#resultats" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Résultats</a><a href="#avis" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Avis</a><a href="#offre" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Tarif et garantie</a><a href="#objectifs" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Programme</a><a href="#infos" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">Infos pratiques</a><a href="#questions" style="text-decoration: none; color: #3D4659; padding: 16px 0; flex: none;">FAQ</a></div>
-<a class="btn-ink anchor-cta" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="flex: none; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 14px;">Réserver un appel</a>
+<a class="btn-ink anchor-cta" href="#offre" style="flex: none; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 9px 18px; border-radius: 999px; font-weight: 500; font-size: 14px;">Réserver ma place</a>
 </div>
 </nav>
 
@@ -292,6 +292,24 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="display: inline-flex; align-items: center; gap: 6px; background: #EAF5EE; color: #1F7A4D; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Examen inclus</span><span style="display: inline-flex; align-items: center; gap: 6px; background: #EAF5EE; color: #1F7A4D; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>35 h incluses</span><span style="display: inline-flex; align-items: center; gap: 6px; background: #EAF5EE; color: #1F7A4D; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Finançable par l'OPCO</span>
 </div>
+<fieldset style="border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin: 0 0 10px; font-weight: 600; color: #0E1A2F">Choisissez votre session</legend>
+<sc-for list="{{sessions}}" as="s" hint-placeholder-count="2">
+<sc-if value="{{s.checked}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 14px 16px; cursor: pointer; border: 2px solid #0E1A2F; background: #F7F8FA">
+<input type="radio" name="session" value="{{s.id}}" checked="{{s.checked}}" onChange="{{s.pick}}" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #0E1A2F">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; color: #0E1A2F">{{s.label}}</span><span style="font-size: 14px; color: #5B6475">{{s.dates}}</span><span style="font-size: 14px; font-weight: 500; color: #9A5208">{{s.close}}</span></span>
+</label>
+</sc-if>
+<sc-if value="{{s.notChecked}}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 14px 16px; cursor: pointer; border: 1px solid #E6E8EC; background: #FFFFFF">
+<input type="radio" name="session" value="{{s.id}}" checked="{{s.checked}}" onChange="{{s.pick}}" style="flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #0E1A2F">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; color: #0E1A2F">{{s.label}}</span><span style="font-size: 14px; color: #5B6475">{{s.dates}}</span><span style="font-size: 14px; font-weight: 500; color: #5B6475">{{s.close}}</span></span>
+</label>
+</sc-if>
+</sc-for>
+<p style="margin: 0; font-size: 13px; color: #5B6475">Ces dates ne vous conviennent pas&nbsp;? Une session ouvre chaque mois&nbsp;: dites-le-nous pendant l'appel.</p>
+</fieldset>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px">
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span style="color: #0E1A2F; font-weight: 500">35&nbsp;heures de formation sur 5&nbsp;jours</span><br><span style="font-size: 15px; color: #5B6475">évaluation finale et attestation pour le PMI</span></span></li>
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span style="color: #0E1A2F; font-weight: 500">4&nbsp;semaines de Coaching</span><br><span style="font-size: 15px; color: #5B6475">8 séances de groupe d'1&nbsp;h, replays, fiche mémo</span></span></li>
@@ -301,14 +319,9 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span style="color: #0E1A2F; font-weight: 500">La plateforme jusqu'à votre examen</span><br><span style="font-size: 15px; color: #5B6475">plus de 3&nbsp;500 questions, 12&nbsp;mois maximum</span></span></li>
 <li style="display: flex; gap: 10px; align-items: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span style="color: #0E1A2F; font-weight: 500">Séances PDU pendant 1&nbsp;an</span><br><span style="font-size: 15px; color: #5B6475">après votre certification</span></span></li>
 </ul>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-weight: 600; color: #0E1A2F">Prochaines sessions</p>
-<div style="border: 1px solid #E6E8EC; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #0E1A2F">Lundi 15 février 2027</span><span style="font-size: 14px; color: #5B6475">35&nbsp;h de formation du 15 au 19 février, puis 4&nbsp;semaines de coaching · 6 places</span></div>
-<div style="border: 1px solid #E6E8EC; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; color: #0E1A2F">Lundi 22 mars 2027</span><span style="font-size: 14px; color: #5B6475">35&nbsp;h de formation du 22 au 26 mars, puis 4&nbsp;semaines de coaching · 6 places</span></div>
-<p style="margin: 0; font-size: 13px; color: #5B6475">Ces dates ne vous conviennent pas&nbsp;? Une session ouvre chaque mois&nbsp;: dites-le-nous pendant l'appel.</p>
-</div>
-<a class="btn" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="text-decoration: none; text-align: center; background: #0E1A2F; color: #FFFFFF; padding: 17px 24px; border-radius: 999px; font-size: 16px; font-weight: 500">Réserver un appel de 20&nbsp;minutes</a>
-<p style="margin: -8px 0 0; font-size: 13px; color: #5B6475; text-align: center">On fait le point sur votre éligibilité, vos dates et votre financement. En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: inherit">conditions générales de vente</a>.</p>
+<a class="btn" id="cta-session" href="{{ctaHref}}" style="text-decoration: none; text-align: center; background: #0E1A2F; color: #FFFFFF; padding: 17px 24px; border-radius: 999px; font-size: 16px; font-weight: 500">{{ctaLabel}}</a>
+<p style="margin: -8px 0 0; font-size: 13px; color: #5B6475; text-align: center">Paiement sécurisé. Les inscriptions ferment 14&nbsp;jours avant le démarrage. Nous vérifions votre éligibilité au PMI après la réservation&nbsp;: si vous n'êtes pas éligible, vous êtes remboursé. En réservant, vous acceptez nos <a href="/cgv" style="color: inherit">conditions générales de vente</a>.</p>
+<p style="margin: 0; font-size: 15px; text-align: center"><a href="https://calendly.com/komlan-djomatin/appel-pmp-20-min">Une question&nbsp;? Réserver un appel de 20&nbsp;minutes</a></p>
 <p style="margin: 0; font-size: 15px; text-align: center"><a href="mailto:martial@dm-consulting.io?subject=Devis%20Fast%20PMP%20Cl%C3%A9%20en%20main">Financement entreprise&nbsp;: demander un devis</a></p>
 </div>
 </div>
@@ -347,7 +360,7 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
 <div style="padding: 18px 0;"><div style="font-size: 13px; color: #636B7D;">Pour qui</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Chefs de projet, PMO et managers qui visent le PMP® et n'ont pas encore leurs 35 heures de formation.</div></div>
 <div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Prérequis</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Conditions d'expérience du PMI, vérifiées ensemble avant l'inscription.</div></div>
 <div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Durée et format</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">35 h de formation sur 5 journées à distance, puis 4 semaines de coaching : 8 séances d'1 h en direct le soir et 3 entretiens individuels d'1 h. Plateforme et replays jusqu'à votre examen, 12 mois maximum.</div></div>
-<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Délai d'accès</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Sessions du 15 février et du 22 mars 2027, 6 places chacune.</div></div>
+<div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Délai d'accès</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Sessions du 15 février et du 22 mars 2027, 6 places chacune. Inscriptions jusqu'à 14 jours avant le démarrage.</div></div>
 <div style="padding: 18px 0; border-top: 1px solid #D9DDE4;"><div style="font-size: 13px; color: #636B7D;">Méthodes mobilisées</div><div style="font-size: 15px; line-height: 1.6; margin-top: 6px;">Formation en direct, révisions, plateforme d'entraînement, fiches et vidéos, suivi individuel.</div></div>
 </div>
 <div style="background: #F4F5F7; border-radius: 22px; padding: 14px 32px 20px; align-self: start;">
@@ -382,7 +395,7 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
 <div style="background: #0E1A2F; color: #FFFFFF; border-radius: 24px; padding: clamp(56px, 7vw, 88px) clamp(24px, 4vw, 56px); text-align: center; display: flex; flex-direction: column; gap: 22px; align-items: center">
 <h2 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.12; letter-spacing: -0.8px">Vous visez le PMP®. On s'occupe du reste.</h2>
 <p style="margin: 0; font-size: 17px; color: #C5CDDD">2&nbsp;990&nbsp;€ TTC, examen inclus · finançable par votre entreprise</p>
-<a class="btn btn-light" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="text-decoration: none; background: #FFFFFF; color: #0E1A2F; padding: 17px 28px; border-radius: 999px; font-size: 16px; font-weight: 500">Réserver un appel de 20&nbsp;minutes</a>
+<a class="btn btn-light" href="#offre" style="text-decoration: none; background: #FFFFFF; color: #0E1A2F; padding: 17px 28px; border-radius: 999px; font-size: 16px; font-weight: 500">Réserver ma place</a>
 </div>
 </div>
 </section>
@@ -417,13 +430,13 @@ details summary{list-style:none}details summary::-webkit-details-marker{display:
 </div>
 </footer>
 
-<div class="sticky-cta {{stickyClass}}" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px; background: #FFFFFF; border-top: 1px solid #E6E8EC; box-shadow: 0 -6px 24px rgba(14,26,47,.08)"><a class="btn" href="#offre" style="flex: 1; text-align: center; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500; font-size: 16px">Découvrir l'offre · 2&nbsp;990&nbsp;€</a></div>
+<div class="sticky-cta {{stickyClass}}" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px; background: #FFFFFF; border-top: 1px solid #E6E8EC; box-shadow: 0 -6px 24px rgba(14,26,47,.08)"><a class="btn" href="#offre" style="flex: 1; text-align: center; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500; font-size: 16px">Réserver ma place · 2&nbsp;990&nbsp;€</a></div>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6700}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { showSticky: false }; }
+constructor(props) { super(props); this.state = { showSticky: false, session: null }; }
 componentDidMount() {
 const vis = { hero: true, offer: false };
 const update = () => { const v = !vis.hero && !vis.offer; if (v !== this.state.showSticky) this.setState({ showSticky: v }); };
@@ -434,7 +447,14 @@ this.io = new IntersectionObserver((entries) => { entries.forEach((e) => { if (e
 }
 componentWillUnmount() { if (this.io) this.io.disconnect(); }
 renderVals() {
-return { stickyClass: this.state.showSticky ? 'is-on' : '' };
+const raw = [
+{ id: '2027-02-15', href: 'https://buy.stripe.com/5kQ4gA9aRb4l707b5W9fW05', label: 'Lundi 15 février 2027', dates: '35\u00a0h de formation du 15 au 19 février, puis 4\u00a0semaines de coaching · 6 places', short: '15 février', close: 'Inscriptions jusqu\u2019au 1er février' },
+{ id: '2027-03-22', href: 'https://buy.stripe.com/aFa3cwevb4FX98f8XO9fW06', label: 'Lundi 22 mars 2027', dates: '35\u00a0h de formation du 22 au 26 mars, puis 4\u00a0semaines de coaching · 6 places', short: '22 mars', close: 'Inscriptions jusqu\u2019au 8 mars' }
+];
+const sel = this.state.session || raw[0].id;
+const sessions = raw.map((x) => ({ ...x, checked: x.id === sel, notChecked: x.id !== sel, pick: () => this.setState({ session: x.id }) }));
+const current = sessions.find((x) => x.checked) || sessions[0];
+return { stickyClass: this.state.showSticky ? 'is-on' : '', sessions: sessions, ctaLabel: 'Réserver la session du ' + current.short, ctaHref: current.href };
 
 }
 }
