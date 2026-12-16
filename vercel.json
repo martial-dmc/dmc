@@ -11,6 +11,16 @@
       "source": "/docs/Fiche-formation-Fast-PMP.pdf",
       "destination": "/fast-pmp-coaching",
       "permanent": false
+    },
+    {
+      "source": "/fast-pmp-integral",
+      "destination": "/fast-pmp-cle-en-main",
+      "permanent": true
+    },
+    {
+      "source": "/docs/Fiche-formation-Fast-PMP-Integral.pdf",
+      "destination": "/fast-pmp-cle-en-main",
+      "permanent": false
     }
   ],
   "headers": [

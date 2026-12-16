@@ -9,11 +9,11 @@ SITE = "https://www.dm-consulting.io"
 
 PAGES = {
     "Accueil": ("index", "/", "Formation PMP® : spécialiste de la certification PMP en France | DM Consulting",
-                "Préparez et réussissez la certification PMP® du premier coup : Fast PMP Coaching en 4 semaines ou parcours Intégral en 8 semaines, en groupes de 6. Certifié ou remboursé."),
-    "Formules": ("formules", "/formules", "Nos formules PMP® : Fast PMP Intégral, Coaching, Essentiel | DM Consulting",
-                 "Comparez nos formules de préparation au PMP® : Fast PMP Intégral (35 h et examen inclus), Fast PMP Coaching (4 semaines en groupe de 6) et Fast PMP Essentiel."),
-    "Integral": ("fast-pmp-integral", "/fast-pmp-integral", "Fast PMP Intégral : de la formation de 35 h à l'examen PMP® en 8 semaines | DM Consulting",
-                 "Formation de 35 h, dossier PMI, préparation et examen PMP® dans un seul parcours de 8 semaines. Adhésion PMI et frais d'examen inclus. Certifié ou remboursé."),
+                "Préparez et réussissez la certification PMP® du premier coup : Fast PMP Clé en main (35 h, coaching et examen inclus) ou Fast PMP Coaching en 4 semaines, en groupes de 6. Certifié ou remboursé."),
+    "Formules": ("formules", "/formules", "Nos formules PMP® : Fast PMP Clé en main, Coaching, Essentiel | DM Consulting",
+                 "Comparez nos formules de préparation au PMP® : Fast PMP Clé en main (35 h, coaching et examen inclus), Fast PMP Coaching (4 semaines en groupe de 6) et Fast PMP Essentiel."),
+    "Integral": ("fast-pmp-cle-en-main", "/fast-pmp-cle-en-main", "Fast PMP Clé en main : formation, coaching et examen PMP® inclus | DM Consulting",
+                 "Vos 35 h de formation, 4 semaines de coaching en groupe de 6, votre dossier PMI et votre examen : un seul interlocuteur. 2 990 € TTC, examen inclus, certifié ou remboursé."),
     "Bootcamp": ("fast-pmp-coaching", "/fast-pmp-coaching", "Fast PMP Coaching : 4 semaines pour arriver prêt à l'examen PMP® | DM Consulting",
                  "Un formateur qui suit vos progrès, 8 séances en groupe de 6, 3 entretiens individuels et votre dossier PMI rédigé avec vous. 699 € TTC, certifié ou remboursé."),
     "CoachingConfirmation": ("fast-pmp-coaching-confirmation", "/fast-pmp-coaching-confirmation", "Réservation confirmée | DM Consulting",
@@ -23,7 +23,7 @@ PAGES = {
     "Entreprises": ("entreprises", "/entreprises", "Certification PMP® de vos chefs de projet | DM Consulting Entreprises",
                     "Faites certifier vos chefs de projet PMP® : formation, adhésion PMI, dossier et examen pris en charge de bout en bout. Organisme certifié Qualiopi."),
 }
-LINKS = {"Accueil.dc.html": "/", "Formules.dc.html": "/formules", "Integral.dc.html": "/fast-pmp-integral",
+LINKS = {"Accueil.dc.html": "/", "Formules.dc.html": "/formules", "Integral.dc.html": "/fast-pmp-cle-en-main",
          "Bootcamp.dc.html": "/fast-pmp-coaching", "CoachingConfirmation.dc.html": "/fast-pmp-coaching-confirmation", "Entreprises.dc.html": "/entreprises", "Essentiel.dc.html": "/fast-pmp-essentiel"}
 IMGS = {"8109155e43b7f8d869cd27391596a110": ("logo-dm-consulting.png", "d974a3c7", 720, 160),
         "767699e90ee6177a5be9b70dbfc41189": ("qualiopi.png", "1bbdc094", 523, 232),
@@ -109,7 +109,7 @@ def parse(name):
     return style, body
 
 NOINDEX = {"/fast-pmp-coaching-confirmation"}
-LANDING = {"Essentiel", "Bootcamp", "CoachingConfirmation"}   # pages avec leur propre en-tête et pied de page
+LANDING = {"Essentiel", "Bootcamp", "CoachingConfirmation", "Integral"}   # pages avec leur propre en-tête et pied de page
 
 
 def static_sessions(body, name):
@@ -162,7 +162,7 @@ def main():
     (OUT / "favicon.svg").write_text(FAVICON)
     (OUT / "docs").mkdir()
     for f in pathlib.Path("/home/claude/fiches/out").glob("*.pdf"):
-        if f.name != "Fiche-formation-Fast-PMP.pdf":   # Fast PMP remplacé par le Coaching
+        if f.name not in ("Fiche-formation-Fast-PMP.pdf", "Fiche-formation-Fast-PMP-Integral.pdf"):   # remplacés par le Coaching et le Clé en main
             shutil.copy(f, OUT / "docs" / f.name)
 
     shared = {}
@@ -241,7 +241,9 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.i
     (OUT / "vercel.json").write_text(json.dumps({
         "cleanUrls": True, "trailingSlash": False,
         "redirects": [{"source": "/fast-pmp", "destination": "/fast-pmp-coaching", "permanent": True},
-                      {"source": "/docs/Fiche-formation-Fast-PMP.pdf", "destination": "/fast-pmp-coaching", "permanent": False}],
+                      {"source": "/docs/Fiche-formation-Fast-PMP.pdf", "destination": "/fast-pmp-coaching", "permanent": False},
+                      {"source": "/fast-pmp-integral", "destination": "/fast-pmp-cle-en-main", "permanent": True},
+                      {"source": "/docs/Fiche-formation-Fast-PMP-Integral.pdf", "destination": "/fast-pmp-cle-en-main", "permanent": False}],
         "headers": [{"source": "/fonts/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
                     {"source": "/img/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}],
     }, indent=2))
