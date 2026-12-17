@@ -39,9 +39,9 @@ one(">À remplacer par la capture réelle (format téléphone)</p>", ">Illustrat
 
 # ---- bandeau de confiance : vrais logos, sans trous
 one('<div data-picture-slot="contain" style="width: 56px; height: 56px; background: #F1EEF7; border-radius: 50%; font-size: 10px; color: #5B6475">PMI ATP</div>',
-    f'<img src="/_blob/{PMI}" alt="PMI Authorized Training Partner" style="width: 56px; height: 56px; display: block">')
+    f'<img src="/_blob/{PMI}" alt="PMI Authorized Training Partner" style="width: 56px; height: 56px; display: block; align-self: flex-start; object-fit: contain">')
 one('<div data-picture-slot="contain" style="width: 120px; height: 56px; background: #F4F5F8; font-size: 11px; color: #5B6475">Logo Qualiopi</div>',
-    f'<img src="/_blob/{QUALIOPI}" alt="Qualiopi, processus certifié, République française" style="height: 56px; width: auto; display: block">')
+    f'<img src="/_blob/{QUALIOPI}" alt="Qualiopi, processus certifié, République française" style="height: 56px; width: auto; max-width: none; display: block; align-self: flex-start; object-fit: contain">')
 one("de réussite au premier passage, sur [N] candidats*", "de réussite au premier passage*")
 one("personnes formées depuis [ANNÉE]", "personnes formées")
 one("* Participants Fast PMP ayant passé l'examen entre 2024 et 2026.", "* Taux calculé sur les participants Fast PMP qui ont passé l'examen entre 2024 et 2026.")
