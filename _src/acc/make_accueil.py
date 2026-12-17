@@ -136,6 +136,39 @@ p = p[:a] + old[old.find("<footer"):old.find("</footer>") + 9] + "\n\n" + sticky
 p = p.replace("scroll-margin-top: 72px", "scroll-margin-top: 104px")
 assert 'href="#"' not in p and "[" not in re.sub(r"<script.*?</script>|<style>.*?</style>", "", p, flags=re.S), [m.group(0) for m in re.finditer(r"\[[^\]]{0,60}\]", p)][:5]
 assert "data-picture-slot" not in p
+
+# ======== corrections après relecture (17 déc.) ========
+# 1. alignement : même largeur et mêmes marges que le menu et le pied de page du site
+p = p.replace("max-width: 1200px", "max-width: 1240px")
+p = re.sub(r'(max-width: 1240px; margin: 0 auto; padding: (?:\d+px|0)) 32px', r'\1 24px', p)
+# 2. ombre de l'illustration du haut qui débordait sur la bande de confiance
+one("box-shadow: 0 30px 60px -20px rgba(15,23,41,0.35)", "box-shadow: 0 24px 40px -24px rgba(15,23,41,0.35)")
+# 3. bande de confiance : quatre colonnes de même structure (visuel de 56 px, légende au même style, alignées en haut)
+p = p.replace('<div style="border-top: 1px solid #E6E8EE; border-bottom: 1px solid #E6E8EE; padding: 32px 0; gap: 32px; align-items: end" class="g4">',
+              '<div style="border-top: 1px solid #E6E8EE; border-bottom: 1px solid #E6E8EE; padding: 32px 0; gap: 32px; align-items: start" class="g4">')
+assert 'align-items: start" class="g4"' in p
+CAP = 'font-size: 15px; line-height: 1.45; color: #5B6475'
+one('<p style="font-size: 15px; font-weight: 500">Authorized Training Partner du PMI</p>', f'<p style="{CAP}">Authorized Training Partner du PMI®</p>')
+one('<p style="font-size: 12px; color: #5B6475; line-height: 1.4">Certification délivrée au titre<br>des actions de formation</p>', f'<p style="{CAP}">Certification délivrée au titre des actions de formation</p>')
+p = p.replace('<p style="font-family: Newsreader, Georgia, serif; font-size: 48px; line-height: 1">98 %</p>\n<p style="font-size: 15px; color: #5B6475">de réussite au premier passage*</p>',
+              f'<p style="font-family: Newsreader, Georgia, serif; font-size: 48px; line-height: 56px; height: 56px">98 %</p>\n<p style="{CAP}">de réussite au premier passage*</p>')
+p = p.replace('<p style="font-family: Newsreader, Georgia, serif; font-size: 48px; line-height: 1">750+</p>\n<p style="font-size: 15px; color: #5B6475">personnes formées</p>',
+              f'<p style="font-family: Newsreader, Georgia, serif; font-size: 48px; line-height: 56px; height: 56px">750+</p>\n<p style="{CAP}">personnes formées</p>')
+assert p.count(CAP) == 4, p.count(CAP)
+p = p.replace('<div style="display: flex; flex-direction: column; gap: 4px">\n<p style="font-family: Newsreader', '<div style="display: flex; flex-direction: column; gap: 10px">\n<p style="font-family: Newsreader')
+# 4. marque PMP® comme sur le reste du site
+for a, b in [("Le PMP,<br>du", "Le PMP®,<br>du"), ("Où en êtes-vous dans votre PMP ?", "Où en êtes-vous dans votre PMP® ?"),
+             (">100 % PMP</h3>", ">100 % PMP®</h3>"), (">Diagnostic PMP</h3>", ">Diagnostic PMP®</h3>"),
+             (">Parlons de votre PMP.</h2>", ">Parlons de votre PMP®.</h2>"), ("Suis-je éligible à la certification PMP ?", "Suis-je éligible à la certification PMP® ?"),
+             ("échouer au PMP par manque", "échouer au PMP® par manque")]:
+    one(a, b)
+# 5. un seul libellé pour le même chiffre
+one(">candidats préparés</p>", ">personnes formées</p>")
+# 6. structure des titres : les sections témoignages et formateur ont un vrai titre
+one('<p style="text-align: center; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500; padding-bottom: 28px">Ils l\'ont fait</p>',
+    '<h2 style="text-align: center; font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500; padding-bottom: 28px">Ils l\'ont fait</h2>')
+one('<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9CEDA; font-weight: 500">Votre formateur</p>',
+    '<h2 style="font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9CEDA; font-weight: 500">Votre formateur</h2>')
 p = p.replace("{{accent}}", "#9A5208")
 assert "{{" not in p.split("<script type=\"text/x-dc\"")[0]
 (S / "Accueil.dc.html").write_text(p)
