@@ -18,7 +18,7 @@ one("<title>DM Consulting – page d'accueil proposée</title>", "<title>DM Cons
 oh = old[old.find("<style>") + 7:old.find("</style>")]
 keep = [l for l in oh.split("\n") if l.startswith((".btn-ink", ".btn-line", ".nav-toggle", "@media (max-width: 960px)", "h1,h2,h3{text-wrap"))]
 assert len(keep) == 5, keep
-one("@media (max-width:420px){.wm{display:none}}", "\n".join(keep) + "\n@media (max-width: 560px){.nav-cta{display:none !important}.sticky-cta{display:flex !important}footer{padding-bottom:104px !important}}\n.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}\n.av{width:36px;height:36px;border-radius:50%;border:2px solid #FFFFFF;background:#E9EBF0;color:#0F1729;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}")
+one("@media (max-width:420px){.wm{display:none}}", "\n".join(keep) + "\n@media (max-width: 560px){.nav-cta{display:none !important}.sticky-cta{display:flex !important}footer{padding-bottom:104px !important}}\n.note{min-height:42px}@media (max-width: 1100px){.note{min-height:63px}}.sub{min-height:52px}@media (max-width: 760px){.note,.sub{min-height:0}}\n.eco td+td,.eco th+th{white-space:nowrap;padding-left:12px}\n@media (max-width: 480px){.eco{font-size:14px !important}}\n.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}\n.av{width:36px;height:36px;border-radius:50%;border:2px solid #FFFFFF;background:#EEF0F3;color:#0E1A2F;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}")
 # ---- en-tête : celui du site
 a, b = p.find("<!-- NAV -->"), p.find("</header>") + 9
 p = p[:a] + old[old.find("<header"):old.find("</header>") + 9] + p[b:]
@@ -171,5 +171,75 @@ one('<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercas
     '<h2 style="font-family: Inter, system-ui, sans-serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9CEDA; font-weight: 500">Votre formateur</h2>')
 p = p.replace("{{accent}}", "#9A5208")
 assert "{{" not in p.split("<script type=\"text/x-dc\"")[0]
+
+# ======== charte du site (couleurs, titres, surtitres, boutons, espacements) ========
+mid_a, mid_b = p.find("</header>"), p.find("<footer")
+m = p[mid_a:mid_b]
+for a, b in [("#0F1729", "#0E1A2F"), ("#F4F5F8", "#F4F5F7"), ("#E6E8EE", "#E6E8EC"), ("#C9CDD6", "#C9CED8"), ("#C9CEDA", "#C5CDDD"),
+             ("#2B3448", "rgba(255,255,255,.15)"), ("#E7B57E", "#E2A66B"), ("#1E7B4F", "#1F7A4D"), ("#E3F2EA", "#E3F1EA")]:
+    m = m.replace(a, b)
+def fix_style(rx, fn):
+    global m
+    m = re.sub(r'style="([^"]*)"', lambda mm: 'style="' + (fn(mm.group(1)) if re.search(rx, mm.group(1)) else mm.group(1)) + '"', m)
+drop = lambda st, *keys: "; ".join(x for x in [y.strip() for y in st.split(";")] if x and not any(x.startswith(k + ":") for k in keys))
+# surtitres : comme sur le site (normal, espacement 2 px)
+fix_style(r"text-transform: uppercase", lambda st: st if "position: absolute" in st else drop(st, "letter-spacing", "font-weight") + "; font-weight: 400; letter-spacing: 2px")
+# badge « La plus complète » : comme sur la page Formules
+m = m.replace("background: #9A5208; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em;", "background: #E2A66B; color: #0E1A2F; font-size: 12px; font-weight: 600; letter-spacing: 1px;")
+# titres H2 (serif) : une seule taille, interligne et approche du site
+fix_style(r"clamp\(32px, 4\.5vw, 46px\)", lambda st: drop(st, "font-size", "line-height", "letter-spacing") + "; font-size: clamp(34px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.8px")
+# titres H3 : interligne serré
+m = re.sub(r'<h3 style="([^"]*)"', lambda mm: '<h3 style="' + (mm.group(1) if "line-height" in mm.group(1) else mm.group(1) + "; line-height: 1.2") + '"', m)
+# boutons : 16 px, poids 500, mêmes hauteurs
+def btn(st):
+    st = drop(st, "font-weight") + "; font-weight: 500"
+    st = st.replace("padding: 15px 26px", "padding: 16px 28px").replace("padding: 15px;", "padding: 16px;").replace("padding: 14px;", "padding: 15px;")
+    if st.endswith("padding: 15px"): st = st[:-2] + "6px"
+    if st.endswith("padding: 14px"): st = st[:-2] + "5px"
+    return st if "font-size" in st else st + "; font-size: 16px"
+m = re.sub(r'(<a [^>]*?)style="([^"]*border-radius: 999px[^"]*)"', lambda mm: mm.group(1) + 'style="' + btn(mm.group(2)) + '"', m)
+# texte courant : 16 / 18 / 20 px comme le reste du site
+m = m.replace("font-size: 17px; color: #5B6475; padding-bottom: 40px", "font-size: 18px; color: #5B6475; padding-bottom: 40px")
+m = m.replace("font-size: 17px", "font-size: 16px")
+# espacements verticaux des sections : ceux du site
+m = m.replace("padding: 88px 24px 72px", "padding: clamp(56px, 7vw, 88px) 24px clamp(48px, 6vw, 72px)")
+m = m.replace("padding: 112px 24px", "padding: clamp(56px, 7.5vw, 104px) 24px").replace("padding: 104px 24px", "padding: clamp(56px, 7.5vw, 104px) 24px")
+m = m.replace("padding: 0 24px 104px", "padding: 0 24px clamp(56px, 7.5vw, 104px)")
+
+# petits écrans : cartes et boutons sans retour à la ligne
+m = m.replace("border-radius: 24px; padding: 36px 32px;", "border-radius: 24px; padding: 36px clamp(20px, 2.4vw, 32px);")
+m = re.sub(r'(<a href="[^"]*" style="text-decoration: none; (?:background: #FFFFFF; color: #0E1A2F; )?(?:border: 1px solid #0E1A2F; )?text-align: center; )padding: (1[56])px;', lambda mm: mm.group(1) + "padding: " + mm.group(2) + "px 12px;", m)
+m = m.replace("border: 1px solid #0E1A2F; padding: 11px 21px; border-radius: 999px;", "border: 1px solid #0E1A2F; padding: 11px 21px; border-radius: 999px; white-space: nowrap;")
+m = m.replace("align-self: flex-start; text-decoration: none; background: #FFFFFF; color: #0E1A2F; padding: 16px 28px", "align-self: flex-start; text-decoration: none; background: #FFFFFF; color: #0E1A2F; padding: 16px 24px")
+# grande citation : plus mesurée sur téléphone
+m = m.replace("font-style: italic; font-size: 36px; line-height: 1.3", "font-style: italic; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.3")
+# petits titres H3 : 26 px comme sur les autres pages
+m = re.sub(r'(<h3 style="[^"]*?)font-size: (?:24|28)px', r'\1font-size: 26px', m)
+
+# cartes de formules : prix et boutons à la même hauteur d'une carte à l'autre
+m = m.replace('<p style="font-size: 16px; color: #C5CDDD">De zéro', '<p class="sub" style="font-size: 16px; color: #C5CDDD">De zéro')
+m = m.replace('<p style="font-size: 16px; color: #5B6475">Vos 35 h sont faites', '<p class="sub" style="font-size: 16px; color: #5B6475">Vos 35 h sont faites')
+m = m.replace('<p style="font-size: 16px; color: #5B6475">Votre entraînement quotidien', '<p class="sub" style="font-size: 16px; color: #5B6475">Votre entraînement quotidien')
+assert m.count('class="sub"') == 3
+m = re.sub(r'<p (style="font-size: 13px; color: #(?:C5CDDD|5B6475); text-align: center; margin-top: -8px")>', r'<p class="note" \1>', m)
+assert m.count('class="note"') == 3, m.count('class="note"')
+m = m.replace("15 février ou 22 mars 2027", "15 février ou 22&nbsp;mars&nbsp;2027").replace("4 janvier ou 1er février 2027", "4 janvier ou 1er&nbsp;février&nbsp;2027")
+# badges des témoignages : PMP® partout
+m = m.replace(">PMP · Above Target<", ">PMP® · Above Target<").replace(">PMP · décembre 2026<", ">PMP® · décembre 2026<")
+# illustration de l'examen blanc : pas de coupure sur mobile
+m = m.replace('<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">Examen blanc n° 4</span><span style="font-family: Newsreader, Georgia, serif; font-size: 26px; color: #1F7A4D">Above Target</span></div>',
+              '<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px"><span style="font-weight: 600; white-space: nowrap">Examen blanc n°&nbsp;4</span><span style="font-family: Newsreader, Georgia, serif; font-size: clamp(22px, 2vw, 26px); color: #1F7A4D; white-space: nowrap">Above Target</span></div>')
+assert "Examen blanc n°&nbsp;4</span>" in m
+# tableau de l'examen 2026 : chiffres insécables, texte plus compact sur téléphone
+m = m.replace('<table style="width: 100%; border-collapse: collapse; font-size: 16px">', '<table class="eco" style="width: 100%; border-collapse: collapse; font-size: 16px">')
+assert 'class="eco"' in m
+
+# noms des formules : sur une ligne dans les trois cartes, à toutes les largeurs
+m = re.sub(r'(<h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; )font-size: 32px(; line-height: 1\.1)', r'\1font-size: clamp(24px, 2.4vw, 32px)\2', m)
+assert m.count("clamp(24px, 2.4vw, 32px)") == 3, m.count("clamp(24px, 2.4vw, 32px)")
+p = p[:mid_a] + m + p[mid_b:]
+# racine : 16 px / 1.6 comme le site
+one("color: #0F1729; background: #FFFFFF; font-size: 17px; line-height: 1.55", "color: #0E1A2F; background: #FFFFFF; font-size: 16px; line-height: 1.6")
+p = p.replace("a{color:#0F1729}", "a{color:#0E1A2F}")
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))

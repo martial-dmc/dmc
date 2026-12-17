@@ -16,8 +16,8 @@ have = set(l.strip() for l in ps.split("\n"))
 extra = [l for l in ms.split("\n") if l.strip() and l.strip() not in have]
 out = prod.replace(ps, ps.rstrip("\n") + "\n" + "\n".join(extra) + "\n", 1)
 h = out.find("</header>") + 9; f = out.find("<footer")
-root = re.search(r'<div style="(font-family: Inter, system-ui, sans-serif; color: #0F1729; background: #FFFFFF; font-size: 17px; line-height: 1.55)">', mine); assert root
-out = out[:h] + '\n<div style="font-family: Inter, system-ui, sans-serif; color: #0F1729; font-size: 17px; line-height: 1.55">' + mid + '</div>\n' + out[f:]
+root = re.search(r'<div style="(font-family: Inter, system-ui, sans-serif; color: #0E1A2F; background: #FFFFFF; font-size: 16px; line-height: 1.6)">', mine); assert root
+out = out[:h] + '\n<div style="font-family: Inter, system-ui, sans-serif; color: #0E1A2F; font-size: 16px; line-height: 1.6">' + mid + '</div>\n' + out[f:]
 assert out.count("<header") == 1 and out.count("<footer") == 1 and 'class="skip" href="#contenu"' in out and 'id="contenu"' in out
 open(sys.argv[1], "w").write(out)
 print("ok", len(out), "règles ajoutées:", len(extra))
