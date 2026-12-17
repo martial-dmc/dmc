@@ -293,5 +293,11 @@ p = p.replace('\n.eco td+td,.eco th+th{', '\n.ctab{display:grid;grid-template-co
               '@media (max-width: 1023px){.ctab{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ph tx" "ph bt"}.cta-bt{align-items:flex-start !important;text-align:left !important;min-width:0}.cta-bt a{align-self:flex-start !important}.cta-ph{align-self:start}}'
               '@media (max-width: 560px){.ctab{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "tx" "bt"}.cta-ph{align-items:flex-start !important;text-align:left !important}.cta-bt{align-items:stretch !important;text-align:center !important}.cta-bt a{align-self:stretch !important}}\n.eco td+td,.eco th+th{', 1)
 assert '.ctab{display:grid' in p
+
+# cartes des formules : croix grise (au lieu du tiret) pour ce qui n'est pas inclus ; le rond « prérequis » du Coaching reste
+_n = p.count('role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg>')
+assert _n == 6, _n
+p = p.replace('role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg>',
+              'aria-hidden="true" style="flex-shrink: 0"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>')
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))
