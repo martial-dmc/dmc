@@ -271,5 +271,15 @@ for a, b in [('<p style="font-family: Newsreader, Georgia, serif; font-size: 40p
     assert p.count(a) == 1, a
     p = p.replace(a, b)
 assert 'Bouygues' not in p and 'SII' not in p
+
+# dernier appel : photo à gauche, texte à droite (bandeau moins haut)
+_old = re.search(r'<div style="background: #F4F5F7; border-radius: 28px; padding: 72px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">\n(<img src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c"[^>]*>)\n(<h2 [^>]*>Parlons de votre PMP®\.</h2>)\n(<p [^>]*>20 minutes avec Martial[^<]*</p>)\n<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">(.*?)</div>\n</div>', p)
+assert _old, "bloc Parlons introuvable"
+_img = '<img src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c" alt="Martial K. Djomatin" style="width: clamp(96px, 11vw, 144px); height: clamp(96px, 11vw, 144px); border-radius: 50%; object-fit: cover; display: block; flex: none">'
+_new = ('<div style="background: #F4F5F7; border-radius: 28px; padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 3vw, 40px)">\n'
+        + _img + '\n<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">\n'
+        + _old.group(2) + '\n' + _old.group(3).replace('max-width: 520px', 'max-width: 560px') + '\n'
+        + '<div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 4px">' + _old.group(4) + '</div>\n</div>\n</div>')
+p = p[:_old.start()] + _new + p[_old.end():]
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))
