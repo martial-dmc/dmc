@@ -51,6 +51,16 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 .mm-offer{display:flex;justify-content:space-between;gap:12px;padding:12px 0 12px 12px;text-decoration:none;font-size:16px;min-height:44px;box-sizing:border-box;align-items:center}
 .mm-offer em{font-style:normal;font-size:14px;color:#5B6475;white-space:nowrap}
 .skip{position:absolute;left:16px;top:-60px;z-index:100;background:#0E1A2F;color:#FFFFFF !important;padding:12px 18px;border-radius:999px;text-decoration:none}.skip:focus{top:12px}
+a.tap{padding:12px 0}
+summary{min-height:44px;box-sizing:border-box}
+@media (min-width: 561px) and (max-width: 960px){.hero-card{flex:1 1 100% !important;max-width:640px;margin-inline:auto}}
+.devis-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#0E1A2F}
+.devis-form input,.devis-form select,.devis-form textarea{font:inherit;font-size:16px;color:#0E1A2F;background:#FFFFFF;border:1px solid #C9CED8;border-radius:12px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%}
+.devis-form textarea{min-height:120px;resize:vertical}
+.devis-form input:focus,.devis-form select:focus,.devis-form textarea:focus{outline:2px solid #9A5208;outline-offset:1px;border-color:#9A5208}
+.devis-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.devis-msg{display:none;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5}
+.devis-msg.ok{display:block;background:#EAF5EE;color:#17663F}.devis-msg.err{display:block;background:#FDF0E6;color:#7A3F06}
 </style>
 </head>
 <body>
@@ -199,7 +209,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <span style="font-weight: 600; color: #0E1A2F;">Découvrir l’Essentiel →</span>
 </span>
 </a>
-<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: center; font-size: 15px; color: #5B6475;"><span>Vous hésitez ? <a href="/formules" style="font-weight: 600;">Comparer les formules →</a></span><span>Vous certifiez une équipe ? <a href="/entreprises" style="font-weight: 600;">Voir l’offre entreprises →</a></span></div>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: center; font-size: 15px; color: #5B6475;"><span>Vous hésitez ? <a class="tap" href="/formules" style="font-weight: 600;">Comparer les formules →</a></span><span>Vous certifiez une équipe ? <a class="tap" href="/entreprises" style="font-weight: 600;">Voir l’offre entreprises →</a></span></div>
 </div>
 </section>
 
@@ -209,7 +219,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <p style="margin: 0 0 20px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #5B6475;">L’examen 2026</p>
 <h2 style="font-family: Newsreader, serif; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -0.8px; color: #0E1A2F;">Le nouvel examen ne récompense plus les mêmes réflexes.</h2>
 <p style="margin: 24px 0 0; font-size: 18px; line-height: 1.7; color: #5B6475;">Depuis juillet 2026 : 180 questions, 240 minutes. Si vous révisez sur des supports d’avant 2026, une question sur quatre porte sur un domaine que vous avez à peine vu.</p>
-<a href="https://pmp.dm-consulting.io/diagnostic?src=site" style="display: inline-block; margin-top: 28px; font-weight: 600;">Mesurer mon niveau sur l’examen 2026 →</a>
+<a class="tap" href="https://pmp.dm-consulting.io/diagnostic?src=site" style="display: inline-block; margin-top: 28px; font-weight: 600;">Mesurer mon niveau sur l’examen 2026 →</a>
 </div>
 <div style="flex: 1 1 520px; min-width: 0;">
 <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; font-size: 15px; border-top: 1px solid #0E1A2F;">
@@ -268,12 +278,12 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <div style="border: 1px solid #E6E8EC; border-radius: 22px; padding: 40px; display: flex; flex-direction: column; gap: 14px;">
 <h3 style="font-family: Newsreader, serif; font-size: 30px; color: #0E1A2F;">Diagnostic PMP®</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5B6475;">18 questions au format de l’examen 2026, 15 minutes. Votre score sur les 3 domaines et les points à travailler en priorité.</p>
-<a href="https://pmp.dm-consulting.io/diagnostic?src=site" style="margin-top: 8px; font-weight: 600;">Faire le diagnostic</a>
+<a class="tap" href="https://pmp.dm-consulting.io/diagnostic?src=site" style="margin-top: 8px; font-weight: 600;">Faire le diagnostic</a>
 </div>
 <div style="border: 1px solid #E6E8EC; border-radius: 22px; padding: 40px; display: flex; flex-direction: column; gap: 14px;">
 <h3 style="font-family: Newsreader, serif; font-size: 30px; color: #0E1A2F;">Apéro PMP</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #5B6475;">Chaque mois, 30 minutes en direct à 19 h : des questions d’examen corrigées en temps réel.</p>
-<a href="https://www.billetweb.fr/apero-pmp-30-min-chrono-questions-dexamen-pmp1" style="margin-top: 8px; font-weight: 600;">Voir les prochaines dates</a>
+<a class="tap" href="https://www.billetweb.fr/apero-pmp-30-min-chrono-questions-dexamen-pmp1" style="margin-top: 8px; font-weight: 600;">Voir les prochaines dates</a>
 </div>
 </div>
 </div>
@@ -319,7 +329,11 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 </div>
 </footer>
 
-<div class="sticky-cta" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px; background: #FFFFFF; border-top: 1px solid #E6E8EC; box-shadow: 0 -6px 24px rgba(14,26,47,.08);"><a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="flex: 1; text-align: center; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500; font-size: 16px;">Réserver un appel</a></div>
+<div class="sticky-cta" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px; background: #FFFFFF; border-top: 1px solid #E6E8EC; box-shadow: 0 -6px 24px rgba(14,26,47,.08);"><a class="btn-ink" href="/formules" style="flex: 1; text-align: center; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500; font-size: 16px;">Voir les formules</a></div>
 </div>
+<script>
+(function(){var ready=null;function load(){if(ready)return ready;ready=new Promise(function(ok,ko){var l=document.createElement('link');l.rel='stylesheet';l.href='https://assets.calendly.com/assets/external/widget.css';document.head.appendChild(l);var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;s.onload=ok;s.onerror=ko;document.head.appendChild(s);setTimeout(ko,4000);});return ready;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://calendly.com/"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var url=a.href;load().then(function(){window.Calendly.initPopupWidget({url:url});}).catch(function(){location.href=url;});});})();
+</script>
 </body>
 </html>

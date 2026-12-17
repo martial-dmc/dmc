@@ -49,6 +49,16 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 .mm-offer{display:flex;justify-content:space-between;gap:12px;padding:12px 0 12px 12px;text-decoration:none;font-size:16px;min-height:44px;box-sizing:border-box;align-items:center}
 .mm-offer em{font-style:normal;font-size:14px;color:#5B6475;white-space:nowrap}
 .skip{position:absolute;left:16px;top:-60px;z-index:100;background:#0E1A2F;color:#FFFFFF !important;padding:12px 18px;border-radius:999px;text-decoration:none}.skip:focus{top:12px}
+a.tap{padding:12px 0}
+summary{min-height:44px;box-sizing:border-box}
+@media (min-width: 561px) and (max-width: 960px){.hero-card{flex:1 1 100% !important;max-width:640px;margin-inline:auto}}
+.devis-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#0E1A2F}
+.devis-form input,.devis-form select,.devis-form textarea{font:inherit;font-size:16px;color:#0E1A2F;background:#FFFFFF;border:1px solid #C9CED8;border-radius:12px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%}
+.devis-form textarea{min-height:120px;resize:vertical}
+.devis-form input:focus,.devis-form select:focus,.devis-form textarea:focus{outline:2px solid #9A5208;outline-offset:1px;border-color:#9A5208}
+.devis-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.devis-msg{display:none;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5}
+.devis-msg.ok{display:block;background:#EAF5EE;color:#17663F}.devis-msg.err{display:block;background:#FDF0E6;color:#7A3F06}
 </style>
 </head>
 <body>
@@ -89,6 +99,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px;">
 <a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 17px 28px; border-radius: 999px; font-weight: 500; font-size: 16px;">Réserver un appel</a>
 <a class="btn-line" href="/fast-pmp-cle-en-main" style="color: #0E1A2F; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 500; font-size: 16px; border: 1px solid #C9CED8;">Voir la fiche formation</a>
+<a class="tap" href="#devis" style="font-weight: 600; align-self: center;">Demander un devis →</a>
 </div>
 </div>
 <div style="flex: 1 1 360px; min-width: 0; border: 1px solid #E6E8EC; border-radius: 24px; padding: 28px 32px 12px; box-shadow: 0 30px 60px -30px rgba(14,26,47,.18);">
@@ -130,6 +141,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <div style="font-size: 14px; color: #5B6475; margin-top: 4px;">par participant · 2 990 € TTC</div>
 <div style="font-size: 14px; color: #5B6475; margin-top: 6px;">Prochaines sessions : 15 février et 22 mars 2027</div>
 <a class="btn-ink" href="/fast-pmp-cle-en-main" style="margin-top: 32px; text-align: center; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 16px; border-radius: 999px; font-weight: 500;">Voir la fiche formation</a>
+<a class="tap" href="/fast-pmp-cle-en-main#offre" style="font-weight: 600; text-align: center; margin-top: 8px;">Réserver directement une place →</a>
 </div>
 <div style="background: #F4F5F7; border-radius: 22px; padding: 40px; display: flex; flex-direction: column;">
 <div style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #9A5208;">Un groupe constitué</div>
@@ -137,7 +149,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #5B6475;">Un parcours de préparation réservé à vos équipes, adapté à votre contexte et à vos projets.</p>
 <div style="font-family: Newsreader, serif; font-size: 40px; color: #0E1A2F; margin-top: 28px;">Sur devis</div>
 <div style="font-size: 14px; color: #5B6475; margin-top: 6px;">Dates fixées avec vous</div>
-<a class="btn-line" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="margin-top: 32px; text-align: center; color: #0E1A2F; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500; border: 1px solid #0E1A2F; background: #FFFFFF;">Réserver un appel</a>
+<a class="btn-line" href="#devis" style="margin-top: 32px; text-align: center; color: #0E1A2F; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500; border: 1px solid #0E1A2F; background: #FFFFFF;">Demander un devis</a>
 </div>
 </div>
 </div>
@@ -172,6 +184,44 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 </div>
 </section>
 
+<section id="devis" style="padding: clamp(56px, 7.5vw, 104px) 24px; background: #F4F5F7;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px;">
+<div style="flex: 1 1 340px; min-width: 0;">
+<p style="margin: 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9A5208;">Devis</p>
+<h2 style="margin: 16px 0 0; font-family: Newsreader, serif; font-size: clamp(32px, 3.8vw, 46px); line-height: 1.08; letter-spacing: -1px; color: #0E1A2F;">Un devis pour votre OPCO, sous 24 h ouvrées.</h2>
+<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #5B6475;">Indiquez le nombre de participants et le financement prévu : vous recevez le devis, le programme et les éléments à joindre à votre demande de prise en charge.</p>
+<p style="margin: 18px 0 0; font-size: 16px; line-height: 1.6; color: #5B6475;">Vous payez par carte, sans OPCO ? <a href="/fast-pmp-cle-en-main#offre" style="font-weight: 600;">Réservez directement une place</a>.</p>
+</div>
+<form class="devis-form" action="/api/devis" method="post" novalidate style="flex: 1 1 480px; min-width: 0; position: relative; background: #FFFFFF; border: 1px solid #E6E8EC; border-radius: 24px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px 20px;">
+<label>Prénom et nom *<input name="nom" autocomplete="name" required></label>
+<label>Entreprise *<input name="entreprise" autocomplete="organization" required></label>
+<label>E-mail professionnel *<input name="email" type="email" autocomplete="email" required></label>
+<label>Téléphone<input name="telephone" type="tel" autocomplete="tel"></label>
+<label>Participants<select name="participants"><option>1</option><option>2 à 5</option><option>6 ou plus</option></select></label>
+<label>Formule<select name="formule"><option>Fast PMP Clé en main</option><option>Fast PMP Coaching</option><option>Intra entreprise</option><option>Je ne sais pas encore</option></select></label>
+<label style="grid-column: 1 / -1;">Financement<select name="financement"><option>OPCO</option><option>Plan de développement des compétences</option><option>France Travail (AIF)</option><option>Autre ou je ne sais pas</option></select></label>
+<label style="grid-column: 1 / -1;">Votre besoin<textarea name="message" placeholder="Dates souhaitées, contexte de l’équipe, questions…"></textarea></label>
+<label class="hp" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off"></label>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px;">
+<button class="btn-ink" type="submit" style="font: inherit; font-weight: 500; font-size: 16px; background: #0E1A2F; color: #FFFFFF; border: 0; border-radius: 999px; padding: 17px 28px; min-height: 52px; cursor: pointer;">Recevoir mon devis</button>
+<p class="devis-msg" role="status" aria-live="polite"></p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #636B7D;">Vos coordonnées servent uniquement à vous répondre. <a href="/confidentialite">Politique de confidentialité</a>.</p>
+</div>
+</form>
+</div>
+</section>
+<script>
+(function(){var f=document.querySelector('.devis-form');if(!f)return;var m=f.querySelector('.devis-msg'),b=f.querySelector('button');
+f.addEventListener('submit',function(e){e.preventDefault();var bad=[].filter.call(f.querySelectorAll('[required]'),function(i){return !i.checkValidity();});
+[].forEach.call(f.querySelectorAll('[required]'),function(i){i.setAttribute('aria-invalid',i.checkValidity()?'false':'true');});
+if(bad.length){m.className='devis-msg err';m.textContent='Merci de remplir votre nom, votre entreprise et un e-mail valide.';bad[0].focus();return;}
+var d={};new FormData(f).forEach(function(v,k){d[k]=v;});b.disabled=true;b.textContent='Envoi…';
+fetch('/api/devis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok};});})
+.then(function(r){if(!r.ok)throw 0;f.reset();m.className='devis-msg ok';m.textContent='Merci ! Votre demande est envoyée. Martial vous répond sous 24 h ouvrées.';})
+.catch(function(){m.className='devis-msg err';m.innerHTML='L’envoi n’a pas abouti. Écrivez-nous à <a href="mailto:martial@dm-consulting.io">martial@dm-consulting.io</a> ou appelez le 06 61 85 58 28.';})
+.then(function(){b.disabled=false;b.textContent='Recevoir mon devis';});});})();
+</script>
+
 <section style="padding: 0 24px clamp(56px, 7.5vw, 104px);">
 <div style="max-width: 1240px; box-sizing: border-box; margin: 0 auto; background: #F4F5F7; border-radius: 28px; padding: 80px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between;">
 <div style="flex: 1 1 520px; min-width: 0;">
@@ -181,7 +231,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px;">
 <a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 17px 28px; border-radius: 999px; font-weight: 500; text-align: center;">Réserver un appel</a>
-<a class="btn-line" href="mailto:martial@dm-consulting.io" style="color: #0E1A2F; text-decoration: none; padding: 16px 22px; border-radius: 999px; font-weight: 500; border: 1px solid #C9CED8; background: #FFFFFF; text-align: center; white-space: nowrap; font-size: 15px;">martial@dm-consulting.io</a>
+<a class="btn-line" href="#devis" style="color: #0E1A2F; text-decoration: none; padding: 16px 22px; border-radius: 999px; font-weight: 500; border: 1px solid #C9CED8; background: #FFFFFF; text-align: center; white-space: nowrap; font-size: 15px;">Demander un devis</a>
 </div>
 </div>
 </section>
@@ -217,5 +267,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 
 <div class="sticky-cta" style="display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px; background: #FFFFFF; border-top: 1px solid #E6E8EC; box-shadow: 0 -6px 24px rgba(14,26,47,.08);"><a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="flex: 1; text-align: center; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500; font-size: 16px;">Réserver un appel</a></div>
 </div>
+<script>
+(function(){var ready=null;function load(){if(ready)return ready;ready=new Promise(function(ok,ko){var l=document.createElement('link');l.rel='stylesheet';l.href='https://assets.calendly.com/assets/external/widget.css';document.head.appendChild(l);var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;s.onload=ok;s.onerror=ko;document.head.appendChild(s);setTimeout(ko,4000);});return ready;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://calendly.com/"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var url=a.href;load().then(function(){window.Calendly.initPopupWidget({url:url});}).catch(function(){location.href=url;});});})();
+</script>
 </body>
 </html>

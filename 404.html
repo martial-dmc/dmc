@@ -53,6 +53,16 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 .mm-offer{display:flex;justify-content:space-between;gap:12px;padding:12px 0 12px 12px;text-decoration:none;font-size:16px;min-height:44px;box-sizing:border-box;align-items:center}
 .mm-offer em{font-style:normal;font-size:14px;color:#5B6475;white-space:nowrap}
 .skip{position:absolute;left:16px;top:-60px;z-index:100;background:#0E1A2F;color:#FFFFFF !important;padding:12px 18px;border-radius:999px;text-decoration:none}.skip:focus{top:12px}
+a.tap{padding:12px 0}
+summary{min-height:44px;box-sizing:border-box}
+@media (min-width: 561px) and (max-width: 960px){.hero-card{flex:1 1 100% !important;max-width:640px;margin-inline:auto}}
+.devis-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#0E1A2F}
+.devis-form input,.devis-form select,.devis-form textarea{font:inherit;font-size:16px;color:#0E1A2F;background:#FFFFFF;border:1px solid #C9CED8;border-radius:12px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%}
+.devis-form textarea{min-height:120px;resize:vertical}
+.devis-form input:focus,.devis-form select:focus,.devis-form textarea:focus{outline:2px solid #9A5208;outline-offset:1px;border-color:#9A5208}
+.devis-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.devis-msg{display:none;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.5}
+.devis-msg.ok{display:block;background:#EAF5EE;color:#17663F}.devis-msg.err{display:block;background:#FDF0E6;color:#7A3F06}
 </style>
 </head>
 <body>
@@ -116,5 +126,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 </div>
 </footer>
 </div>
+<script>
+(function(){var ready=null;function load(){if(ready)return ready;ready=new Promise(function(ok,ko){var l=document.createElement('link');l.rel='stylesheet';l.href='https://assets.calendly.com/assets/external/widget.css';document.head.appendChild(l);var s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;s.onload=ok;s.onerror=ko;document.head.appendChild(s);setTimeout(ko,4000);});return ready;}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://calendly.com/"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var url=a.href;load().then(function(){window.Calendly.initPopupWidget({url:url});}).catch(function(){location.href=url;});});})();
+</script>
 </body>
 </html>
