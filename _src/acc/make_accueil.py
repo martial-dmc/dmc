@@ -241,5 +241,26 @@ p = p[:mid_a] + m + p[mid_b:]
 # racine : 16 px / 1.6 comme le site
 one("color: #0F1729; background: #FFFFFF; font-size: 17px; line-height: 1.55", "color: #0E1A2F; background: #FFFFFF; font-size: 16px; line-height: 1.6")
 p = p.replace("a{color:#0F1729}", "a{color:#0E1A2F}")
+
+# bandeau de confiance : logo ou pictogramme à gauche, texte à droite (même mise en page que la page Clé en main)
+def _item(visuel, titre, sous):
+    return ('<div style="padding: 20px 0; display: flex; align-items: center; gap: 16px">\n' + visuel +
+            f'\n<p style="font-size: 15px; line-height: 1.45; color: #5B6475"><span style="color: #0E1A2F; font-weight: 600">{titre}</span><br>{sous}</p>\n</div>')
+_pict = lambda svg: ('<span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 50%; background: #F4F5F7; display: inline-flex; align-items: center; justify-content: center">'
+                     '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1A2F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + svg + '</svg></span>')
+_band = ('<div style="border-top: 1px solid #E6E8EC; border-bottom: 1px solid #E6E8EC; padding: 8px 0; column-gap: 32px" class="trust">\n' +
+    _item(f'<img src="/_blob/{PMI}" alt="PMI Authorized Training Partner" style="width: 48px; height: 48px; flex: none; display: block; object-fit: contain">',
+          'Authorized Training Partner', 'du PMI®, n°&nbsp;C019704') + '\n' +
+    _item(f'<img src="/_blob/{QUALIOPI}" alt="Qualiopi, processus certifié, République française" style="height: 48px; width: auto; max-width: none; flex: none; display: block; object-fit: contain">',
+          'Certifié Qualiopi', 'Actions de formation') + '\n' +
+    _item(_pict('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>'),
+          '98&nbsp;% de réussite', 'au premier passage*') + '\n' +
+    _item(_pict('<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M15.5 13.5l1.5 1.5 3-3"/>'),
+          '750+ personnes formées', 'depuis 2018') + '\n</div>')
+p, n = re.subn(r'<div style="border-top: 1px solid #E6E8EC; border-bottom: 1px solid #E6E8EC; padding: 32px 0; gap: 32px; align-items: start" class="g4">.*?\n</div>\n(?=<p style="font-size: 13px; color: #5B6475; padding-top: 12px">\* Taux)',
+               lambda m: _band + '\n', p, count=1, flags=re.S)
+assert n == 1, n
+p = p.replace('\n.eco td+td,.eco th+th{', '\n.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width: 1100px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width: 560px){.trust{grid-template-columns:minmax(0,1fr)}}\n.eco td+td,.eco th+th{', 1)
+assert '.trust{display:grid' in p
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))
