@@ -262,5 +262,14 @@ p, n = re.subn(r'<div style="border-top: 1px solid #E6E8EC; border-bottom: 1px s
 assert n == 1, n
 p = p.replace('\n.eco td+td,.eco th+th{', '\n.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width: 1100px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width: 560px){.trust{grid-template-columns:minmax(0,1fr)}}\n.eco td+td,.eco th+th{', 1)
 assert '.trust{display:grid' in p
+
+# formateur : faits validés par Martial le 17/12
+for a, b in [('<p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1">95</p><p style="font-size: 14px; color: #C5CDDD; padding-top: 6px">consultants pilotés pour Bouygues Telecom</p>',
+              '<p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1">150+</p><p style="font-size: 14px; color: #C5CDDD; padding-top: 6px">consultants pilotés dans le secteur de la technologie</p>'),
+             ('padding-top: 12px">Ex-responsable opérationnel, Groupe SII</p>', 'padding-top: 12px">Ancien directeur des opérations dans une ESN</p>'),
+             ('padding-top: 12px">Manager de transition</p>', 'padding-top: 12px">Manager de transition pour les entreprises</p>')]:
+    assert p.count(a) == 1, a
+    p = p.replace(a, b)
+assert 'Bouygues' not in p and 'SII' not in p
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))
