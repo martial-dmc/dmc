@@ -272,19 +272,26 @@ for a, b in [('<p style="font-family: Newsreader, Georgia, serif; font-size: 40p
     p = p.replace(a, b)
 assert 'Bouygues' not in p and 'SII' not in p
 
-# dernier appel : bandeau horizontal photo | texte | boutons (grille, se replie sur tablette et téléphone)
+# dernier appel : bandeau horizontal photo | texte | action (grille, se replie sur tablette et téléphone)
+# faits vérifiés dans Calendly (17/12) : « Appel PMP — 20 min », non payant, en visio Google Meet
 _old = re.search(r'<div style="background: #F4F5F7; border-radius: 28px; padding: 72px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">\n(<img src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c"[^>]*>)\n(<h2 [^>]*>Parlons de votre PMP®\.</h2>)\n(<p [^>]*>20 minutes avec Martial[^<]*</p>)\n<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">(.*?)</div>\n</div>', p)
 assert _old, "bloc Parlons introuvable"
-_img = '<img class="cta-ph" src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c" alt="Martial K. Djomatin" style="width: clamp(88px, 9vw, 120px); height: clamp(88px, 9vw, 120px); border-radius: 50%; object-fit: cover; display: block">'
-_btns = re.sub(r'padding: (1[56])px (2[78])px', lambda m: f'padding: {m.group(1)}px {m.group(2)}px; text-align: center; white-space: nowrap', _old.group(4))
+_cal = re.search(r'<a href="(https://calendly\.com/[^"]+)"[^>]*>Réserver un appel</a>', _old.group(4)).group(1)
+_ph = ('<div class="cta-ph" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">\n'
+       '<img src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c" alt="Martial K. Djomatin" style="width: clamp(88px, 9vw, 120px); height: clamp(88px, 9vw, 120px); border-radius: 50%; object-fit: cover; display: block">\n'
+       '<p style="font-size: 13px; line-height: 1.35; color: #5B6475; white-space: nowrap"><span style="color: #0E1A2F; font-weight: 600">Martial K. Djomatin</span><br>Formateur PMP®</p>\n</div>')
+_tx = ('<div class="cta-tx" style="display: flex; flex-direction: column; gap: 10px; min-width: 0">\n' + _old.group(2) + '\n'
+       '<p style="font-size: 18px; color: #5B6475">Un échange avec Martial pour vérifier votre éligibilité au PMP®, caler votre date d\'examen et choisir la formule adaptée à votre situation et à votre budget.</p>\n</div>')
+_bt = ('<div class="cta-bt" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">\n'
+       f'<a href="{_cal}" style="text-decoration: none; background: #0E1A2F; color: #FFFFFF; padding: 16px 32px; border-radius: 999px; font-weight: 500; font-size: 16px; white-space: nowrap; align-self: stretch">Réserver mon appel gratuit</a>\n'
+       '<p style="font-size: 13px; color: #5B6475; white-space: nowrap">20 min en visio · sans engagement</p>\n'
+       '<p style="font-size: 15px; color: #5B6475; white-space: nowrap">ou appelez le <a href="tel:+33661855828" style="color: #0E1A2F; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">06&nbsp;61&nbsp;85&nbsp;58&nbsp;28</a></p>\n</div>')
 _new = ('<div class="ctab" style="background: #F4F5F7; border-radius: 28px; padding: clamp(28px, 3.5vw, 40px) clamp(24px, 4vw, 48px)">\n'
-        + _img + '\n<div class="cta-tx" style="display: flex; flex-direction: column; gap: 10px; min-width: 0">\n'
-        + _old.group(2) + '\n' + _old.group(3).replace('font-size: 18px; color: #5B6475; max-width: 520px', 'font-size: 18px; color: #5B6475; max-width: 560px') + '\n</div>\n'
-        + '<div class="cta-bt">' + _btns + '</div>\n</div>')
+        + _ph + '\n' + _tx + '\n' + _bt + '\n</div>')
 p = p[:_old.start()] + _new + p[_old.end():]
-p = p.replace('\n.eco td+td,.eco th+th{', '\n.ctab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ph tx bt";align-items:center;column-gap:clamp(24px,3vw,40px);row-gap:20px}.cta-ph{grid-area:ph}.cta-tx{grid-area:tx}.cta-bt{grid-area:bt;display:flex;flex-direction:column;gap:12px;min-width:230px}'
-              '@media (max-width: 1023px){.ctab{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ph tx" "ph bt"}.cta-bt{flex-direction:row;flex-wrap:wrap;min-width:0}.cta-ph{align-self:start}}'
-              '@media (max-width: 560px){.ctab{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "tx" "bt"}.cta-bt{flex-direction:column}}\n.eco td+td,.eco th+th{', 1)
+p = p.replace('\n.eco td+td,.eco th+th{', '\n.ctab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ph tx bt";align-items:center;column-gap:clamp(24px,3vw,40px);row-gap:20px}.cta-ph{grid-area:ph}.cta-tx{grid-area:tx}.cta-bt{grid-area:bt;min-width:250px}'
+              '@media (max-width: 1023px){.ctab{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ph tx" "ph bt"}.cta-bt{align-items:flex-start !important;text-align:left !important;min-width:0}.cta-bt a{align-self:flex-start !important}.cta-ph{align-self:start}}'
+              '@media (max-width: 560px){.ctab{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "tx" "bt"}.cta-ph{align-items:flex-start !important;text-align:left !important}.cta-bt{align-items:stretch !important;text-align:center !important}.cta-bt a{align-self:stretch !important}}\n.eco td+td,.eco th+th{', 1)
 assert '.ctab{display:grid' in p
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))
