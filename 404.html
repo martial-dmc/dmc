@@ -41,17 +41,30 @@ details[open] .plus{transform:rotate(45deg)}
 @media (max-width: 560px){.nav-cta{display:none !important}.sticky-cta{display:flex !important}footer{padding-bottom:104px !important}}
 @media (max-width: 820px){.cmp{min-width:0 !important}.cmp-wrap{overflow:visible !important}.cmp-row{grid-template-columns:1fr 1fr !important;gap:6px 16px !important}.cmp-row>span:first-child{grid-column:1/-1;font-size:13px}.cmp-row>span:first-child:empty{display:none}.cmp-row>span{overflow-wrap:anywhere}.cmp3{grid-template-columns:repeat(3,1fr) !important;gap:8px 10px !important}.cmp3 span{font-size:14px}.cmp-head{position:sticky;top:0;background:#FFFFFF;z-index:2;padding-top:14px !important}.cmp-head span span:first-child{font-size:18px !important}.cmp-head span span:last-child{font-size:12px !important}.cmp3 a{padding:9px 6px !important;font-size:13px !important;display:block !important}}
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::selection{background:#F3E3CF;color:#0E1A2F}:focus-visible{outline:2px solid #9A5208;outline-offset:3px;border-radius:6px}.btn-ink,.btn-line{transition:background-color .15s ease,transform .15s ease,box-shadow .15s ease}.btn-ink:hover{box-shadow:0 8px 20px -10px rgba(14,26,47,.55)}.btn-ink:active,.btn-line:active{transform:translateY(1px)}.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-3px);box-shadow:0 30px 60px -34px rgba(14,26,47,.35)}@media (min-width: 961px){.hdr-sticky{position:sticky !important;top:0;z-index:45}.hdr-sticky~* [id],.has-sticky [id]{scroll-margin-top:104px}}@media (prefers-reduced-motion: reduce){.btn-ink,.btn-line,.lift{transition:none}.lift:hover{transform:none}}
+.nav-dd{position:relative}.nav-dd>a{display:inline-flex;align-items:center;gap:6px}
+.dd-panel{display:none;position:absolute;left:-24px;top:100%;padding-top:14px;z-index:60}
+.nav-dd:hover .dd-panel,.nav-dd:focus-within .dd-panel{display:block}
+.dd-card{width:340px;background:#FFFFFF;border:1px solid #E6E8EC;border-radius:20px;box-shadow:0 24px 48px -24px rgba(14,26,47,.35);padding:8px}
+.dd-item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 16px;border-radius:12px;text-decoration:none;color:#0E1A2F}
+.dd-item:hover,.dd-item:focus-visible{background:#F4F5F7;color:#0E1A2F}
+.dd-item b{font-weight:600;font-size:15px}.dd-item span{grid-column:1;font-size:13px;color:#5B6475}.dd-item em{grid-row:1;grid-column:2;font-style:normal;font-size:14px;color:#0E1A2F}
+.dd-all{display:block;margin:4px 8px 4px;padding:12px 8px 6px;border-top:1px solid #EEF0F3;font-size:14px;font-weight:600;text-decoration:none}
+.mm-label{padding:16px 0 4px;border-top:1px solid #EEF0F3;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#636B7D}
+.mm-offer{display:flex;justify-content:space-between;gap:12px;padding:12px 0 12px 12px;text-decoration:none;font-size:16px;min-height:44px;box-sizing:border-box;align-items:center}
+.mm-offer em{font-style:normal;font-size:14px;color:#5B6475;white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:#0E1A2F;color:#FFFFFF !important;padding:12px 18px;border-radius:999px;text-decoration:none}.skip:focus{top:12px}
 </style>
 </head>
 <body>
 <div style="font-family: Inter, sans-serif; color: #1D2433; background: #FFFFFF; min-width: 0; overflow-x: clip;">
+<a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="hdr-sticky" style="border-bottom: 1px solid #E6E8EC; padding: 0 24px; position: relative; background: #FFFFFF;">
 <nav style="max-width: 1240px; margin: 0 auto; min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
 <a href="/" aria-label="DM Consulting, accueil" style="display: flex; flex: none;"><img src="/img/logo-dm-consulting.png" width="720" height="160" alt="DM Consulting, Formation et Conseil" style="height: 44px; width: auto; display: block;"></a>
 <div style="display: flex; align-items: center; gap: 28px;">
 <div class="nav-links" style="display: flex; align-items: center; gap: 28px; font-size: 15px;">
-<a href="/formules" style="text-decoration: none;">Candidats PMP</a>
+<div class="nav-dd"><a href="/formules" style="text-decoration: none;" aria-haspopup="true">Formules<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a><div class="dd-panel"><div class="dd-card"><a class="dd-item" href="/fast-pmp-cle-en-main"><b>Fast PMP Clé en main</b><em>2 990 €</em><span>35 h, coaching, examen inclus</span></a><a class="dd-item" href="/fast-pmp-coaching"><b>Fast PMP Coaching</b><em>699 €</em><span>4 semaines en groupe de 6</span></a><a class="dd-item" href="/fast-pmp-essentiel"><b>Fast PMP Essentiel</b><em>69 € / 3 mois</em><span>La plateforme, 7 jours gratuits</span></a><a class="dd-all" href="/formules#comparer">Comparer les trois formules →</a></div></div></div>
 <a href="/entreprises" style="text-decoration: none;">Entreprises</a>
 <a href="/#fondateur" style="text-decoration: none;">Le formateur</a>
 <a href="https://pmp.dm-consulting.io/diagnostic?src=site" style="text-decoration: none; color: #9A5208; font-weight: 600;">Diagnostic gratuit</a>
@@ -60,7 +73,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 <details class="nav-toggle">
 <summary aria-label="Menu" style="width: 44px; height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #C9CED8; border-radius: 999px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1A2F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
 <div style="position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #E6E8EC; box-shadow: 0 20px 40px -20px rgba(14,26,47,.25); padding: 4px 24px 20px; display: flex; flex-direction: column;">
-<a href="/formules" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px; font-weight: 600;">Candidats PMP</a>
+<div class="mm-label">Formules</div><a class="mm-offer" href="/fast-pmp-cle-en-main">Fast PMP Clé en main<em>2 990 €</em></a><a class="mm-offer" href="/fast-pmp-coaching">Fast PMP Coaching<em>699 €</em></a><a class="mm-offer" href="/fast-pmp-essentiel">Fast PMP Essentiel<em>69 € / 3 mois</em></a><a class="mm-offer" href="/formules#comparer" style="font-weight:600">Comparer les formules →</a>
 <a href="/entreprises" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px;">Entreprises</a>
 <a href="/#fondateur" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px;">Le formateur</a>
 <a href="https://pmp.dm-consulting.io/diagnostic?src=site" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px; color: #9A5208; font-weight: 600;">Diagnostic gratuit</a>
@@ -69,7 +82,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::sele
 </details>
 </div>
 </nav>
-</header><main style="padding: 120px 24px; text-align: center;">
+</header><main id="contenu" style="padding: 120px 24px; text-align: center;">
 <h1 style="font-family: Newsreader, serif; font-size: clamp(40px, 5vw, 64px); color: #0E1A2F;">Cette page n’existe pas.</h1>
 <p style="margin: 20px 0 0; font-size: 18px; color: #5B6475;">Elle a peut-être été déplacée avec la nouvelle version du site.</p>
 <p style="margin: 36px 0 0;"><a class="btn-ink" href="/" style="background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 500;">Revenir à l’accueil</a></p>
