@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DM Consulting – page d'accueil proposée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#0F1729}a:hover{color:#9A5208}
+h1,h2,h3,p{margin:0}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.burger,.phone,.mbar{display:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #9A5208;outline-offset:2px}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+@media (max-width:420px){.wm{display:none}}
+@media (max-width:1024px){.float{left:12px!important}}
+@media (max-width:760px){.navl{display:none!important}.burger{display:flex}.laptop{display:none}.phone{display:block}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:minmax(0,1fr)}.mbar{display:block}.lg{display:none}.sec{padding-top:64px!important;padding-bottom:64px!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1729; background: #FFFFFF; font-size: 17px; line-height: 1.55">
+
+<!-- NAV -->
+<header style="border-bottom: 1px solid #E6E8EE; background: rgba(255,255,255,0.96); position: sticky; top: 0; z-index: 20">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F1729">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: #0F1729; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; letter-spacing: -0.02em">DM<span style="color: {{accent}}">.</span></span>
+<span class="wm" style="font-weight: 600; font-size: 17px; letter-spacing: 0.04em">DM CONSULTING</span>
+</a>
+<nav aria-label="Navigation principale" style="display: flex; align-items: center; gap: 8px; font-size: 15px">
+<span class="navl" style="display: flex; align-items: center; gap: 4px">
+<a href="#formules" style="text-decoration: none; padding: 12px 12px">Formules</a>
+<a href="#plateforme" style="text-decoration: none; padding: 12px 12px">Plateforme</a>
+<a href="#formateur" style="text-decoration: none; padding: 12px 12px">Le formateur</a>
+<a href="#faq" style="text-decoration: none; padding: 12px 12px">FAQ</a>
+<a href="#" style="text-decoration: none; padding: 12px 12px">Entreprises</a>
+</span>
+<a href="#" style="text-decoration: none; background: #0F1729; color: #FFFFFF; padding: 12px 20px; border-radius: 999px; font-weight: 500; white-space: nowrap">Réserver<span class="lg"> un appel</span></a>
+<button class="burger" type="button" aria-label="{{menuLabel}}" aria-expanded="{{menuOpenStr}}" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border: 1px solid #E6E8EE; border-radius: 12px; background: #FFFFFF; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1729" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #E6E8EE; padding: 8px 24px 20px; display: flex; flex-direction: column; font-size: 17px">
+<a href="#formules" onClick="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; border-bottom: 1px solid #F0F1F4">Formules</a>
+<a href="#plateforme" onClick="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; border-bottom: 1px solid #F0F1F4">Plateforme</a>
+<a href="#formateur" onClick="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; border-bottom: 1px solid #F0F1F4">Le formateur</a>
+<a href="#faq" onClick="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; border-bottom: 1px solid #F0F1F4">FAQ</a>
+<a href="#" onClick="{{closeMenu}}" style="text-decoration: none; padding: 14px 0; border-bottom: 1px solid #F0F1F4">Entreprises</a>
+<a href="#" onClick="{{closeMenu}}" style="text-decoration: none; padding: 14px 0">Diagnostic gratuit</a>
+</div>
+</sc-if>
+</header>
+
+<!-- HERO : composition A -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Spécialiste de la certification PMP® en France</p>
+<h1 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(44px, 7vw, 80px); line-height: 1.02; letter-spacing: -0.02em">Le PMP,<br>du <em>premier coup</em>.</h1>
+<p style="font-size: 20px; line-height: 1.55; color: #5B6475; max-width: 520px">98 % de réussite au premier passage, en groupes de 6, sur l'examen 2026. Suivez le plan : vous êtes certifié, ou remboursé*.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#" style="text-decoration: none; background: #0F1729; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 500; font-size: 16px">Choisir ma formule</a>
+<a href="#" style="text-decoration: none; border: 1px solid #C9CDD6; padding: 15px 27px; border-radius: 999px; font-weight: 500; font-size: 16px">Tester mon niveau gratuitement</a>
+</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="display: flex">
+<div data-picture-slot style="width: 36px; height: 36px; border-radius: 50%; background: #D9DCE3; border: 2px solid #FFFFFF; font-size: 0">Photo certifié 1</div>
+<div data-picture-slot style="width: 36px; height: 36px; border-radius: 50%; background: #CED2DA; border: 2px solid #FFFFFF; margin-left: -10px; font-size: 0">Photo certifié 2</div>
+<div data-picture-slot style="width: 36px; height: 36px; border-radius: 50%; background: #C3C8D1; border: 2px solid #FFFFFF; margin-left: -10px; font-size: 0">Photo certifié 3</div>
+<div data-picture-slot style="width: 36px; height: 36px; border-radius: 50%; background: #B8BEC8; border: 2px solid #FFFFFF; margin-left: -10px; font-size: 0">Photo certifié 4</div>
+</div>
+<p style="font-size: 15px; color: #5B6475">Rejoint par plus de 750 candidats</p>
+</div>
+</div>
+
+<div style="flex: 1 1 520px; min-width: 0">
+<div class="laptop" style="position: relative; padding-bottom: 40px">
+<div style="background: #1B2232; border-radius: 18px 18px 6px 6px; padding: 12px; box-shadow: 0 30px 60px -20px rgba(15,23,41,0.35)">
+<div style="background: #FFFFFF; border-radius: 8px; overflow: hidden; display: flex; min-height: 340px">
+<div style="width: 132px; background: #F4F5F8; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #5B6475; flex-shrink: 0">
+<span style="font-weight: 600; color: #0F1729; font-size: 13px">Fast PMP</span>
+<span style="background: #FFFFFF; color: #0F1729; padding: 6px 8px; border-radius: 6px; font-weight: 500">Tableau de bord</span>
+<span style="padding: 0 8px">Radar</span>
+<span style="padding: 0 8px">Session du jour</span>
+<span style="padding: 0 8px">Examens blancs</span>
+<span style="padding: 0 8px">Séances en direct</span>
+</div>
+<div style="flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-family: Newsreader, Georgia, serif; font-size: 22px">Prêt pour l'examen</span>
+<span style="font-family: Newsreader, Georgia, serif; font-size: 34px; color: #1E7B4F">95 %</span>
+</div>
+<div style="height: 8px; background: #E9EBF0; border-radius: 4px; position: relative"><div style="width: 95%; height: 8px; background: #1E7B4F; border-radius: 4px"></div><div style="position: absolute; left: 80%; top: -4px; width: 2px; height: 16px; background: #0F1729"></div></div>
+<p style="font-size: 12px; color: #5B6475">Seuil de réservation de l'examen : 80 %</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 12px">
+<div style="border: 1px solid #E6E8EE; border-radius: 8px; padding: 10px"><p style="color: #5B6475">Personnes</p><p style="font-size: 20px; font-family: Newsreader, Georgia, serif">97 %</p></div>
+<div style="border: 1px solid #E6E8EE; border-radius: 8px; padding: 10px"><p style="color: #5B6475">Processus</p><p style="font-size: 20px; font-family: Newsreader, Georgia, serif">93 %</p></div>
+<div style="border: 1px solid #E6E8EE; border-radius: 8px; padding: 10px"><p style="color: #5B6475">Env. commercial</p><p style="font-size: 20px; font-family: Newsreader, Georgia, serif">94 %</p></div>
+</div>
+<div style="background: #F4F5F8; border-radius: 8px; padding: 10px 12px; font-size: 12px; display: flex; justify-content: space-between; gap: 8px"><span>Session guidée du jour · 20 min</span><span style="color: {{accent}}; font-weight: 600">Commencer</span></div>
+</div>
+</div>
+</div>
+<div style="height: 14px; background: #C9CDD6; border-radius: 0 0 14px 14px; margin: 0 -24px"></div>
+<div class="float" style="position: absolute; left: -28px; bottom: 0; background: #FFFFFF; border-radius: 14px; padding: 14px 18px; box-shadow: 0 16px 40px -12px rgba(15,23,41,0.3); display: flex; gap: 12px; align-items: center; max-width: 300px">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #E3F2EA; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7B4F" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+<p style="font-size: 13px; line-height: 1.4"><strong style="font-weight: 600">Examen blanc n° 4 : 95 %</strong><br><span style="color: #5B6475">Vous pouvez réserver votre examen.</span></p>
+</div>
+<p style="position: absolute; right: 0; top: -30px; font-size: 12px; color: #5B6475; border: 1px dashed #C9CDD6; padding: 4px 10px; border-radius: 999px">À remplacer par la capture réelle</p>
+</div>
+<div class="phone">
+<div style="width: 260px; margin: 0 auto; background: #1B2232; border-radius: 36px; padding: 10px; box-shadow: 0 24px 48px -20px rgba(15,23,41,0.4)">
+<div style="background: #FFFFFF; border-radius: 28px; padding: 26px 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 12px; font-weight: 600">Fast PMP</p>
+<p style="font-family: Newsreader, Georgia, serif; font-size: 20px; line-height: 1.2">Prêt pour l'examen</p>
+<p style="font-family: Newsreader, Georgia, serif; font-size: 44px; line-height: 1; color: #1E7B4F">95 %</p>
+<div style="height: 8px; background: #E9EBF0; border-radius: 4px"><div style="width: 95%; height: 8px; background: #1E7B4F; border-radius: 4px"></div></div>
+<p style="font-size: 12px; color: #5B6475">Seuil de réservation : 80 %</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; border-top: 1px solid #E6E8EE; padding-top: 10px">
+<p style="display: flex; justify-content: space-between"><span>Personnes</span><strong style="font-weight: 600">97 %</strong></p>
+<p style="display: flex; justify-content: space-between"><span>Processus</span><strong style="font-weight: 600">93 %</strong></p>
+<p style="display: flex; justify-content: space-between"><span>Env. commercial</span><strong style="font-weight: 600">94 %</strong></p>
+</div>
+<p style="background: #F4F5F8; border-radius: 10px; padding: 10px; font-size: 13px; text-align: center; color: #9A5208; font-weight: 600">Session du jour · 20 min</p>
+</div>
+</div>
+<div style="max-width: 300px; margin: -24px auto 0; position: relative; background: #FFFFFF; border-radius: 14px; padding: 12px 16px; box-shadow: 0 16px 40px -12px rgba(15,23,41,0.3); display: flex; gap: 12px; align-items: center">
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #E3F2EA; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E7B4F" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+<p style="font-size: 13px; line-height: 1.4"><strong style="font-weight: 600">Examen blanc n° 4 : 95 %</strong><br><span style="color: #5B6475">Vous pouvez réserver votre examen.</span></p>
+</div>
+<p style="text-align: center; font-size: 12px; color: #5B6475; padding-top: 12px">À remplacer par la capture réelle (format téléphone)</p>
+</div>
+</div>
+</section>
+
+<!-- BANDEAU DE CONFIANCE -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+<div style="border-top: 1px solid #E6E8EE; border-bottom: 1px solid #E6E8EE; padding: 32px 0; gap: 32px; align-items: end" class="g4">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div data-picture-slot="contain" style="width: 56px; height: 56px; background: #F1EEF7; border-radius: 50%; font-size: 10px; color: #5B6475">PMI ATP</div>
+<p style="font-size: 15px; font-weight: 500">Authorized Training Partner du PMI</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div data-picture-slot="contain" style="width: 120px; height: 56px; background: #F4F5F8; font-size: 11px; color: #5B6475">Logo Qualiopi</div>
+<p style="font-size: 12px; color: #5B6475; line-height: 1.4">Certification délivrée au titre<br>des actions de formation</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="font-family: Newsreader, Georgia, serif; font-size: 48px; line-height: 1">98 %</p>
+<p style="font-size: 15px; color: #5B6475">de réussite au premier passage, sur [N] candidats*</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="font-family: Newsreader, Georgia, serif; font-size: 48px; line-height: 1">750+</p>
+<p style="font-size: 15px; color: #5B6475">personnes formées depuis [ANNÉE]</p>
+</div>
+</div>
+<p style="font-size: 13px; color: #5B6475; padding-top: 12px">* Participants Fast PMP ayant passé l'examen entre 2024 et 2026. Remboursement selon les conditions écrites de chaque formule.</p>
+</section>
+
+<!-- POURQUOI + FAST : composition D -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500">Pourquoi un spécialiste</p>
+<h2 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.12; letter-spacing: -0.01em">Un généraliste vend des heures de formation. Un spécialiste vous amène jusqu'au jour J.</h2>
+</div>
+<div style="flex: 1.3 1 560px; min-width: 0">
+<p style="font-size: 15px; color: #5B6475; padding-bottom: 20px">La méthode FAST, en quatre étapes</p>
+<div class="g4" style="gap: 28px 20px; border-top: 1px solid #0F1729">
+<div style="padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Newsreader, Georgia, serif; font-size: 72px; line-height: 0.9; color: {{accent}}">F</span><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px">Fixer</h3><p style="font-size: 15px; color: #5B6475">Votre date d'examen, dès le premier jour.</p></div>
+<div style="padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Newsreader, Georgia, serif; font-size: 72px; line-height: 0.9; color: {{accent}}">A</span><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px">Auditer</h3><p style="font-size: 15px; color: #5B6475">Votre niveau sur les 3 domaines.</p></div>
+<div style="padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Newsreader, Georgia, serif; font-size: 72px; line-height: 0.9; color: {{accent}}">S</span><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px">Sprinter</h3><p style="font-size: 15px; color: #5B6475">Sur vos points faibles, pas sur tout.</p></div>
+<div style="padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: Newsreader, Georgia, serif; font-size: 72px; line-height: 0.9; color: {{accent}}">T</span><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px">Tester</h3><p style="font-size: 15px; color: #5B6475">En conditions réelles : 180 questions, 4 h.</p></div>
+</div>
+</div>
+</div>
+<div class="g2" style="gap: 32px; padding-top: 72px">
+<div style="border-top: 1px solid #E6E8EE; padding-top: 18px"><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 28px; padding-bottom: 8px">100 % PMP</h3><p style="color: #5B6475">Cours, questions et examens blancs conçus pour cet examen, à jour de la version de juillet 2026.</p></div>
+<div style="border-top: 1px solid #E6E8EE; padding-top: 18px"><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 28px; padding-bottom: 8px">Un engagement écrit</h3><p style="color: #5B6475">Vous suivez le plan et vous échouez ? Nous vous remboursons, selon les conditions écrites de chaque formule.</p></div>
+</div>
+</section>
+
+<!-- FORMULES : composition B -->
+<section id="formules" style="background: #F4F5F8; scroll-margin-top: 72px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500; padding-bottom: 14px">Nos formules</p>
+<h2 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.12; padding-bottom: 16px">Où en êtes-vous dans votre PMP ?</h2>
+<p style="font-size: 17px; color: #5B6475; padding-bottom: 40px">Les mêmes six critères sur chaque formule, pour comparer d'un coup d'œil. Vous ne savez pas où vous en êtes ? <a href="#">Faites le diagnostic gratuit</a>.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; align-items: stretch">
+
+<div style="background: #0F1729; color: #FFFFFF; border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; position: relative">
+<span style="position: absolute; top: -13px; left: 32px; background: {{accent}}; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px">La plus complète</span>
+<p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #E7B57E; font-weight: 500">Vous partez de zéro</p>
+<h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Fast PMP Clé en main</h3>
+<p style="font-size: 17px; color: #C9CEDA">De zéro à certifié, tout compris.</p>
+<div><p style="font-family: Newsreader, Georgia, serif; font-size: 44px; line-height: 1">2 990 € <span style="font-family: Inter, sans-serif; font-size: 15px; color: #C9CEDA">TTC</span></p><p style="font-size: 15px; color: #C9CEDA; padding-top: 6px">35 h + 4 semaines de coaching</p></div>
+<div style="display: flex; flex-direction: column; font-size: 15px">
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #2B3448"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E7B57E" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>35 h de formation</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #2B3448"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E7B57E" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Coaching formateur, 4 semaines</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #2B3448"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E7B57E" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Groupe de 6</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #2B3448"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E7B57E" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Dossier PMI rédigé avec vous</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #2B3448"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E7B57E" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Adhésion PMI et frais d'examen</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #2B3448"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E7B57E" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Plateforme : radar et sessions guidées</span></p>
+</div>
+<div style="border-top: 1px solid #2B3448; padding-top: 18px; font-size: 15px; color: #C9CEDA; flex-grow: 1">Prochaines sessions : 15 février ou 22 mars 2027<br>Employeur, OPCO, France Travail (AIF) ou vous-même</div>
+<a href="#" style="text-decoration: none; background: #FFFFFF; color: #0F1729; text-align: center; padding: 15px; border-radius: 999px; font-weight: 600; font-size: 16px">Réserver ma place – session du 15 février</a>
+<p style="font-size: 13px; color: #C9CEDA; text-align: center; margin-top: -8px">6 places par session · [paiement en ligne ou devis employeur]</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E6E8EE; border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 18px">
+<p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Vous avez vos 35 heures</p>
+<h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Fast PMP Coaching</h3>
+<p style="font-size: 17px; color: #5B6475">Vos 35 h sont faites : on vous amène jusqu'à l'examen.</p>
+<div><p style="font-family: Newsreader, Georgia, serif; font-size: 44px; line-height: 1">699 € <span style="font-family: Inter, sans-serif; font-size: 15px; color: #5B6475">TTC</span></p><p style="font-size: 15px; color: #5B6475; padding-top: 6px">4 semaines</p></div>
+<div style="display: flex; flex-direction: column; font-size: 15px">
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3; color: #8A92A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A92A3" stroke-width="2" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="8"/></svg><span>35 h de formation <em style="font-style: normal; font-size: 13px">(déjà faites, prérequis)</em></span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A5208" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Coaching formateur, 4 semaines</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A5208" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Groupe de 6</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A5208" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Dossier PMI rédigé avec vous</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3; color: #8A92A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A92A3" stroke-width="2" role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg><span>Adhésion PMI et frais d'examen</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A5208" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Plateforme : radar et sessions guidées</span></p>
+</div>
+<div style="border-top: 1px solid #E6E8EE; padding-top: 18px; font-size: 15px; color: #5B6475; flex-grow: 1">Prochaines sessions : 4 janvier ou 1er février 2027<br>Financement possible</div>
+<a href="#" style="text-decoration: none; border: 1px solid #0F1729; text-align: center; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 16px">Rejoindre la session du 4 janvier</a>
+<p style="font-size: 13px; color: #5B6475; text-align: center; margin-top: -8px">6 places par session · [modalité de paiement]</p>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E6E8EE; border-radius: 24px; padding: 36px 32px; display: flex; flex-direction: column; gap: 18px">
+<p style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Pas encore prêt</p>
+<h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">Fast PMP Essentiel</h3>
+<p style="font-size: 17px; color: #5B6475">Votre entraînement quotidien, à votre rythme.</p>
+<div><p style="font-family: Newsreader, Georgia, serif; font-size: 44px; line-height: 1">69 € <span style="font-family: Inter, sans-serif; font-size: 15px; color: #5B6475">TTC</span></p><p style="font-size: 15px; color: #5B6475; padding-top: 6px">tous les 3 mois · 7 jours gratuits</p></div>
+<div style="display: flex; flex-direction: column; font-size: 15px">
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3; color: #8A92A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A92A3" stroke-width="2" role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg><span>35 h de formation</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3; color: #8A92A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A92A3" stroke-width="2" role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg><span>Coaching formateur, 4 semaines</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3; color: #8A92A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A92A3" stroke-width="2" role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg><span>Groupe de 6</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3; color: #8A92A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A92A3" stroke-width="2" role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg><span>Dossier PMI rédigé avec vous</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3; color: #8A92A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A92A3" stroke-width="2" role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg><span>Adhésion PMI et frais d'examen</span></p>
+<p style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #EEF0F3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A5208" stroke-width="2.5" role="img" aria-label="Inclus" style="flex-shrink: 0"><path d="M5 12l5 5L20 7"/></svg><span>Plateforme : radar et sessions guidées</span></p>
+</div>
+<div style="border-top: 1px solid #E6E8EE; padding-top: 18px; font-size: 15px; color: #5B6475; flex-grow: 1">Sans engagement<br>Accès immédiat</div>
+<a href="#" style="text-decoration: none; border: 1px solid #0F1729; text-align: center; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 16px">Essayer 7 jours gratuitement</a>
+<p style="font-size: 13px; color: #5B6475; text-align: center; margin-top: -8px">Puis 69 € TTC tous les 3 mois</p>
+</div>
+</div>
+<p style="text-align: center; font-size: 15px; color: #5B6475; padding-top: 32px">Vous hésitez ? <a href="#">Comparer les formules</a> · Vous certifiez une équipe ? <a href="#">Voir l'offre entreprises</a></p>
+</div>
+</section>
+
+<!-- PLATEFORME : composition C -->
+<section id="plateforme" class="sec" style="scroll-margin-top: 72px; max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; padding-bottom: 48px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500">La plateforme Fast PMP</p>
+<h2 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.12">La plateforme, de l'intérieur.</h2>
+<p style="font-size: 20px; color: #5B6475; max-width: 560px">Chaque jour, elle vous dit quoi réviser, et quand vous êtes prêt.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F4F5F8; border-radius: 20px; padding: 28px; height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 16px; width: 100%; box-shadow: 0 8px 24px -12px rgba(15,23,41,0.2)">
+<p style="font-size: 12px; font-weight: 600; padding-bottom: 6px">Radar des points faibles</p>
+<svg viewBox="0 0 200 190" style="width: 100%; height: 190px" role="img" aria-label="Radar des compétences par thème">
+<polygon points="100,20 176,75 147,165 53,165 24,75" fill="none" stroke="#E0E3E9"/>
+<polygon points="100,60 138,88 124,133 77,133 62,88" fill="none" stroke="#E0E3E9"/>
+<polygon points="100,28 153,83 126,136 60,155 54,85" fill="rgba(154,82,8,0.15)" stroke="#9A5208" stroke-width="2"/>
+<text x="100" y="12" font-size="9" text-anchor="middle" fill="#5B6475">Leadership</text>
+<text x="182" y="72" font-size="9" fill="#5B6475">Risques</text>
+<text x="150" y="182" font-size="9" fill="#9A5208">Agile</text>
+<text x="38" y="182" font-size="9" fill="#5B6475">Parties</text>
+<text x="0" y="72" font-size="9" fill="#5B6475">Budget</text>
+</svg>
+</div>
+</div>
+<h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px">Le radar de vos points faibles</h3>
+<p style="font-size: 15px; color: #5B6475">Il repère les thèmes qui vous coûtent des points et oriente chaque session.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F4F5F8; border-radius: 20px; padding: 28px; height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 18px; width: 100%; box-shadow: 0 8px 24px -12px rgba(15,23,41,0.2); display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5B6475"><span>Session du jour · question 7/15</span><span>12:40</span></div>
+<p style="font-weight: 500; line-height: 1.4">Un membre clé de l'équipe conteste une décision en réunion. Que fait le chef de projet en premier ?</p>
+<p style="border: 1px solid #E6E8EE; border-radius: 8px; padding: 8px 10px">A. Escalader au sponsor</p>
+<p style="border: 2px solid #1E7B4F; background: #F0F8F3; border-radius: 8px; padding: 7px 9px">B. S'entretenir avec lui en privé</p>
+<p style="border: 1px solid #E6E8EE; border-radius: 8px; padding: 8px 10px">C. Mettre à jour le registre des risques</p>
+</div>
+</div>
+<h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px">20 minutes guidées par jour</h3>
+<p style="font-size: 15px; color: #5B6475">Des questions au format 2026, corrigées et expliquées immédiatement.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #F4F5F8; border-radius: 20px; padding: 28px; height: 300px; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 18px; width: 100%; box-shadow: 0 8px 24px -12px rgba(15,23,41,0.2); display: flex; flex-direction: column; gap: 12px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">Examen blanc n° 4</span><span style="font-family: Newsreader, Georgia, serif; font-size: 26px; color: #1E7B4F">Above Target</span></div>
+<p style="font-size: 12px; color: #5B6475">180 questions · 3 h 52</p>
+<div><div style="display: flex; justify-content: space-between"><span>Personnes</span><span>97 %</span></div><div style="height: 6px; background: #E9EBF0; border-radius: 3px"><div style="width: 97%; height: 6px; background: #0F1729; border-radius: 3px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Processus</span><span>93 %</span></div><div style="height: 6px; background: #E9EBF0; border-radius: 3px"><div style="width: 93%; height: 6px; background: #0F1729; border-radius: 3px"></div></div></div>
+<div><div style="display: flex; justify-content: space-between"><span>Environnement commercial</span><span>94 %</span></div><div style="height: 6px; background: #E9EBF0; border-radius: 3px"><div style="width: 94%; height: 6px; background: #0F1729; border-radius: 3px"></div></div></div>
+</div>
+</div>
+<h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px">Des examens blancs en conditions réelles</h3>
+<p style="font-size: 15px; color: #5B6475">180 questions en 4 h, et un score par domaine pour savoir quand réserver.</p>
+</div>
+</div>
+<p style="text-align: center; font-size: 13px; color: #5B6475; padding-top: 28px">Écrans illustratifs : à remplacer par les captures réelles de la plateforme (compte de démonstration).</p>
+</section>
+
+<!-- EXAMEN 2026 -->
+<section style="border-top: 1px solid #E6E8EE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500">L'examen 2026</p>
+<h2 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.12">Le nouvel examen ne récompense plus les mêmes réflexes.</h2>
+<p style="font-size: 18px; color: #5B6475">Depuis juillet 2026 : 180 questions, 240 minutes. Si vous révisez sur des supports d'avant 2026, une question sur quatre porte sur un domaine que vous avez à peine vu.</p>
+<a href="#" style="font-weight: 600; font-size: 16px">Mesurer mon niveau sur l'examen 2026 →</a>
+</div>
+<div style="flex: 1 1 480px; min-width: 0">
+<table style="width: 100%; border-collapse: collapse; font-size: 16px">
+<thead><tr style="border-top: 1px solid #0F1729; color: #5B6475; font-size: 14px"><th style="text-align: left; font-weight: 500; padding: 14px 0">Domaine</th><th style="text-align: right; font-weight: 500; padding: 14px 0">Avant</th><th style="text-align: right; font-weight: 500; padding: 14px 0">2026</th><th style="text-align: right; font-weight: 500; padding: 14px 0">Écart</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #E6E8EE"><td style="padding: 16px 0">Personnes</td><td style="text-align: right; color: #5B6475">42 %</td><td style="text-align: right; font-weight: 600">33 %</td><td style="text-align: right; color: #5B6475">−9</td></tr>
+<tr style="border-top: 1px solid #E6E8EE"><td style="padding: 16px 0">Processus</td><td style="text-align: right; color: #5B6475">50 %</td><td style="text-align: right; font-weight: 600">41 %</td><td style="text-align: right; color: #5B6475">−9</td></tr>
+<tr style="border-top: 1px solid #E6E8EE; background: #FBF4EC"><td style="padding: 16px 12px; font-weight: 600">Environnement commercial</td><td style="text-align: right; color: #5B6475">8 %</td><td style="text-align: right; font-weight: 600; color: {{accent}}">26 %</td><td style="text-align: right; padding-right: 12px; font-weight: 600; color: {{accent}}">+18</td></tr>
+<tr style="border-top: 1px solid #E6E8EE; border-bottom: 1px solid #E6E8EE"><td style="padding: 16px 0">Prédictif / adaptatif</td><td style="text-align: right; color: #5B6475">50 / 50</td><td style="text-align: right; font-weight: 600">40 / 60</td><td></td></tr>
+</tbody>
+</table>
+<p style="font-size: 13px; color: #5B6475; padding-top: 12px">Source : <a href="#">Examination Content Outline PMP, PMI</a> (lien à ajouter)</p>
+</div>
+</div>
+</section>
+
+<!-- TÉMOIGNAGES : composition E -->
+<section style="background: #F4F5F8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+<p style="text-align: center; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500; padding-bottom: 28px">Ils l'ont fait</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; padding-bottom: 64px">
+<p style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 36px; line-height: 1.3; max-width: 900px">« J'ai passé l'examen PMP ce matin, et je l'ai eu ! Merci pour tes conseils, ça m'a bien aidée à me préparer. »</p>
+<div data-picture-slot style="width: 80px; height: 80px; border-radius: 50%; background: #DADDE4; font-size: 11px; color: #5B6475">Photo</div>
+<p style="font-size: 15px"><strong style="font-weight: 600">Pauline C.</strong> · Project Manager <span style="display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 600; color: #1E7B4F; background: #E3F2EA; padding: 3px 8px; border-radius: 999px">PMP · Above Target</span></p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; justify-content: space-between">
+<p style="font-size: 16px">« Passed above target. Au-delà de ça, je me suis passionné pour le sujet. Merci pour tout. »</p>
+<div style="display: flex; gap: 12px; align-items: center"><div data-picture-slot style="width: 56px; height: 56px; border-radius: 50%; background: #DADDE4; flex-shrink: 0; font-size: 10px; color: #5B6475">Photo</div><div style="font-size: 14px; line-height: 1.4"><p style="font-weight: 600">Johnny D.</p><p style="color: #5B6475">Senior Project Manager</p><p><span style="font-size: 12px; font-weight: 600; color: #1E7B4F">PMP · Above Target</span> · <a href="#" style="font-size: 12px; color: #5B6475">LinkedIn</a></p></div></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; justify-content: space-between">
+<p style="font-size: 16px">« Son expertise, sa pédagogie et sa disponibilité m'ont beaucoup apporté. Je recommande vivement Martial pour la qualité de son accompagnement et son engagement. »</p>
+<div style="display: flex; gap: 12px; align-items: center"><div data-picture-slot style="width: 56px; height: 56px; border-radius: 50%; background: #DADDE4; flex-shrink: 0; font-size: 10px; color: #5B6475">Photo</div><div style="font-size: 14px; line-height: 1.4"><p style="font-weight: 600">Ousmane D.</p><p style="color: #5B6475">Program &amp; Project Manager</p><p><span style="font-size: 12px; font-weight: 600; color: #1E7B4F">PMP · décembre 2026</span> · <a href="#" style="font-size: 12px; color: #5B6475">LinkedIn</a></p></div></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; justify-content: space-between">
+<p style="font-size: 16px; color: #5B6475">« [Nouveau témoignage : un résultat chiffré et un bénéfice concret de la méthode FAST.] »</p>
+<div style="display: flex; gap: 12px; align-items: center"><div data-picture-slot style="width: 56px; height: 56px; border-radius: 50%; background: #DADDE4; flex-shrink: 0; font-size: 10px; color: #5B6475">Photo</div><div style="font-size: 14px; line-height: 1.4"><p style="font-weight: 600">[Prénom N.]</p><p style="color: #5B6475">[Fonction]</p><p><span style="font-size: 12px; font-weight: 600; color: #1E7B4F">PMP · [Résultat]</span> · <a href="#" style="font-size: 12px; color: #5B6475">LinkedIn</a></p></div></div>
+</div>
+</div>
+<p style="font-size: 13px; color: #5B6475; padding-top: 24px">Extraits de recommandations publiées sur LinkedIn et de messages de stagiaires, reproduits avec leur accord.</p>
+</div>
+</section>
+
+<!-- FORMATEUR : composition F -->
+<section id="formateur" style="scroll-margin-top: 72px; background: #0F1729; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 0 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div data-picture-slot style="width: 100%; max-width: 340px; aspect-ratio: 4 / 5; background: #2B3448; border-radius: 20px; color: #C9CEDA; font-size: 14px">Martial en séance · lumière chaude</div>
+<p style="font-family: Newsreader, Georgia, serif; font-size: 22px">Martial K. Djomatin</p>
+<p style="font-size: 14px; color: #C9CEDA; margin-top: -10px">PMP® · Fondateur de DM Consulting</p>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9CEDA; font-weight: 500">Votre formateur</p>
+<p style="font-family: Newsreader, Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.2">« J'ai vu trop de chefs de projet brillants échouer au PMP par manque de méthode, pas de compétence. »</p>
+<div class="g3" style="gap: 24px; border-top: 1px solid #2B3448; padding-top: 24px">
+<div><p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1">[X] ans</p><p style="font-size: 14px; color: #C9CEDA; padding-top: 6px">de pilotage de projets</p></div>
+<div><p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1">750+</p><p style="font-size: 14px; color: #C9CEDA; padding-top: 6px">candidats préparés</p></div>
+<div><p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1">95</p><p style="font-size: 14px; color: #C9CEDA; padding-top: 6px">consultants pilotés pour Bouygues Telecom</p></div>
+</div>
+<div class="g2" style="gap: 12px 24px; font-size: 15px">
+<p style="border-top: 1px solid #2B3448; padding-top: 12px">Ex-responsable opérationnel, Groupe SII</p>
+<p style="border-top: 1px solid #2B3448; padding-top: 12px">Formateur PMP pour [organismes à nommer]</p>
+<p style="border-top: 1px solid #2B3448; padding-top: 12px">Manager de transition depuis [année]</p>
+<p style="border-top: 1px solid #2B3448; padding-top: 12px">PMI Authorized Training Partner</p>
+</div>
+<a href="#" style="align-self: flex-start; text-decoration: none; background: #FFFFFF; color: #0F1729; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px">Échanger 20 minutes avec Martial</a>
+</div>
+</div>
+</section>
+
+<!-- RESSOURCES -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500; padding-bottom: 14px">Commencer sans engagement</p>
+<h2 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); padding-bottom: 40px">Deux ressources gratuites.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
+<div style="border: 1px solid #E6E8EE; border-radius: 24px; padding: 36px; display: flex; gap: 28px; flex-wrap: wrap; align-items: center">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 28px">Diagnostic PMP</h3><p style="font-size: 15px; color: #5B6475">18 questions au format 2026, 15 minutes. Votre score sur les 3 domaines et vos priorités.</p><a href="#" style="text-decoration: none; align-self: flex-start; background: #0F1729; color: #FFFFFF; padding: 12px 22px; border-radius: 999px; font-weight: 500; font-size: 15px">Faire le diagnostic</a></div>
+<div style="flex: 0 1 170px; background: #F4F5F8; border-radius: 14px; padding: 16px; font-size: 12px; display: flex; flex-direction: column; gap: 8px"><p style="color: #5B6475">Votre score</p><p style="font-family: Newsreader, Georgia, serif; font-size: 30px; line-height: 1">72 %</p><p>Personnes <strong>81 %</strong></p><p>Processus <strong>70 %</strong></p><p style="color: {{accent}}">Env. commercial <strong>58 %</strong></p></div>
+</div>
+<div style="border: 1px solid #E6E8EE; border-radius: 24px; padding: 36px; display: flex; gap: 28px; flex-wrap: wrap; align-items: center">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 12px"><h3 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 28px">Apéro PMP</h3><p style="font-size: 15px; color: #5B6475">Chaque mois, 30 minutes en direct : des questions d'examen corrigées en temps réel.</p><a href="#" style="text-decoration: none; align-self: flex-start; border: 1px solid #0F1729; padding: 11px 21px; border-radius: 999px; font-weight: 500; font-size: 15px">M'inscrire</a></div>
+<div style="flex: 0 1 150px; border: 1px solid #E6E8EE; border-radius: 14px; overflow: hidden; text-align: center"><p style="background: {{accent}}; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 6px; text-transform: uppercase; letter-spacing: 0.08em">Prochain</p><p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1.1; padding-top: 10px">[JJ]</p><p style="font-size: 14px; padding-bottom: 12px">[mois] · 19 h</p></div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 104px; scroll-margin-top: 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6475; font-weight: 500">Questions fréquentes</p>
+<h2 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.12">Avant de vous lancer.</h2>
+<p style="font-size: 16px; color: #5B6475">Une autre question ? <a href="#">Réservez 20 minutes avec Martial</a> ou appelez le 06 61 85 58 28.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; border-top: 1px solid #0F1729">
+<details style="border-bottom: 1px solid #E6E8EE"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 18px; font-weight: 500">Suis-je éligible à la certification PMP ?<span class="plus" aria-hidden="true" style="font-size: 24px; color: #9A5208; transition: transform .2s; flex-shrink: 0">+</span></summary><p style="padding: 0 0 22px; color: #5B6475; max-width: 760px">Le PMI demande notamment 35 heures de formation en gestion de projet et une expérience professionnelle dans la conduite de projets. Fast PMP Clé en main inclut les 35 heures ; l'appel de 20 minutes sert à vérifier le reste de votre dossier.</p></details>
+<details style="border-bottom: 1px solid #E6E8EE"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 18px; font-weight: 500">Que se passe-t-il si j'échoue à l'examen ?<span class="plus" aria-hidden="true" style="font-size: 24px; color: #9A5208; transition: transform .2s; flex-shrink: 0">+</span></summary><p style="padding: 0 0 22px; color: #5B6475; max-width: 760px">Si vous avez suivi le plan, nous vous remboursons, selon les conditions écrites de chaque formule. [Lien vers les conditions de remboursement]</p></details>
+<details style="border-bottom: 1px solid #E6E8EE"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 18px; font-weight: 500">L'examen se passe-t-il en français ?<span class="plus" aria-hidden="true" style="font-size: 24px; color: #9A5208; transition: transform .2s; flex-shrink: 0">+</span></summary><p style="padding: 0 0 22px; color: #5B6475; max-width: 760px">[Réponse à compléter : langue de l'examen et aides linguistiques proposées par le PMI.]</p></details>
+<details style="border-bottom: 1px solid #E6E8EE"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 18px; font-weight: 500">Combien de temps faut-il prévoir chaque semaine ?<span class="plus" aria-hidden="true" style="font-size: 24px; color: #9A5208; transition: transform .2s; flex-shrink: 0">+</span></summary><p style="padding: 0 0 22px; color: #5B6475; max-width: 760px">Sur la plateforme, comptez 20 minutes guidées par jour, plus les séances en direct. [Volume hebdomadaire total à préciser pour chaque formule.]</p></details>
+<details style="border-bottom: 1px solid #E6E8EE"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 18px; font-weight: 500">Comment financer ma formation ?<span class="plus" aria-hidden="true" style="font-size: 24px; color: #9A5208; transition: transform .2s; flex-shrink: 0">+</span></summary><p style="padding: 0 0 22px; color: #5B6475; max-width: 760px">Fast PMP Clé en main peut être financé par votre employeur, votre OPCO, France Travail (AIF) ou par vous-même. Un financement est aussi possible pour Fast PMP Coaching. [Éligibilité au CPF à confirmer.]</p></details>
+<details style="border-bottom: 1px solid #E6E8EE"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-size: 18px; font-weight: 500">Que se passe-t-il après « Réserver ma place » ?<span class="plus" aria-hidden="true" style="font-size: 24px; color: #9A5208; transition: transform .2s; flex-shrink: 0">+</span></summary><p style="padding: 0 0 22px; color: #5B6475; max-width: 760px">[À préciser : paiement en ligne, devis pour votre employeur ou appel de confirmation, et délai de réponse.]</p></details>
+</div>
+</div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 104px">
+<div style="background: #F4F5F8; border-radius: 28px; padding: 72px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<div data-picture-slot style="width: 72px; height: 72px; border-radius: 50%; background: #DADDE4; font-size: 10px; color: #5B6475">Martial</div>
+<h2 style="font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.5vw, 46px)">Parlons de votre PMP.</h2>
+<p style="font-size: 18px; color: #5B6475; max-width: 520px">20 minutes avec Martial pour vérifier votre éligibilité, votre agenda, et choisir la bonne formule.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a href="#" style="text-decoration: none; background: #0F1729; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 500">Réserver un appel</a><a href="#" style="text-decoration: none; border: 1px solid #C9CDD6; padding: 15px 27px; border-radius: 999px; font-weight: 500">06 61 85 58 28</a></div>
+</div>
+</section>
+
+<!-- BARRE D'ACTION MOBILE -->
+<div class="mbar" style="position: sticky; bottom: 0; z-index: 15; background: rgba(255,255,255,0.97); border-top: 1px solid #E6E8EE; padding: 12px 16px">
+<a href="#formules" style="display: block; text-decoration: none; background: #0F1729; color: #FFFFFF; text-align: center; padding: 15px; border-radius: 999px; font-weight: 600; font-size: 16px">Choisir ma formule</a>
+</div>
+
+<!-- FOOTER -->
+<footer style="border-top: 1px solid #E6E8EE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; font-size: 14px; color: #5B6475">
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="font-weight: 600; color: #0F1729; letter-spacing: 0.04em">DM CONSULTING</p><p>Spécialiste de la certification PMP® en France.</p><p>26 av. de Paris, 94380 Bonneuil-sur-Marne</p><p>06 61 85 58 28 · martial@dm-consulting.io</p></div>
+<div style="display: flex; gap: 48px; flex-wrap: wrap"><div style="display: flex; flex-direction: column; gap: 6px"><p style="font-weight: 600; color: #0F1729">Formules</p><p>Fast PMP Clé en main</p><p>Fast PMP Coaching</p><p>Fast PMP Essentiel</p><p>Entreprises</p></div><div style="display: flex; flex-direction: column; gap: 6px"><p style="font-weight: 600; color: #0F1729">Ressources</p><p>Diagnostic gratuit</p><p>Apéro PMP</p></div></div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; font-size: 12px; color: #5B6475">PMP®, PMBOK® et PMI® sont des marques déposées du Project Management Institute, Inc.</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#9A5208","options":["#9A5208","#1E5AA8","#0F1729"]},"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { menuOpen: false }; }
+renderVals() {
+const open = this.state.menuOpen;
+return {
+accent: this.props.accent ?? '#9A5208',
+menuOpen: open,
+menuOpenStr: open ? 'true' : 'false',
+menuLabel: open ? 'Fermer le menu' : 'Ouvrir le menu',
+toggleMenu: () => this.setState({ menuOpen: !open }),
+closeMenu: () => this.setState({ menuOpen: false })
+};
+}
+}
+</script>
+</body>
+</html>

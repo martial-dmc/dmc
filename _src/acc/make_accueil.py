@@ -1,0 +1,142 @@
+"""Nouvelle page d'accueil depuis la maquette (canevas 93e23147 · Main.dc.html) : trous remplis avec les faits du site, menu et pied de page du site."""
+import re, pathlib
+S = pathlib.Path("/home/claude/fastpmp/project/site")
+src = pathlib.Path("/home/claude/acc/Accueil.src.html").read_text()
+old = pathlib.Path("/home/claude/acc/Accueil.avant.dc.html").read_text()
+p = src
+def one(a, b, n=1):
+    global p
+    c = p.count(a); assert c == n, (a[:100], c); p = p.replace(a, b)
+LOGO, QUALIOPI, PMI, PORTRAIT = "8109155e43b7f8d869cd27391596a110", "767699e90ee6177a5be9b70dbfc41189", "09122a52ba7631c0283e5065a076584c", "0c5cbad47e64e7b8a09c72cd9da72f3c"
+CAL = "https://calendly.com/komlan-djomatin/appel-pmp-20-min"
+DIAG = "https://pmp.dm-consulting.io/diagnostic?src=site"
+APERO = "https://www.billetweb.fr/apero-pmp-30-min-chrono-questions-dexamen-pmp1"
+ESS = "https://buy.stripe.com/cNi28sfzfb4l1FN3Du9fW02"
+
+one("<title>DM Consulting – page d'accueil proposée</title>", "<title>DM Consulting — Accueil</title>")
+# ---- styles : ceux du site pour le menu et le pied de page
+oh = old[old.find("<style>") + 7:old.find("</style>")]
+keep = [l for l in oh.split("\n") if l.startswith((".btn-ink", ".btn-line", ".nav-toggle", "@media (max-width: 960px)", "h1,h2,h3{text-wrap"))]
+assert len(keep) == 5, keep
+one("@media (max-width:420px){.wm{display:none}}", "\n".join(keep) + "\n@media (max-width: 560px){.nav-cta{display:none !important}.sticky-cta{display:flex !important}footer{padding-bottom:104px !important}}\n.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}\n.av{width:36px;height:36px;border-radius:50%;border:2px solid #FFFFFF;background:#E9EBF0;color:#0F1729;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}")
+# ---- en-tête : celui du site
+a, b = p.find("<!-- NAV -->"), p.find("</header>") + 9
+p = p[:a] + old[old.find("<header"):old.find("</header>") + 9] + p[b:]
+
+# ---- hero
+one("98 % de réussite au premier passage, en groupes de 6, sur l'examen 2026. Suivez le plan : vous êtes certifié, ou remboursé*.",
+    "98 % de réussite au premier passage*, des groupes de 6 et des contenus à jour de l'examen 2026. Suivez le plan&nbsp;: vous êtes certifié, ou remboursé.")
+one('<a href="#" style="text-decoration: none; background: #0F1729; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 500; font-size: 16px">Choisir ma formule</a>',
+    '<a href="#formules" style="text-decoration: none; background: #0F1729; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 500; font-size: 16px">Choisir ma formule</a>')
+one('<a href="#" style="text-decoration: none; border: 1px solid #C9CDD6; padding: 15px 27px; border-radius: 999px; font-weight: 500; font-size: 16px">Tester mon niveau gratuitement</a>',
+    f'<a href="{DIAG}" style="text-decoration: none; border: 1px solid #C9CDD6; padding: 15px 27px; border-radius: 999px; font-weight: 500; font-size: 16px">Tester mon niveau gratuitement</a>')
+av = re.search(r'<div style="display: flex">\n(<div data-picture-slot[^\n]*Photo certifié 1</div>\n.*?Photo certifié 4</div>\n)</div>', p, re.S)
+assert av
+p = p.replace(av.group(1), "".join(f'<span class="av" aria-hidden="true"{" style=\"margin-left: -10px\"" if i else ""}>{x}</span>\n' for i, x in enumerate(["PC", "JD", "OD", "MR"])))
+one("Rejoint par plus de 750 candidats", "Plus de 750 personnes formées")
+one(">À remplacer par la capture réelle</p>", ">Illustration de la plateforme Fast PMP</p>")
+one(">À remplacer par la capture réelle (format téléphone)</p>", ">Illustration de la plateforme Fast PMP</p>")
+
+# ---- bandeau de confiance : vrais logos, sans trous
+one('<div data-picture-slot="contain" style="width: 56px; height: 56px; background: #F1EEF7; border-radius: 50%; font-size: 10px; color: #5B6475">PMI ATP</div>',
+    f'<img src="/_blob/{PMI}" alt="PMI Authorized Training Partner" style="width: 56px; height: 56px; display: block">')
+one('<div data-picture-slot="contain" style="width: 120px; height: 56px; background: #F4F5F8; font-size: 11px; color: #5B6475">Logo Qualiopi</div>',
+    f'<img src="/_blob/{QUALIOPI}" alt="Qualiopi, processus certifié, République française" style="height: 56px; width: auto; display: block">')
+one("de réussite au premier passage, sur [N] candidats*", "de réussite au premier passage*")
+one("personnes formées depuis [ANNÉE]", "personnes formées")
+one("* Participants Fast PMP ayant passé l'examen entre 2024 et 2026.", "* Taux calculé sur les participants Fast PMP qui ont passé l'examen entre 2024 et 2026.")
+
+# ---- formules
+one('Vous ne savez pas où vous en êtes ? <a href="#">Faites le diagnostic gratuit</a>.', f'Vous ne savez pas où vous en êtes&nbsp;? <a href="{DIAG}">Faites le diagnostic gratuit</a>.')
+detail = lambda href, color: f'\n<a href="{href}" style="text-align: center; font-size: 15px; font-weight: 500; color: {color}">Voir le détail</a>'
+one('<a href="#" style="text-decoration: none; background: #FFFFFF; color: #0F1729; text-align: center; padding: 15px; border-radius: 999px; font-weight: 600; font-size: 16px">Réserver ma place – session du 15 février</a>\n<p style="font-size: 13px; color: #C9CEDA; text-align: center; margin-top: -8px">6 places par session · [paiement en ligne ou devis employeur]</p>',
+    '<a href="Integral.dc.html#offre" style="text-decoration: none; background: #FFFFFF; color: #0F1729; text-align: center; padding: 15px; border-radius: 999px; font-weight: 600; font-size: 16px">Réserver ma place</a>\n<p style="font-size: 13px; color: #C9CEDA; text-align: center; margin-top: -8px">6 places par session · paiement en ligne ou devis pour votre employeur</p>' + detail("Integral.dc.html", "#FFFFFF"))
+one('<a href="#" style="text-decoration: none; border: 1px solid #0F1729; text-align: center; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 16px">Rejoindre la session du 4 janvier</a>\n<p style="font-size: 13px; color: #5B6475; text-align: center; margin-top: -8px">6 places par session · [modalité de paiement]</p>',
+    '<a href="Bootcamp.dc.html#offre" style="text-decoration: none; border: 1px solid #0F1729; text-align: center; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 16px">Réserver ma place</a>\n<p style="font-size: 13px; color: #5B6475; text-align: center; margin-top: -8px">6 places par session · paiement en ligne sécurisé</p>' + detail("Bootcamp.dc.html", "#0F1729"))
+one('<a href="#" style="text-decoration: none; border: 1px solid #0F1729; text-align: center; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 16px">Essayer 7 jours gratuitement</a>\n<p style="font-size: 13px; color: #5B6475; text-align: center; margin-top: -8px">Puis 69 € TTC tous les 3 mois</p>',
+    f'<a href="{ESS}" style="text-decoration: none; border: 1px solid #0F1729; text-align: center; padding: 14px; border-radius: 999px; font-weight: 600; font-size: 16px">Essayer 7 jours gratuitement</a>\n<p style="font-size: 13px; color: #5B6475; text-align: center; margin-top: -8px">Puis 69 € TTC tous les 3 mois, résiliable. En vous inscrivant, vous acceptez nos <a href="/cgv" style="color: inherit">CGV</a>.</p>' + detail("Essentiel.dc.html", "#0F1729"))
+one("Sans engagement<br>Accès immédiat", "Sans engagement<br>Résiliable à tout moment")
+one('Vous hésitez ? <a href="#">Comparer les formules</a> · Vous certifiez une équipe ? <a href="#">Voir l\'offre entreprises</a>',
+    'Vous hésitez&nbsp;? <a href="Formules.dc.html#comparer">Comparer les formules</a> · Vous certifiez une équipe&nbsp;? <a href="Entreprises.dc.html">Voir l\'offre entreprises</a>')
+# critères : contraste suffisant et lecture d'écran
+p = p.replace("border-bottom: 1px solid #EEF0F3; color: #8A92A3\">", "border-bottom: 1px solid #EEF0F3; color: #636B7D\">")
+fi = p.find('<section id="formules"'); fj = p.find('<section id="plateforme"'); f = p[fi:fj]
+f = re.sub(r'(<svg[^>]*>.*?</svg>)<span>', lambda m: m.group(1) + '<span><span class="sr">' + ("Inclus : " if "M5 12" in m.group(1) or "M20 6" in m.group(1) or "5 12" in m.group(1) else "Non inclus : ") + "</span>", f, flags=re.S)
+assert f.count('class="sr"') == 18, f.count('class="sr"')
+p = p[:fi] + f + p[fj:]
+
+# ---- plateforme, examen
+one("Écrans illustratifs : à remplacer par les captures réelles de la plateforme (compte de démonstration).", "Écrans illustratifs de la plateforme Fast PMP.")
+one('<a href="#" style="font-weight: 600; font-size: 16px">Mesurer mon niveau sur l\'examen 2026 →</a>', f'<a href="{DIAG}" style="font-weight: 600; font-size: 16px">Mesurer mon niveau sur l\'examen 2026 →</a>')
+one('Source : <a href="#">Examination Content Outline PMP, PMI</a> (lien à ajouter)', "Source : Examination Content Outline du PMP®, PMI, version 2026.")
+
+# ---- témoignages : initiales, pas de liens inventés, Mathieu R. à la place du trou
+p = re.sub(r'<div data-picture-slot style="width: 80px; height: 80px;[^"]*">Photo</div>',
+           '<span aria-hidden="true" style="width: 80px; height: 80px; border-radius: 50%; background: #E9EBF0; color: #0F1729; font-size: 22px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">PC</span>', p, count=1)
+for ini in ["JD", "OD", "MR"]:
+    p = re.sub(r'<div data-picture-slot style="width: 56px; height: 56px;[^"]*">Photo</div>',
+               f'<span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: #F4F5F8; color: #0F1729; flex-shrink: 0; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">{ini}</span>', p, count=1)
+assert "data-picture-slot" not in p.split('id="formateur"')[0], "photo slot left"
+p = p.replace(' · <a href="#" style="font-size: 12px; color: #5B6475">LinkedIn</a>', "")
+one('<p style="font-size: 16px; color: #5B6475">« [Nouveau témoignage : un résultat chiffré et un bénéfice concret de la méthode FAST.] »</p>',
+    '<p style="font-size: 16px">« J\'ai passé le PMP mardi dernier en pleine canicule et j\'ai eu le niveau pour valider. »</p>')
+one('<p style="font-weight: 600">[Prénom N.]</p><p style="color: #5B6475">[Fonction]</p><p><span style="font-size: 12px; font-weight: 600; color: #1E7B4F">PMP · [Résultat]</span></p>',
+    '<p style="font-weight: 600">Mathieu R.</p><p><span style="font-size: 12px; font-weight: 600; color: #1E7B4F">PMP®</span></p>')
+one("Extraits de recommandations publiées sur LinkedIn et de messages de stagiaires, reproduits avec leur accord.",
+    "Extraits de recommandations publiées sur le profil LinkedIn de Martial K. Djomatin et de messages reçus de stagiaires.")
+
+# ---- formateur (ancre #fondateur, utilisée par le menu de toutes les pages)
+one('<section id="formateur" style="scroll-margin-top: 72px;', '<section id="fondateur" style="scroll-margin-top: 104px;')
+one('<div data-picture-slot style="width: 100%; max-width: 340px; aspect-ratio: 4 / 5; background: #2B3448; border-radius: 20px; color: #C9CEDA; font-size: 14px">Martial en séance · lumière chaude</div>',
+    f'<img src="/_blob/{PORTRAIT}" alt="Martial K. Djomatin, PMP®" style="width: 100%; max-width: 260px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; display: block; box-shadow: 0 0 0 6px rgba(255,255,255,.08)">')
+one('<div class="g3" style="gap: 24px; border-top: 1px solid #2B3448; padding-top: 24px">\n<div><p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1">[X] ans</p><p style="font-size: 14px; color: #C9CEDA; padding-top: 6px">de pilotage de projets</p></div>\n',
+    '<div class="g2" style="gap: 24px; border-top: 1px solid #2B3448; padding-top: 24px">\n')
+one("Formateur PMP pour [organismes à nommer]", "Formateur PMP®, intervenant pour de grands organismes")
+one("Manager de transition depuis [année]", "Manager de transition")
+one('<a href="#" style="align-self: flex-start; text-decoration: none; background: #FFFFFF; color: #0F1729;', f'<a href="{CAL}" style="align-self: flex-start; text-decoration: none; background: #FFFFFF; color: #0F1729;')
+
+# ---- ressources
+one('<a href="#" style="text-decoration: none; align-self: flex-start; background: #0F1729; color: #FFFFFF; padding: 12px 22px; border-radius: 999px; font-weight: 500; font-size: 15px">Faire le diagnostic</a>',
+    f'<a href="{DIAG}" style="text-decoration: none; align-self: flex-start; background: #0F1729; color: #FFFFFF; padding: 12px 22px; border-radius: 999px; font-weight: 500; font-size: 15px">Faire le diagnostic</a>')
+one('<p style="color: #5B6475">Votre score</p>', '<p style="color: #5B6475">Exemple de résultat</p>')
+one('<a href="#" style="text-decoration: none; align-self: flex-start; border: 1px solid #0F1729; padding: 11px 21px; border-radius: 999px; font-weight: 500; font-size: 15px">M\'inscrire</a>',
+    f'<a href="{APERO}" style="text-decoration: none; align-self: flex-start; border: 1px solid #0F1729; padding: 11px 21px; border-radius: 999px; font-weight: 500; font-size: 15px">Voir les prochaines dates</a>')
+one('letter-spacing: 0.08em">Prochain</p><p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1.1; padding-top: 10px">[JJ]</p><p style="font-size: 14px; padding-bottom: 12px">[mois] · 19 h</p>',
+    'letter-spacing: 0.08em">Chaque mois</p><p style="font-family: Newsreader, Georgia, serif; font-size: 40px; line-height: 1.1; padding-top: 10px">19 h</p><p style="font-size: 14px; padding-bottom: 12px">30 min en direct</p>')
+
+# ---- FAQ
+one('Une autre question ? <a href="#">Réservez 20 minutes avec Martial</a> ou appelez le 06 61 85 58 28.',
+    f'Une autre question&nbsp;? <a href="{CAL}">Réservez 20 minutes avec Martial</a> ou appelez le <a href="tel:+33661855828">06 61 85 58 28</a>.')
+one("Si vous avez suivi le plan, nous vous remboursons, selon les conditions écrites de chaque formule. [Lien vers les conditions de remboursement]",
+    "Avec Fast PMP Coaching et Fast PMP Clé en main, si vous échouez à votre première tentative passée dans les 3&nbsp;mois suivant la fin du coaching, nous vous remboursons (pour le Clé en main, déduction faite des frais d'examen et d'adhésion au PMI). Il suffit d'avoir suivi au moins 6 séances de groupe sur 8, fait les 3 examens blancs complets et de nous envoyer votre résultat. Le détail est dans nos <a href=\"/cgv\">conditions générales de vente</a>.")
+one("[Réponse à compléter : langue de l'examen et aides linguistiques proposées par le PMI.]",
+    "Le PMI propose une aide linguistique en français&nbsp;: chaque question s'affiche avec sa traduction, à côté de la version anglaise. Nous vous aidons à la demander au moment de réserver votre examen, et nos cours comme nos questions d'entraînement sont en français.")
+one("Sur la plateforme, comptez 20 minutes guidées par jour, plus les séances en direct. [Volume hebdomadaire total à préciser pour chaque formule.]",
+    "Comptez 20 minutes guidées par jour sur la plateforme, plus les séances en direct&nbsp;: 2 séances d'1&nbsp;h par semaine pendant les 4 semaines de coaching. Avec le Clé en main, la formation de 35&nbsp;h se déroule d'abord sur 5 journées.")
+one("Un financement est aussi possible pour Fast PMP Coaching. [Éligibilité au CPF à confirmer.]",
+    "Un financement est aussi possible pour Fast PMP Coaching. Nos formules ne sont pas éligibles au CPF.")
+one("[À préciser : paiement en ligne, devis pour votre employeur ou appel de confirmation, et délai de réponse.]",
+    "Vous choisissez votre session et vous payez en ligne, par carte, sur la page sécurisée de notre prestataire Stripe. Vous recevez aussitôt votre facture par e-mail, puis le formateur vous écrit sous 24&nbsp;h ouvrées. Si votre employeur finance, réservez plutôt un appel&nbsp;: nous établissons un devis et une convention.")
+
+# ---- appel final
+one('<div data-picture-slot style="width: 72px; height: 72px; border-radius: 50%; background: #DADDE4; font-size: 10px; color: #5B6475">Martial</div>',
+    f'<img src="/_blob/{PORTRAIT}" alt="Martial K. Djomatin" style="width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block">')
+one('<a href="#" style="text-decoration: none; background: #0F1729; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 500">Réserver un appel</a><a href="#" style="text-decoration: none; border: 1px solid #C9CDD6; padding: 15px 27px; border-radius: 999px; font-weight: 500">06 61 85 58 28</a>',
+    f'<a href="{CAL}" style="text-decoration: none; background: #0F1729; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 500">Réserver un appel</a><a href="tel:+33661855828" style="text-decoration: none; border: 1px solid #C9CDD6; padding: 15px 27px; border-radius: 999px; font-weight: 500">06 61 85 58 28</a>')
+
+# ---- barre mobile : celle du site (barres collantes contextuelles), pas celle de la maquette
+m = re.search(r'<!-- BARRE D\'ACTION MOBILE -->\n<div class="mbar"[^>]*>\n<a [^>]*>[^<]*</a>\n</div>\n', p); assert m
+p = p.replace(m.group(0), "")
+sticky = re.search(r'<div class="sticky-cta".*?</div>', old, re.S).group(0)
+# ---- pied de page : celui du site (mentions légales, Qualiopi)
+a, b = p.find("<!-- FOOTER -->"), p.find("</footer>") + 9
+assert 0 < a < b
+p = p[:a] + old[old.find("<footer"):old.find("</footer>") + 9] + "\n\n" + sticky + p[b:]
+# ancres : décalage sous le menu collant du site
+p = p.replace("scroll-margin-top: 72px", "scroll-margin-top: 104px")
+assert 'href="#"' not in p and "[" not in re.sub(r"<script.*?</script>|<style>.*?</style>", "", p, flags=re.S), [m.group(0) for m in re.finditer(r"\[[^\]]{0,60}\]", p)][:5]
+assert "data-picture-slot" not in p
+p = p.replace("{{accent}}", "#9A5208")
+assert "{{" not in p.split("<script type=\"text/x-dc\"")[0]
+(S / "Accueil.dc.html").write_text(p)
+print("ok", len(p))

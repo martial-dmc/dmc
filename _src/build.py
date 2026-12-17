@@ -178,8 +178,9 @@ def main():
         assert 'href="#"' not in body, name
         # liens légaux dans le pied de page (la page Essentiel a les siens)
         i = 1 if name in LANDING else body.rfind('<p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #E6E8EC;')
-        assert i > 0, name
-        if name not in LANDING:
+        has_legal = 'href="/mentions-legales"' in body or 'href="mentions-legales' in body
+        assert i > 0 or has_legal, name
+        if name not in LANDING and not has_legal:
             body = body[:i] + LEGAL_LINKS + body[i:].replace("margin: 48px 0 0;", "margin: 24px 0 0;", 1)
         # mention CGV près des paiements
         if name == "Formules":
