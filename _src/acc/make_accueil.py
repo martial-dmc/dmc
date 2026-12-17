@@ -109,8 +109,8 @@ one('Une autre question ? <a href="#">Réservez 20 minutes avec Martial</a> ou a
     f'Une autre question&nbsp;? <a href="{CAL}">Réservez 20 minutes avec Martial</a> ou appelez le <a href="tel:+33661855828">06 61 85 58 28</a>.')
 one("Si vous avez suivi le plan, nous vous remboursons, selon les conditions écrites de chaque formule. [Lien vers les conditions de remboursement]",
     "Avec Fast PMP Coaching et Fast PMP Clé en main, si vous échouez à votre première tentative passée dans les 3&nbsp;mois suivant la fin du coaching, nous vous remboursons (pour le Clé en main, déduction faite des frais d'examen et d'adhésion au PMI). Il suffit d'avoir suivi au moins 6 séances de groupe sur 8, fait les 3 examens blancs complets et de nous envoyer votre résultat. Le détail est dans nos <a href=\"/cgv\">conditions générales de vente</a>.")
-one("[Réponse à compléter : langue de l'examen et aides linguistiques proposées par le PMI.]",
-    "Le PMI propose une aide linguistique en français&nbsp;: chaque question s'affiche avec sa traduction, à côté de la version anglaise. Nous vous aidons à la demander au moment de réserver votre examen, et nos cours comme nos questions d'entraînement sont en français.")
+m = re.search(r'<details style="border-bottom: 1px solid #E6E8EE"><summary[^>]*>L\'examen se passe-t-il en français \?.*?</details>\n', p, re.S); assert m
+p = p.replace(m.group(0), "")
 one("Sur la plateforme, comptez 20 minutes guidées par jour, plus les séances en direct. [Volume hebdomadaire total à préciser pour chaque formule.]",
     "Comptez 20 minutes guidées par jour sur la plateforme, plus les séances en direct&nbsp;: 2 séances d'1&nbsp;h par semaine pendant les 4 semaines de coaching. Avec le Clé en main, la formation de 35&nbsp;h se déroule d'abord sur 5 journées.")
 one("Un financement est aussi possible pour Fast PMP Coaching. [Éligibilité au CPF à confirmer.]",
