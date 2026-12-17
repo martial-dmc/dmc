@@ -272,14 +272,19 @@ for a, b in [('<p style="font-family: Newsreader, Georgia, serif; font-size: 40p
     p = p.replace(a, b)
 assert 'Bouygues' not in p and 'SII' not in p
 
-# dernier appel : photo à gauche, texte à droite (bandeau moins haut)
+# dernier appel : bandeau horizontal photo | texte | boutons (grille, se replie sur tablette et téléphone)
 _old = re.search(r'<div style="background: #F4F5F7; border-radius: 28px; padding: 72px 32px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">\n(<img src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c"[^>]*>)\n(<h2 [^>]*>Parlons de votre PMP®\.</h2>)\n(<p [^>]*>20 minutes avec Martial[^<]*</p>)\n<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">(.*?)</div>\n</div>', p)
 assert _old, "bloc Parlons introuvable"
-_img = '<img src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c" alt="Martial K. Djomatin" style="width: clamp(96px, 11vw, 144px); height: clamp(96px, 11vw, 144px); border-radius: 50%; object-fit: cover; display: block; flex: none">'
-_new = ('<div style="background: #F4F5F7; border-radius: 28px; padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: clamp(20px, 3vw, 40px)">\n'
-        + _img + '\n<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">\n'
-        + _old.group(2) + '\n' + _old.group(3).replace('max-width: 520px', 'max-width: 560px') + '\n'
-        + '<div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 4px">' + _old.group(4) + '</div>\n</div>\n</div>')
+_img = '<img class="cta-ph" src="/_blob/0c5cbad47e64e7b8a09c72cd9da72f3c" alt="Martial K. Djomatin" style="width: clamp(88px, 9vw, 120px); height: clamp(88px, 9vw, 120px); border-radius: 50%; object-fit: cover; display: block">'
+_btns = re.sub(r'padding: (1[56])px (2[78])px', lambda m: f'padding: {m.group(1)}px {m.group(2)}px; text-align: center; white-space: nowrap', _old.group(4))
+_new = ('<div class="ctab" style="background: #F4F5F7; border-radius: 28px; padding: clamp(28px, 3.5vw, 40px) clamp(24px, 4vw, 48px)">\n'
+        + _img + '\n<div class="cta-tx" style="display: flex; flex-direction: column; gap: 10px; min-width: 0">\n'
+        + _old.group(2) + '\n' + _old.group(3).replace('font-size: 18px; color: #5B6475; max-width: 520px', 'font-size: 18px; color: #5B6475; max-width: 560px') + '\n</div>\n'
+        + '<div class="cta-bt">' + _btns + '</div>\n</div>')
 p = p[:_old.start()] + _new + p[_old.end():]
+p = p.replace('\n.eco td+td,.eco th+th{', '\n.ctab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ph tx bt";align-items:center;column-gap:clamp(24px,3vw,40px);row-gap:20px}.cta-ph{grid-area:ph}.cta-tx{grid-area:tx}.cta-bt{grid-area:bt;display:flex;flex-direction:column;gap:12px;min-width:230px}'
+              '@media (max-width: 1023px){.ctab{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ph tx" "ph bt"}.cta-bt{flex-direction:row;flex-wrap:wrap;min-width:0}.cta-ph{align-self:start}}'
+              '@media (max-width: 560px){.ctab{grid-template-columns:minmax(0,1fr);grid-template-areas:"ph" "tx" "bt"}.cta-bt{flex-direction:column}}\n.eco td+td,.eco th+th{', 1)
+assert '.ctab{display:grid' in p
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))
