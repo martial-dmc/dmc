@@ -191,7 +191,7 @@ for q, a in [
 ]:
     faq_html.append(
         '<details style="border-bottom: 1px solid #E6E8EC; padding: 20px 0;">'
-        f'<summary style="display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; font-size: 17px; font-weight: 600; color: #0E1A2F; line-height: 1.45;">{q}'
+        f'<summary style="display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; font-size: 17px; font-weight: 600; color: #0E1A2F; line-height: 1.45;">{q.replace(' ?', '&nbsp;?')}'
         '<span class="plus" aria-hidden="true" style="flex: none; font-size: 22px; line-height: 1; color: #9A5208; transition: transform .2s;">+</span></summary>'
         f'<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #3D4659;">{a}</p></details>')
 c.append('<div style="margin-top: 12px; border-top: 1px solid #E6E8EC;">' + "".join(faq_html) + '</div>\n')
