@@ -94,11 +94,9 @@ CGV = "".join([
     p("Nos parcours peuvent être adaptés aux personnes en situation de handicap. Contactez notre référent handicap, Martial K. Djomatin, avant votre inscription."),
     h2("13. Réclamations"),
     p(f"Toute réclamation peut être adressée à <a href=\"mailto:martial@dm-consulting.io\">martial@dm-consulting.io</a>. Nous en accusons réception et y répondons sous 15{NB}jours."),
-    h2("14. Médiation de la consommation"),
-    p(f"Si vous êtes un particulier et qu'une réclamation écrite n'a pas abouti, vous pouvez saisir gratuitement le médiateur de la consommation dont relève DM Consulting : {T('nom et coordonnées du médiateur à compléter')}."),
-    h2("15. Données personnelles"),
+    h2("14. Données personnelles"),
     p("Les données collectées lors de votre inscription sont traitées conformément à notre <a href=\"/confidentialite\">politique de confidentialité</a>."),
-    h2("16. Droit applicable"),
+    h2("15. Droit applicable"),
     p("Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable est recherchée en priorité. À défaut, les tribunaux français sont compétents."),
 ])
 

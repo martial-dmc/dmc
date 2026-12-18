@@ -219,7 +219,6 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){v[e.target.i
 <p style="margin: 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9A5208;">Informations légales</p>
 <h1 style="font-family: Newsreader, serif; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08; letter-spacing: -1px; color: #0E1A2F; margin-top: 16px;">{title}</h1>
 <p style="margin: 18px 0 0; font-size: 14px; color: #636B7D;">Version du {today}</p>
-<p style="margin: 24px 0 0; padding: 16px 20px; background: #FBF3EA; color: #6B3E12; border-radius: 12px; font-size: 15px; line-height: 1.6;">Projet de texte. Les passages surlignés sont à compléter, et l'ensemble est à faire valider par un juriste avant la mise en production.</p>
 {typo(content)}
 </div>
 </main>
