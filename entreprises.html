@@ -34,7 +34,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .btn-ink:hover{background:#25355A !important}
 .btn-line:hover{background:#F4F5F7 !important}
 .nav-toggle{display:none}.nav-toggle summary{list-style:none;cursor:pointer}.nav-toggle summary::-webkit-details-marker{display:none}
-@media (max-width: 960px){.nav-links{display:none !important}.nav-toggle{display:block}}
+@media (max-width: 1120px){.nav-links{display:none !important}.nav-toggle{display:block}}
 @media (max-width: 560px){.nav-cta{display:none !important}.sticky-cta{display:flex !important}footer{padding-bottom:104px !important}}
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}a{text-underline-offset:3px}::selection{background:#F3E3CF;color:#0E1A2F}:focus-visible{outline:2px solid #9A5208;outline-offset:3px;border-radius:6px}.btn-ink,.btn-line{transition:background-color .15s ease,transform .15s ease,box-shadow .15s ease}.btn-ink:hover{box-shadow:0 8px 20px -10px rgba(14,26,47,.55)}.btn-ink:active,.btn-line:active{transform:translateY(1px)}.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-3px);box-shadow:0 30px 60px -34px rgba(14,26,47,.35)}@media (min-width: 961px){.hdr-sticky{position:sticky !important;top:0;z-index:45}.hdr-sticky~* [id],.has-sticky [id]{scroll-margin-top:104px}}@media (prefers-reduced-motion: reduce){.btn-ink,.btn-line,.lift{transition:none}.lift:hover{transform:none}}
 .nav-dd{position:relative}.nav-dd>a{display:inline-flex;align-items:center;gap:6px}
@@ -73,6 +73,7 @@ summary{min-height:44px;box-sizing:border-box}
 <div class="nav-dd"><a href="/formules" style="text-decoration: none;" aria-haspopup="true">Formules<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a><div class="dd-panel"><div class="dd-card"><a class="dd-item" href="/fast-pmp-cle-en-main"><b>Fast PMP Clé en main</b><em>2 990 €</em><span>35 h, coaching, examen inclus</span></a><a class="dd-item" href="/fast-pmp-coaching"><b>Fast PMP Coaching</b><em>699 €</em><span>4 semaines en groupe de 6</span></a><a class="dd-item" href="/fast-pmp-essentiel"><b>Fast PMP Essentiel</b><em>69 € / 3 mois</em><span>La plateforme, 7 jours gratuits</span></a><a class="dd-all" href="/formules#comparer">Comparer les trois formules →</a></div></div></div>
 <a href="/entreprises" style="text-decoration: none; font-weight: 600; border-bottom: 1px solid #0E1A2F; padding-bottom: 2px;">Entreprises</a>
 <a href="/#fondateur" style="text-decoration: none;">Le formateur</a>
+<a href="/blog" style="text-decoration: none;">Le Blog du PMP</a>
 <a href="https://pmp.dm-consulting.io/diagnostic?src=site" style="text-decoration: none; color: #9A5208; font-weight: 600;">Diagnostic gratuit</a>
 </div>
 <a class="btn-ink nav-cta" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 500; font-size: 15px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center;">Réserver un appel</a>
@@ -82,6 +83,7 @@ summary{min-height:44px;box-sizing:border-box}
 <div class="mm-label">Formules</div><a class="mm-offer" href="/fast-pmp-cle-en-main">Fast PMP Clé en main<em>2 990 €</em></a><a class="mm-offer" href="/fast-pmp-coaching">Fast PMP Coaching<em>699 €</em></a><a class="mm-offer" href="/fast-pmp-essentiel">Fast PMP Essentiel<em>69 € / 3 mois</em></a><a class="mm-offer" href="/formules#comparer" style="font-weight:600">Comparer les formules →</a>
 <a href="/entreprises" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px; font-weight: 600;">Entreprises</a>
 <a href="/#fondateur" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px;">Le formateur</a>
+<a href="/blog" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px;">Le Blog du PMP</a>
 <a href="https://pmp.dm-consulting.io/diagnostic?src=site" style="text-decoration: none; padding: 14px 0; border-top: 1px solid #EEF0F3; font-size: 16px; color: #9A5208; font-weight: 600;">Diagnostic gratuit</a>
 <a class="btn-ink" href="https://calendly.com/komlan-djomatin/appel-pmp-20-min" style="margin-top: 12px; text-align: center; background: #0E1A2F; color: #FFFFFF; text-decoration: none; padding: 15px; border-radius: 999px; font-weight: 500;">Réserver un appel</a>
 </div>
@@ -252,6 +254,7 @@ fetch('/api/devis',{method:'POST',headers:{'Content-Type':'application/json'},bo
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
 <span style="font-weight: 600; color: #0E1A2F;">Ressources</span>
+<a href="/blog" style="text-decoration: none; color: #5B6475;">Le Blog du PMP</a>
 <a href="https://pmp.dm-consulting.io/diagnostic?src=site" style="text-decoration: none; color: #5B6475;">Diagnostic gratuit</a>
 <a href="https://www.billetweb.fr/apero-pmp-30-min-chrono-questions-dexamen-pmp1" style="text-decoration: none; color: #5B6475;">Apéro PMP</a>
 </div>

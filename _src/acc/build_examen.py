@@ -91,7 +91,7 @@ def table(head, rows):
 
 B = "<strong>{}</strong>".format
 c = []
-c.append('<p style="margin: 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9A5208;">Examen PMP® · ECO 2026</p>\n')
+c.append('<p style="margin: 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #9A5208;"><a href="/blog" style="color: #9A5208; text-decoration: none;">Le Blog du PMP</a> · Examen PMP® · ECO 2026</p>\n')
 c.append('<h1 style="font-family: Newsreader, serif; font-size: clamp(36px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -1px; color: #0E1A2F; margin-top: 16px;">Examen PMP®&nbsp;2026&nbsp;: ce qui change, et comment s’y préparer</h1>\n')
 c.append('<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: #636B7D;">Par <a href="/#fondateur">Martial K. Djomatin</a>, formateur PMP® · DM Consulting, PMI® Authorized Training Partner n°&nbsp;C019704 · Mis à jour le 19&nbsp;décembre&nbsp;2026</p>\n')
 
