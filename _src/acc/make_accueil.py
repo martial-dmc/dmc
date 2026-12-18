@@ -299,5 +299,10 @@ _n = p.count('role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d=
 assert _n == 6, _n
 p = p.replace('role="img" aria-label="Non inclus" style="flex-shrink: 0"><path d="M7 12h10"/></svg>',
               'aria-hidden="true" style="flex-shrink: 0"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>')
+
+# lien vers la page « Examen PMP 2026 : ce qui change » (19/12)
+_a = '<p style="font-size: 13px; color: #5B6475; padding-top: 12px">Source : Examination Content Outline du PMP®, PMI, version 2026.</p>'
+assert p.count(_a) == 1
+p = p.replace(_a, '<p style="font-size: 13px; color: #5B6475; padding-top: 12px">Source : Examination Content Outline du PMP®, PMI, version 2026. <a href="/examen-pmp-2026" style="color: #0E1A2F; font-weight: 500">Le point complet sur l’examen 2026 →</a></p>')
 (S / "Accueil.dc.html").write_text(p)
 print("ok", len(p))
