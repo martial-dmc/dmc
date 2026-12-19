@@ -10,6 +10,9 @@ DIAG = "https://pmp.dm-consulting.io/diagnostic?src=blog"
 
 # Articles publiés (le plus récent en premier)
 ARTICLES = [
+    {"url": "/dossier-pmi-pmp", "date": "2026-12-19", "date_fr": "19 décembre 2026", "tag": "Candidature",
+     "title": "Monter son dossier PMI pour le PMP® en&nbsp;2026",
+     "excerpt": "Diplôme et mois d’expérience, description des projets, 35 heures, audit et les 7 erreurs qui retardent un dossier : le guide pas à pas pour faire accepter votre candidature."},
     {"url": "/prix-certification-pmp", "date": "2026-12-19", "date_fr": "19 décembre 2026", "tag": "Budget et financement",
      "title": "Prix du PMP®&nbsp;en France en&nbsp;2026&nbsp;: le budget complet",
      "excerpt": "Frais du PMI (membre ou non), 35 heures de formation, financement par l’employeur ou le CPF, coûts oubliés et renouvellement : le budget réel, de 750 € à 5 000 € selon le format."},
