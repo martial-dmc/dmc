@@ -112,7 +112,7 @@ one("Si vous avez suivi le plan, nous vous remboursons, selon les conditions éc
 m = re.search(r'<details style="border-bottom: 1px solid #E6E8EE"><summary[^>]*>L\'examen se passe-t-il en français \?.*?</details>\n', p, re.S); assert m
 p = p.replace(m.group(0), "")
 one("Sur la plateforme, comptez 20 minutes guidées par jour, plus les séances en direct. [Volume hebdomadaire total à préciser pour chaque formule.]",
-    "Comptez 20 minutes guidées par jour sur la plateforme, plus les séances en direct&nbsp;: 2 séances d'1&nbsp;h par semaine pendant les 4 semaines de coaching. Avec le Clé en main, la formation de 35&nbsp;h se déroule d'abord sur 5 journées.")
+    "Comptez 20 minutes guidées par jour sur la plateforme, plus les séances en direct&nbsp;: 2 séances de 30&nbsp;min par semaine pendant les 4 semaines de coaching. Avec le Clé en main, la formation de 35&nbsp;h se déroule d'abord sur 5 journées.")
 one("Un financement est aussi possible pour Fast PMP Coaching. [Éligibilité au CPF à confirmer.]",
     "Un financement est aussi possible pour Fast PMP Coaching. Nos formules ne sont pas éligibles au CPF.")
 one("[À préciser : paiement en ligne, devis pour votre employeur ou appel de confirmation, et délai de réponse.]",
